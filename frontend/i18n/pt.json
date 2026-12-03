@@ -161,7 +161,7 @@
           "button": "Reservar Aula",
           "selectionMonths": {
             "title": "Plano de Pagamento",
-            "subtitle": "Selecione as semanas para parcelar",
+            "subtitle": "Escolha quantas semanas de aulas quer comprar",
             "unit_singular": "Semana",
             "unit_plural": "Semanas",
             "total_weeks": "Total de semanas",

@@ -163,7 +163,7 @@
           "button": "Unterricht buchen",
           "selectionMonths": {
             "title": "Zahlungsplan",
-            "subtitle": "Wähle die Wochen zur Ratenzahlung",
+            "subtitle": "Wähle, wie viele Wochen Unterricht du kaufen möchtest",
             "unit_singular": "Woche",
             "unit_plural": "Wochen",
             "total_weeks": "Gesamtwochen",

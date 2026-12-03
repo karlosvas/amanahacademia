@@ -161,7 +161,7 @@
           "button": "Book Class",
           "selectionMonths": {
             "title": "Payment Plan",
-            "subtitle": "Select the weeks to split the payment",
+            "subtitle": "Choose how many weeks of classes you want to buy",
             "unit_singular": "Week",
             "unit_plural": "Weeks",
             "total_weeks": "Total weeks",

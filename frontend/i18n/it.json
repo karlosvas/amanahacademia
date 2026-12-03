@@ -161,7 +161,7 @@
           "button": "Prenota lezione",
           "selectionMonths": {
             "title": "Piano di pagamento",
-            "subtitle": "Seleziona le settimane per rateizzare",
+            "subtitle": "Scegli quante settimane di lezioni vuoi acquistare",
             "unit_singular": "Settimana",
             "unit_plural": "Settimane",
             "total_weeks": "Totale settimane",

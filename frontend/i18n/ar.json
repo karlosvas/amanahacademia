@@ -161,7 +161,7 @@
           "button": "حجز درس",
           "selectionMonths": {
             "title": "خطة الدفع",
-            "subtitle": "اختر الأسابيع للتقسيط",
+            "subtitle": "اختر عدد أسابيع الدروس التي تريد شراءها",
             "unit_singular": "أسبوع",
             "unit_plural": "أسابيع",
             "total_weeks": "إجمالي الأسابيع",

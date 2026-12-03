@@ -48,7 +48,7 @@ const reviewsLabel = (pluralCategory === "one" ? data.summary.review_one : data.
                   <StarIcon class="text-[#F29C2C]" width={12} height={12} />
                 </span>
                 <div class="h-2 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-black)_14%,transparent)]">
-                  <div class="h-full rounded-full bg-salmon" style={`width: ${percentage}%`} />
+                  <div class="rating-bar h-full rounded-full bg-salmon" style={`width: ${percentage}%; --i: ${i}`} />
                 </div>
                 <span class="w-10 shrink-0 text-right tabular-nums opacity-70">{percentage}%</span>
               </li>
@@ -70,3 +70,26 @@ const reviewsLabel = (pluralCategory === "one" ? data.summary.review_one : data.
     </button>
   </div>
 </section>
+
+<style>
+  :global(.scroll-fade-in:not(.visible)) .rating-bar {
+    width: 0 !important;
+  }
+
+  :global(.scroll-fade-in.visible) .rating-bar {
+    animation: rating-bar-grow 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(350ms + var(--i) * 90ms);
+  }
+
+  @keyframes rating-bar-grow {
+    from {
+      width: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.scroll-fade-in.visible) .rating-bar {
+      animation: none;
+    }
+  }
+</style>

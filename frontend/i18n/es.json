@@ -162,7 +162,7 @@
           "button": "Reservar Clase",
           "selectionMonths": {
             "title": "Plan de Pago",
-            "subtitle": "Selecciona las semanas a diferir",
+            "subtitle": "Elige cuántas semanas de clases quieres comprar",
             "unit_singular": "Semana",
             "unit_plural": "Semanas",
             "total_weeks": "Total semanas",

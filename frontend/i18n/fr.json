@@ -161,7 +161,7 @@
           "button": "Réserver un cours",
           "selectionMonths": {
             "title": "Plan de paiement",
-            "subtitle": "Sélectionnez les semaines d'échelonnement",
+            "subtitle": "Choisissez combien de semaines de cours vous voulez acheter",
             "unit_singular": "Semaine",
             "unit_plural": "Semaines",
             "total_weeks": "Total des semaines",
