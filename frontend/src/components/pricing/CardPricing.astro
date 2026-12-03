@@ -38,7 +38,7 @@ const hasOffer: boolean = typeof old_price === "number" && typeof price === "num
             </span>
 
             <div class="flex items-center gap-x-3">
-              <div class="text-gray-400 line-through text-sm sm:text-base decoration-red/30">
+              <div class="text-muted line-through text-sm sm:text-base decoration-red/30">
                 <span>{old_price}</span>
                 <span class="text-xs">€</span>
               </div>
@@ -64,7 +64,7 @@ const hasOffer: boolean = typeof old_price === "number" && typeof price === "num
   <button
     card-button={id}
     data-modal-id={id}
-    class="reserve-class bg-gradient-to-r from-salmon to-brown hover:from-lightRed hover:to-red rounded-md py-2 sm:py-3 px-4 sm:px-5 xl:px-10 text-white font-semibold mt-auto transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-salmon focus:ring-offset-2 text-sm sm:text-base w-full"
+    class="reserve-class bg-gradient-to-r from-salmon to-red hover:from-lightRed hover:to-red rounded-md py-2 sm:py-3 px-4 sm:px-5 xl:px-10 text-white font-semibold mt-auto transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-salmon focus:ring-offset-2 text-sm sm:text-base w-full"
   >
     {data.button}
   </button>

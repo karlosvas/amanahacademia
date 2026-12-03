@@ -54,7 +54,7 @@ const lang: string = langCookie && langCookie !== "es" ? langCookie : "";
   structuredDataType={seoData.structuredDataType}
   structuredData={seoData.structuredData}
 >
-  <div class="min-h-screen lg:px-72 bg-gradient-to-br from-[#fff4e1] to-[#fee8d6] p-6">
+  <div class="min-h-screen lg:px-72 bg-gradient-to-br from-background to-smoothBrown p-6">
     <div class="max-w-7xl mx-auto">
       {
         section === DashboardAdminTypes.DASHBOARD ? (
@@ -77,7 +77,7 @@ const lang: string = langCookie && langCookie !== "es" ? langCookie : "";
     <div class="max-w-7xl mx-auto mt-8 flex justify-end">
       <a
         href={`/${lang}`}
-        class="inline-flex items-center gap-2 px-6 py-3 bg-[#8a4141] text-white font-semibold rounded-lg hover:bg-[#6d3333] transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
+        class="inline-flex items-center gap-2 px-6 py-3 bg-red text-white font-semibold rounded-lg hover:bg-lightRed transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
           <path

@@ -38,14 +38,14 @@ const formatAmount = (amount: number, currency: string) => {
 
 // Colores según estado
 const statusColors: Record<string, string> = {
-  succeeded: "bg-green-500",
-  pending: "bg-yellow-500",
-  processing: "bg-blue-500",
-  canceled: "bg-gray-500",
-  requires_payment_method: "bg-orange-500",
-  requires_confirmation: "bg-purple-500",
-  requires_action: "bg-amber-500",
-  requires_capture: "bg-teal-500",
+  succeeded: "bg-success",
+  pending: "bg-warning",
+  processing: "bg-info",
+  canceled: "bg-muted",
+  requires_payment_method: "bg-lightRed",
+  requires_confirmation: "bg-red",
+  requires_action: "bg-warning",
+  requires_capture: "bg-info",
 };
 
 // Traducciones de estado
@@ -62,14 +62,14 @@ const statusLabels: Record<string, string> = {
 ---
 
 <div
-  class="flex flex-col sm:flex-row items-start sm:items-center bg-[#fff4e1] rounded-xl shadow-sm hover:shadow-md transition-shadow p-4 sm:p-6 border border-[#fee8d6] w-full gap-4 sm:gap-0"
+  class="flex flex-col sm:flex-row items-start sm:items-center bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-4 sm:p-6 border border-smoothBrown w-full gap-4 sm:gap-0"
 >
   <!-- Icono y Badge de Monto -->
   <div class="flex flex-row sm:flex-col items-center gap-3 sm:gap-0 sm:justify-between sm:mb-0 align-middle p-2">
     <div class={`w-12 h-12 rounded-lg flex items-center justify-center ${iconColors[iconType]}`}>
       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={icons[iconType]} />
     </div>
-    <div class="sm:my-2 bg-[#8a4141] text-white px-3 py-1 rounded-md text-sm font-bold">
+    <div class="sm:my-2 bg-brown text-onBrown px-3 py-1 rounded-md text-sm font-bold">
       {formatAmount(paymentIntent.amount, paymentIntent.currency)}
     </div>
   </div>
@@ -77,36 +77,36 @@ const statusLabels: Record<string, string> = {
   <!-- Información Principal -->
   <div class="sm:m-4 flex-grow w-full sm:w-auto">
     <span class="flex items-center gap-2 my-2">
-      <span class="font-bold text-[#131313]">Estado:</span>
+      <span class="font-bold text-black">Estado:</span>
       <span
-        class={`${statusColors[paymentIntent.status] || "bg-gray-500"} text-white px-2 py-1 rounded-md text-xs font-semibold`}
+        class={`${statusColors[paymentIntent.status] || "bg-muted"} text-white px-2 py-1 rounded-md text-xs font-semibold`}
       >
         {statusLabels[paymentIntent.status] || paymentIntent.status}
       </span>
     </span>
 
-    <p class="text-md font-semibold text-[#131313] mt-2">
+    <p class="text-md font-semibold text-black mt-2">
       ID: <span class="font-mono text-sm break-all">{paymentIntent.id}</span>
     </p>
 
-    {paymentIntent.description && <p class="text-sm text-[#131313] mt-1">{paymentIntent.description}</p>}
+    {paymentIntent.description && <p class="text-sm text-black mt-1">{paymentIntent.description}</p>}
 
     {
       paymentIntent.metadata?.booking_id && (
-        <p class="text-xs text-[#8a4141] mt-1">Reserva: {paymentIntent.metadata.booking_id}</p>
+        <p class="text-xs text-muted mt-1">Reserva: {paymentIntent.metadata.booking_id}</p>
       )
     }
   </div>
 
   <!-- Fecha y Hora -->
   <div class="text-left sm:text-right w-full sm:w-auto shrink-0">
-    <p class="text-sm font-bold text-[#131313]">
+    <p class="text-sm font-bold text-black">
       Fecha: {formatDate(paymentIntent.created)}
     </p>
-    <p class="text-sm font-bold text-[#131313]">
+    <p class="text-sm font-bold text-black">
       Hora: {formatTime(paymentIntent.created)}
     </p>
-    <p class="text-xs text-[#8a4141] mt-2">
+    <p class="text-xs text-muted mt-2">
       Método: {paymentIntent.payment_method_types.join(", ")}
     </p>
   </div>

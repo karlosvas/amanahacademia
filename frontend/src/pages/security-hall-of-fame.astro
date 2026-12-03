@@ -28,8 +28,8 @@ const seoData = getSEOData("security-hall-of-fame", currentLang) as PropsSEO;
   structuredData={seoData.structuredData}
 >
   <div class="security-hall-page">
-    <header class="flex w-full items-center align-middle justify-end pt-8 pr-10 md:pr-20 bg-gray-900 fixed">
-      <Traductor customStyle={"bg-gray-700"} />
+    <header class="flex w-full items-center align-middle justify-end pt-8 pr-10 md:pr-20 bg-terminalBg fixed">
+      <Traductor customStyle={"bg-terminalSurface"} />
     </header>
     <SecurityHallOfFamePage data={data.security} />
   </div>
@@ -37,10 +37,10 @@ const seoData = getSEOData("security-hall-of-fame", currentLang) as PropsSEO;
 
 <style>
   html.security-hall-page {
-    scrollbar-color: rgba(74, 222, 128, 1) rgba(17, 24, 39, 1);
+    scrollbar-color: var(--color-terminal-green) var(--color-terminal-bg);
   }
 
   html.security-hall-page::-webkit-scrollbar-thumb:hover {
-    background-color: lightgreen;
+    background-color: var(--color-terminal-green-soft);
   }
 </style>

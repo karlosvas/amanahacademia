@@ -31,14 +31,14 @@ import LinkDashboardAdmin from "./LinkDashboardAdmin.astro";
   <!-- Panel desplegable -->
   <div
     id="admin-menu"
-    class="absolute bottom-20 right-0 w-80 bg-[#ffeaea] rounded-2xl shadow-2xl opacity-0 invisible transition-all duration-300 transform translate-y-4"
+    class="absolute bottom-20 right-0 w-80 bg-smoothBrown rounded-2xl shadow-2xl opacity-0 invisible transition-all duration-300 transform translate-y-4"
   >
     <!-- Contenido del panel -->
     <div class="p-4 space-y-3 overflow-y-auto">
       <!-- Enlaces de navegación -->
       <!-- Dashboard -->
       <LinkDashboardAdmin title={DashboardAdminTypes.DASHBOARD} subtitle="Estadísticas generales" role="admin">
-        <svg class="w-5 h-5 text-lightRed" fill="none" stroke="#6feead" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -49,7 +49,7 @@ import LinkDashboardAdmin from "./LinkDashboardAdmin.astro";
       </LinkDashboardAdmin>
       <!-- Classes -->
       <LinkDashboardAdmin title={DashboardAdminTypes.CLASSES} subtitle="Reservas y calendario" role="admin">
-        <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -58,7 +58,7 @@ import LinkDashboardAdmin from "./LinkDashboardAdmin.astro";
         </svg>
       </LinkDashboardAdmin>
       <LinkDashboardAdmin title={DashboardAdminTypes.USERS} subtitle="Historial de clases" role="admin">
-        <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-info" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -68,7 +68,7 @@ import LinkDashboardAdmin from "./LinkDashboardAdmin.astro";
         </svg>
       </LinkDashboardAdmin>
       <!-- <LinkDashboardAdmin title={DashboardAdminTypes.COURSES} subtitle="Contenido educativo">
-        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -78,7 +78,7 @@ import LinkDashboardAdmin from "./LinkDashboardAdmin.astro";
         </svg>
       </LinkDashboardAdmin> -->
       <LinkDashboardAdmin title={DashboardAdminTypes.PAYMENTS} subtitle="Transacciones Stripe" role="admin">
-        <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -87,7 +87,7 @@ import LinkDashboardAdmin from "./LinkDashboardAdmin.astro";
         </svg>
       </LinkDashboardAdmin>
       <LinkDashboardAdmin title={DashboardAdminTypes.CONTENT} subtitle="Artículos y recursos" role="admin">
-        <svg class="w-5 h-5 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-salmon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -97,7 +97,7 @@ import LinkDashboardAdmin from "./LinkDashboardAdmin.astro";
         </svg>
       </LinkDashboardAdmin>
       <LinkDashboardAdmin title={DashboardAdminTypes.SURVEYS} subtitle="Encuestas y feedback" role="teacher">
-        <svg class="w-5 h-5 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-salmon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -189,10 +189,10 @@ import LinkDashboardAdmin from "./LinkDashboardAdmin.astro";
   @keyframes pulse {
     0%,
     100% {
-      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-error) 50%, transparent);
     }
     50% {
-      box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+      box-shadow: 0 0 0 10px transparent;
     }
   }
 

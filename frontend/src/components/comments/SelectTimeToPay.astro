@@ -21,7 +21,7 @@ const monthsArray = Array.from({ length: weeks }, (_, i) => i + 1);
 <div class="payment-selector-container w-full max-w-lg mx-auto p-6 bg-[var(--color-background)]">
   <div class="mb-6">
     <h3 class="font-display text-2xl font-black text-[var(--color-red)] tracking-tight">{selectionMonths.title}</h3>
-    <p class="text-sm sm:text-base font-medium text-[var(--color-brown)] dark:text-[var(--color-light-salmon)] opacity-80">
+    <p class="text-sm sm:text-base font-medium text-muted opacity-80">
       {selectionMonths.subtitle}
     </p>
   </div>
@@ -32,12 +32,12 @@ const monthsArray = Array.from({ length: weeks }, (_, i) => i + 1);
         <button
           type="button"
           data-month={month}
-          class="month-card snap-center flex-shrink-0 w-28 h-32 flex flex-col items-center justify-center rounded-2xl border-2 transition-all duration-300 bg-[var(--color-white)] dark:bg-[var(--color-smooth-brown)] border-[color-mix(in_srgb,var(--color-light-brown)_40%,transparent)] hover:border-[var(--color-salmon)] group"
+          class="month-card snap-center flex-shrink-0 w-28 h-32 flex flex-col items-center justify-center rounded-2xl border-2 transition-all duration-300 bg-white border-[color-mix(in_srgb,var(--color-light-brown)_40%,transparent)] hover:border-[var(--color-salmon)] group"
         >
           <span class="text-3xl font-black text-[var(--color-black)] group-hover:scale-110 transition-transform">
             {month}
           </span>
-          <span class="text-xs font-bold uppercase tracking-tighter text-[var(--color-brown)] dark:text-[var(--color-light-salmon)] mt-1">
+          <span class="text-xs font-bold uppercase tracking-tighter text-muted mt-1">
             {month === 1 ? selectionMonths.unit_singular : selectionMonths.unit_plural}
           </span>
 
@@ -51,13 +51,13 @@ const monthsArray = Array.from({ length: weeks }, (_, i) => i + 1);
     class="mt-4 flex justify-between items-center px-2 py-4 bg-[color-mix(in_srgb,var(--color-smooth-brown)_50%,transparent)] rounded-2xl border border-[color-mix(in_srgb,var(--color-light-brown)_40%,transparent)]"
   >
     <div class="flex flex-col">
-      <span class="text-[10px] uppercase font-bold text-[var(--color-brown)] dark:text-[var(--color-light-salmon)] tracking-widest"
+      <span class="text-[10px] uppercase font-bold text-muted tracking-widest"
         >{selectionMonths.total_weeks}</span
       >
       <span class="text-lg font-bold text-[var(--color-black)]">{weeks} {selectionMonths.unit_plural}</span>
     </div>
     <div class="text-right">
-      <span class="text-[10px] uppercase font-bold text-[var(--color-brown)] dark:text-[var(--color-light-salmon)] tracking-widest">Seleccionado</span>
+      <span class="text-[10px] uppercase font-bold text-muted tracking-widest">Seleccionado</span>
       <p
         class="text-lg font-bold text-[var(--color-red)]"
         id="selected-label"

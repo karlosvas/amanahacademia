@@ -8,7 +8,7 @@ const index = Astro.props.index as number;
 ---
 
 <div
-  class="scroll-fade-in m-auto border border-gray-300 p-5 w-full max-w-md sm:max-w-lg lg:max-w-2xl xl:max-w-3xl rounded-2xl mt-10 mb-[-20px] cursor-pointer transition-all duration-300 hover:shadow-lg"
+  class="scroll-fade-in m-auto border border-lightBrown p-5 w-full max-w-md sm:max-w-lg lg:max-w-2xl xl:max-w-3xl rounded-2xl mt-10 mb-[-20px] cursor-pointer transition-all duration-300 hover:shadow-lg"
   id={"module-" + index}
   data-module={index}
 >
@@ -34,12 +34,12 @@ const index = Astro.props.index as number;
     </p>
     <div class="flex">
       <div class="mr-4">
-        <div class="flex justify-center items-center align-middle border border-gray-400 rounded-xl px-3">
+        <div class="flex justify-center items-center align-middle border border-lightBrown rounded-xl px-3">
           <CameraIcon />
           <p class="px-2">{data.sessions[0]} {data.sessions[1]}</p>
         </div>
       </div>
-      <div class="flex justify-center items-center align-middle border border-gray-400 rounded-xl px-3">
+      <div class="flex justify-center items-center align-middle border border-lightBrown rounded-xl px-3">
         <BookIcon />
         <div class="px-2">{data.homeworks[0]} {data.homeworks[1]}</div>
       </div>
@@ -80,14 +80,14 @@ const index = Astro.props.index as number;
             showCourse.style.maxHeight = "0px";
             arrow.style.transform = "rotate(0deg)";
             moduleDiv.classList.remove("border-[--color-light-salmon]");
-            moduleDiv.classList.add("border-gray-300");
+            moduleDiv.classList.add("border-lightBrown");
             showCourse.classList.add("border-b-0");
             showCourse.classList.remove("border-b");
           } else {
             showCourse.style.maxHeight = showCourse.scrollHeight + "px";
             arrow.style.transform = "rotate(180deg)";
             moduleDiv.classList.add("border-[--color-light-salmon]");
-            moduleDiv.classList.remove("border-gray-300");
+            moduleDiv.classList.remove("border-lightBrown");
             showCourse.classList.remove("border-b-0");
             showCourse.classList.add("border-b");
           }

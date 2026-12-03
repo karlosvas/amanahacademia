@@ -85,7 +85,7 @@ const submitBtnId = edit ? `update-btn-${idCommentShared}` : `submit-btn-${idCom
         type="submit"
         id={submitBtnId}
         disabled
-        class="flex items-center gap-2 rounded-lg bg-red px-6 py-2.5 font-semibold text-gray-50 transition-colors duration-200 hover:bg-lightRed disabled:cursor-not-allowed disabled:opacity-40"
+        class="flex items-center gap-2 rounded-lg bg-red px-6 py-2.5 font-semibold text-white transition-colors duration-200 hover:bg-lightRed disabled:cursor-not-allowed disabled:opacity-40"
       >
         <ArrowSubmitIcon />
         {dataModal.submit}
@@ -221,11 +221,11 @@ const submitBtnId = edit ? `update-btn-${idCommentShared}` : `submit-btn-${idCom
       this.starButtons.forEach((star, index) => {
         const svg = star.querySelector("svg")!;
         if (index < currentRating) {
-          svg.classList.remove("text-lightBrown", "hover:text-[#F29C2C]");
-          svg.classList.add("text-[#F29C2C]");
+          svg.classList.remove("text-lightBrown", "hover:text-star");
+          svg.classList.add("text-star");
         } else {
-          svg.classList.remove("text-[#F29C2C]");
-          svg.classList.add("text-lightBrown", "hover:text-[#F29C2C]");
+          svg.classList.remove("text-star");
+          svg.classList.add("text-lightBrown", "hover:text-star");
         }
       });
     }

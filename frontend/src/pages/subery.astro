@@ -360,33 +360,17 @@ const user = await helper.getUser(token);
   </script>
 
   <style>
-    /* Light Mode */
-    .light,
-    :root:not(.dark) {
-      --bg-1: var(--color-background, #fff4e1);
-      --bg-2: var(--color-smooth-brown, #fee8d6);
-      --ink: var(--color-black, #131313);
-      --muted: var(--color-brown, #8a4141);
-      --surface: var(--color-white, #fff4e1);
-      --line: var(--color-light-brown, #d89c8d);
-      --accent: var(--color-red, #6d0006);
-      --accent-2: var(--color-salmon, #fa8072);
-      --focus: var(--color-light-red, #b2443a);
-      --shadow-color: #000;
-    }
-
-    /* Dark Mode */
-    .dark {
-      --bg-1: var(--color-smooth-brown, #3a2b2b);
-      --bg-2: var(--color-brown, #5f4949);
-      --ink: var(--color-black, #f3f3f3);
-      --muted: var(--color-custom-gray, #4b5563);
-      --surface: var(--color-white, #131313);
-      --line: var(--color-light-brown, #6b5555);
-      --accent: var(--color-red, #eb5e61);
-      --accent-2: var(--color-salmon, #ff8c7a);
-      --focus: var(--color-light-red, #fe9090);
-      --shadow-color: #000;
+    :global(:root) {
+      --bg-1: var(--color-background);
+      --bg-2: var(--color-smooth-brown);
+      --ink: var(--color-black);
+      --muted: var(--color-muted);
+      --surface: var(--color-white);
+      --line: var(--color-light-brown);
+      --accent: var(--color-red);
+      --accent-2: var(--color-salmon);
+      --focus: var(--color-light-red);
+      --shadow-color: var(--color-backdrop);
     }
 
     * {
@@ -402,24 +386,19 @@ const user = await helper.getUser(token);
         color 0.3s ease;
     }
 
-    :global(.light) body,
-    :global(:root:not(.dark)) body {
+    body {
       background:
         radial-gradient(
           circle at 10% 10%,
-          color-mix(in srgb, var(--color-light-salmon, #ffbba8) 45%, transparent) 0,
+          color-mix(in srgb, var(--color-light-salmon) 45%, transparent) 0,
           transparent 35%
         ),
         radial-gradient(
           circle at 90% 0%,
-          color-mix(in srgb, var(--color-light-brown, #d89c8d) 40%, transparent) 0,
+          color-mix(in srgb, var(--color-light-brown) 40%, transparent) 0,
           transparent 30%
         ),
         linear-gradient(135deg, var(--bg-1), var(--bg-2));
-    }
-
-    :global(.dark) body {
-      background: var(--color-smooth-brown, #3a2b2b);
     }
 
     body {
@@ -444,13 +423,8 @@ const user = await helper.getUser(token);
         box-shadow 0.3s ease;
     }
 
-    :global(.light) .survey-card,
-    :global(:root:not(.dark)) .survey-card {
+    .survey-card {
       background: var(--surface);
-    }
-
-    :global(.dark) .survey-card {
-      background: var(--color-brown, #5f4949);
     }
 
     .survey-header {
@@ -461,17 +435,12 @@ const user = await helper.getUser(token);
         border-color 0.3s ease;
     }
 
-    :global(.light) .survey-header,
-    :global(:root:not(.dark)) .survey-header {
+    .survey-header {
       background: linear-gradient(
         140deg,
-        color-mix(in srgb, var(--color-white, #fff4e1) 80%, var(--color-light-salmon, #ffbba8) 20%) 0%,
-        color-mix(in srgb, var(--color-background, #fff4e1) 70%, var(--color-smooth-brown, #fee8d6) 30%) 100%
+        color-mix(in srgb, var(--color-white) 80%, var(--color-light-salmon) 20%) 0%,
+        color-mix(in srgb, var(--color-background) 70%, var(--color-smooth-brown) 30%) 100%
       );
-    }
-
-    :global(.dark) .survey-header {
-      background: linear-gradient(140deg, var(--color-brown, #5f4949) 0%, var(--color-smooth-brown, #3a2b2b) 100%);
     }
 
     .eyebrow {
@@ -491,13 +460,8 @@ const user = await helper.getUser(token);
       transition: color 0.3s ease;
     }
 
-    :global(.light) h1,
-    :global(:root:not(.dark)) h1 {
-      color: inherit;
-    }
-
-    :global(.dark) h1 {
-      color: #ffffff;
+    h1 {
+      color: var(--ink);
     }
 
     .description {
@@ -507,13 +471,8 @@ const user = await helper.getUser(token);
       transition: color 0.3s ease;
     }
 
-    :global(.light) .description,
-    :global(:root:not(.dark)) .description {
+    .description {
       color: var(--muted);
-    }
-
-    :global(.dark) .description {
-      color: #e0e0e0;
     }
 
     .account-row {
@@ -538,16 +497,9 @@ const user = await helper.getUser(token);
       transition: all 0.3s ease;
     }
 
-    :global(.light) .change-account,
-    :global(:root:not(.dark)) .change-account {
-      background: color-mix(in srgb, var(--color-light-salmon, #ffbba8) 25%, var(--surface) 75%);
+    .change-account {
+      background: color-mix(in srgb, var(--color-light-salmon) 25%, var(--surface) 75%);
       color: var(--accent);
-    }
-
-    :global(.dark) .change-account {
-      background: linear-gradient(120deg, var(--color-red, #eb5e61) 0%, var(--color-light-red, #fe9090) 100%);
-      color: var(--color-black, #f3f3f3);
-      border-color: var(--color-red, #eb5e61);
     }
 
     .change-account:hover {
@@ -584,13 +536,8 @@ const user = await helper.getUser(token);
       overflow: hidden;
     }
 
-    :global(.light) .question-block,
-    :global(:root:not(.dark)) .question-block {
+    .question-block {
       background: color-mix(in srgb, var(--surface) 88%, transparent);
-    }
-
-    :global(.dark) .question-block {
-      background: color-mix(in srgb, var(--color-smooth-brown, #3a2b2b) 40%, var(--color-brown, #5f4949) 60%);
     }
 
     .question-title {
@@ -605,15 +552,9 @@ const user = await helper.getUser(token);
         color 0.3s ease;
     }
 
-    :global(.light) .question-title,
-    :global(:root:not(.dark)) .question-title {
+    .question-title {
       background: color-mix(in srgb, var(--accent-2) 15%, transparent);
       color: var(--accent);
-    }
-
-    :global(.dark) .question-title {
-      background: linear-gradient(120deg, var(--color-red, #eb5e61) 0%, var(--color-light-red, #fe9090) 100%);
-      color: var(--color-black, #f3f3f3);
     }
 
     input[type="text"],
@@ -632,20 +573,10 @@ const user = await helper.getUser(token);
         color 0.3s ease;
     }
 
-    :global(.light) input[type="text"],
-    :global(.light) input[type="number"],
-    :global(.light) textarea,
-    :global(:root:not(.dark)) input[type="text"],
-    :global(:root:not(.dark)) input[type="number"],
-    :global(:root:not(.dark)) textarea {
+    input[type="text"],
+    input[type="number"],
+    textarea {
       background: color-mix(in srgb, var(--surface) 92%, var(--bg-2) 8%);
-    }
-
-    :global(.dark) input[type="text"],
-    :global(.dark) input[type="number"],
-    :global(.dark) textarea {
-      background: color-mix(in srgb, var(--color-smooth-brown, #3a2b2b) 60%, var(--color-brown, #5f4949) 40%);
-      color: var(--color-black, #f3f3f3);
     }
 
     input[type="text"]:focus,
@@ -674,13 +605,8 @@ const user = await helper.getUser(token);
       width: 100%;
     }
 
-    :global(.light) .option-row,
-    :global(:root:not(.dark)) .option-row {
+    .option-row {
       color: var(--ink);
-    }
-
-    :global(.dark) .option-row {
-      color: #f3f3f3;
     }
 
     .other-input {
@@ -707,19 +633,13 @@ const user = await helper.getUser(token);
       transition: all 0.3s ease;
     }
 
-    :global(.light) .submit-btn,
-    :global(:root:not(.dark)) .submit-btn {
+    .submit-btn {
       background: linear-gradient(
         120deg,
-        var(--color-red, #6d0006),
-        color-mix(in srgb, var(--color-salmon, #fa8072) 75%, var(--color-red, #6d0006) 25%)
+        var(--color-red),
+        color-mix(in srgb, var(--color-salmon) 75%, var(--color-red) 25%)
       );
-      color: var(--color-white, #fff4e1);
-    }
-
-    :global(.dark) .submit-btn {
-      background: linear-gradient(120deg, var(--color-red, #eb5e61), var(--color-salmon, #ff8c7a));
-      color: var(--color-black, #f3f3f3);
+      color: var(--color-white);
     }
 
     .submit-btn:hover {

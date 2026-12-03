@@ -35,7 +35,7 @@ export const TERMNS = ["terms", "privacy", "newsletter"];
       >
         <PersoneIcon />
       </div>
-      <h2 class="font-display text-xl font-bold text-brown mb-2">{data.login.title}</h2>
+      <h2 class="font-display text-xl font-bold text-red mb-2">{data.login.title}</h2>
       <p class="text-lightBrown text-sm">{data.login.subtitle}</p>
     </div>
     <!-- Form -->
@@ -76,7 +76,7 @@ export const TERMNS = ["terms", "privacy", "newsletter"];
       </div>
       <!-- Submit Button -->
       <!-- Mensajes de error -->
-      <div id="loginError" class="hidden text-center text-lightRed mt-2 p-3 bg-slate-50"></div>
+      <div id="loginError" class="hidden text-center text-error mt-2 p-3 bg-errorSoft rounded-lg"></div>
       <button
         type="submit"
         class="w-full bg-gradient-to-r from-salmon to-brown hover:from-lightRed hover:to-red text-white font-semibold py-2 px-4 rounded-xl transition-all duration-300 transform hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-salmon focus:ring-offset-2"
@@ -86,11 +86,11 @@ export const TERMNS = ["terms", "privacy", "newsletter"];
       <!-- Google Login Button Minimalista -->
       <button
         type="button"
-        class="googleLoginBtn w-full flex items-center justify-center gap-2 bg-blue-50 border border-gray-300 rounded-xl py-2 px-4 shadow-sm hover:shadow-md transition-all duration-200 hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+        class="googleLoginBtn w-full flex items-center justify-center gap-2 bg-white border border-lightBrown rounded-xl py-2 px-4 shadow-sm hover:shadow-md transition-all duration-200 hover:bg-smoothBrown focus:outline-none focus:ring-2 focus:ring-salmon focus:ring-offset-2"
         style="font-weight: 500;"
       >
         <GoogleIcon />
-        <span class="text-gray-700">Google</span>
+        <span class="text-black">Google</span>
       </button>
       <!-- Loading indicator -->
       <div id="loginLoading" class="hidden text-center text-lightBrownmt-2">{data.utils.loading}</div>
@@ -143,7 +143,7 @@ export const TERMNS = ["terms", "privacy", "newsletter"];
       >
         <PersoneIcon />
       </div>
-      <h2 class="font-display text-xl font-bold text-brown mb-2">{data.register.title}</h2>
+      <h2 class="font-display text-xl font-bold text-red mb-2">{data.register.title}</h2>
       <p class="text-lightBrown text-sm">{data.register.subtitle}</p>
     </div>
     <!-- Form -->
@@ -218,7 +218,7 @@ export const TERMNS = ["terms", "privacy", "newsletter"];
         }
       </ul>
       <!-- Mensajes de error -->
-      <div id="registerError" class="hidden text-center text-lightRed mt-2 p-3 bg-slate-50"></div>
+      <div id="registerError" class="hidden text-center text-error mt-2 p-3 bg-errorSoft rounded-lg"></div>
       <!-- Register Button -->
       <button
         type="submit"
@@ -229,11 +229,11 @@ export const TERMNS = ["terms", "privacy", "newsletter"];
       <!-- Google Login Button -->
       <button
         type="button"
-        class="googleLoginBtn w-full flex items-center justify-center gap-2 bg-blue-50 border border-gray-300 rounded-xl py-2 px-4 shadow-sm hover:shadow-md transition-all duration-200 hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+        class="googleLoginBtn w-full flex items-center justify-center gap-2 bg-white border border-lightBrown rounded-xl py-2 px-4 shadow-sm hover:shadow-md transition-all duration-200 hover:bg-smoothBrown focus:outline-none focus:ring-2 focus:ring-salmon focus:ring-offset-2"
         style="font-weight: 500;"
       >
         <GoogleIcon />
-        <span class="text-gray-700">Google</span>
+        <span class="text-black">Google</span>
       </button>
       <!-- Loading indicator -->
       <div id="registerLoading" class="hidden text-center text-lightBrown mt-2">{data.utils.loading}</div>

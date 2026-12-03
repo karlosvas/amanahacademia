@@ -22,34 +22,34 @@ const seoData = getSEOData("info", currentLang) as PropsSEO;
   structuredDataType={seoData.structuredDataType}
   structuredData={seoData.structuredData}
 >
-  <main class="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 to-teal-50 px-4">
+  <main class="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-successSoft px-4">
     <div id="payment-checking" class="max-w-md w-full text-center space-y-4 animate-fade-in">
-      <div class="mx-auto w-16 h-16 rounded-full border-4 border-emerald-200 border-t-emerald-600 animate-spin"></div>
-      <p class="text-gray-600 text-lg">Comprobando tu pago...</p>
+      <div class="mx-auto w-16 h-16 rounded-full border-4 border-successSoft border-t-success animate-spin"></div>
+      <p class="text-muted text-lg">Comprobando tu pago...</p>
     </div>
 
     <div id="payment-succeeded" class="hidden max-w-md w-full text-center space-y-8 animate-fade-in">
       <!-- Icono de éxito -->
-      <div class="mx-auto w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center animate-scale-in">
-        <svg class="w-12 h-12 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="mx-auto w-24 h-24 bg-successSoft rounded-full flex items-center justify-center animate-scale-in">
+        <svg class="w-12 h-12 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
         </svg>
       </div>
 
       <!-- Título -->
       <div class="space-y-3">
-        <h1 class="font-display text-4xl font-bold text-gray-900">¡Pago confirmado!</h1>
-        <p class="text-gray-600 text-lg">Tu reserva ha sido procesada exitosamente</p>
+        <h1 class="font-display text-4xl font-bold text-black">¡Pago confirmado!</h1>
+        <p class="text-muted text-lg">Tu reserva ha sido procesada exitosamente</p>
       </div>
 
       <!-- Detalles -->
-      <div class="rounded-2xl shadow-sm p-6 space-y-4 border border-gray-100 bg-gray-50">
+      <div class="rounded-2xl shadow-sm p-6 space-y-4 border border-smoothBrown bg-white">
         <div class="flex items-center justify-between text-sm">
-          <span class="text-gray-500">Estado</span>
-          <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full font-medium"> Confirmado </span>
+          <span class="text-muted">Estado</span>
+          <span class="px-3 py-1 bg-successSoft text-success rounded-full font-medium"> Confirmado </span>
         </div>
-        <div class="pt-4 border-t border-gray-100">
-          <p class="text-sm sm:text-base text-gray-600">Recibirás un correo de confirmación con todos los detalles de tu clase</p>
+        <div class="pt-4 border-t border-smoothBrown">
+          <p class="text-sm sm:text-base text-muted">Recibirás un correo de confirmación con todos los detalles de tu clase</p>
         </div>
       </div>
 
@@ -57,7 +57,7 @@ const seoData = getSEOData("info", currentLang) as PropsSEO;
 
       <a
         href={`/${currentLang}`}
-        class="inline-block w-full px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl transition-colors
+        class="inline-block w-full px-8 py-3 bg-success hover:bg-success/90 text-white font-medium rounded-xl transition-colors
       duration-200 shadow-sm"
       >
         Volver al inicio
@@ -65,19 +65,19 @@ const seoData = getSEOData("info", currentLang) as PropsSEO;
     </div>
 
     <div id="payment-processing" class="hidden max-w-md w-full text-center space-y-6 animate-fade-in">
-      <h1 class="font-display text-3xl font-bold text-gray-900">Estamos procesando tu pago</h1>
-      <p class="text-gray-600 text-lg">Te enviaremos un correo en cuanto se confirme. No hace falta que vuelvas a pagar.</p>
-      <a href={`/${currentLang}`} class="inline-block w-full px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl">
+      <h1 class="font-display text-3xl font-bold text-black">Estamos procesando tu pago</h1>
+      <p class="text-muted text-lg">Te enviaremos un correo en cuanto se confirme. No hace falta que vuelvas a pagar.</p>
+      <a href={`/${currentLang}`} class="inline-block w-full px-8 py-3 bg-success hover:bg-success/90 text-white font-medium rounded-xl">
         Volver al inicio
       </a>
     </div>
 
     <div id="payment-failed" class="hidden max-w-md w-full text-center space-y-6 animate-fade-in">
-      <h1 class="font-display text-3xl font-bold text-gray-900">No hemos podido confirmar el pago</h1>
-      <p class="text-gray-600 text-lg">
+      <h1 class="font-display text-3xl font-bold text-black">No hemos podido confirmar el pago</h1>
+      <p class="text-muted text-lg">
         Si se ha realizado algún cargo, escríbenos a contact@amanahacademia.com y lo revisaremos.
       </p>
-      <a href={`/${currentLang}`} class="inline-block w-full px-8 py-3 bg-gray-800 hover:bg-gray-900 text-white font-medium rounded-xl">
+      <a href={`/${currentLang}`} class="inline-block w-full px-8 py-3 bg-brown hover:bg-brown/90 text-onBrown font-medium rounded-xl">
         Volver al inicio
       </a>
     </div>

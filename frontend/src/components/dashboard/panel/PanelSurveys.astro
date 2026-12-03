@@ -26,9 +26,9 @@ const hasSurveys: boolean = surveys.length > 0;
     hasSurveys ? (
       surveys.map((survey: Survey) => <SurveyCard survey={survey} iconType="active" />)
     ) : response.success ? (
-      <div class="max-w-2xl rounded-2xl border border-[#f4d9a8] bg-gradient-to-br from-[#fff7e8] to-[#ffeed4] p-6 shadow-sm">
+      <div class="max-w-2xl rounded-2xl border border-warning/30 bg-gradient-to-br from-white to-warningSoft p-6 shadow-sm">
         <div class="flex items-start gap-4">
-          <div class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ffe3b8] text-[#8a4141]">
+          <div class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-warningSoft text-warning">
             <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-linecap="round"
@@ -40,17 +40,17 @@ const hasSurveys: boolean = surveys.length > 0;
           </div>
 
           <div class="flex-1">
-            <h3 class="font-display text-lg font-bold text-[#6d0006]">No hay encuestas disponibles</h3>
-            <p class="mt-1 text-sm text-[#8a4141]">
+            <h3 class="font-display text-lg font-bold text-red">No hay encuestas disponibles</h3>
+            <p class="mt-1 text-sm text-muted">
               En este momento no se encontraron encuestas para mostrar. Cuando haya nuevas, aparecerán aquí.
             </p>
           </div>
         </div>
       </div>
     ) : (
-      <div class="max-w-2xl rounded-2xl border border-[#f4cfc6] bg-gradient-to-br from-[#fff4e1] to-[#ffe8d6] p-6 shadow-sm">
+      <div class="max-w-2xl rounded-2xl border border-error/30 bg-gradient-to-br from-white to-errorSoft p-6 shadow-sm">
         <div class="flex items-start gap-4">
-          <div class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ffd9cf] text-[#8a4141]">
+          <div class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-errorSoft text-error">
             <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-linecap="round"
@@ -62,22 +62,22 @@ const hasSurveys: boolean = surveys.length > 0;
           </div>
 
           <div class="flex-1">
-            <h3 class="font-display text-lg font-bold text-[#6d0006]">No pudimos cargar las encuestas</h3>
-            <p class="mt-1 text-sm text-[#8a4141]">
+            <h3 class="font-display text-lg font-bold text-red">No pudimos cargar las encuestas</h3>
+            <p class="mt-1 text-sm text-muted">
               Puede ser un problema temporal de conexión o del servidor. Inténtalo de nuevo en unos segundos.
             </p>
 
             <div class="mt-4 flex flex-wrap gap-3">
               <button
                 type="button"
-                class="rounded-lg bg-[#8a4141] px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#6d3333]"
+                class="rounded-lg bg-red px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-lightRed"
                 onclick="window.location.reload()"
               >
                 Reintentar
               </button>
               <a
                 href="/contact"
-                class="rounded-lg border border-[#8a4141] px-4 py-2 text-sm font-semibold text-[#8a4141] transition-colors duration-200 hover:bg-[#8a4141] hover:text-white"
+                class="rounded-lg border border-red px-4 py-2 text-sm font-semibold text-red transition-colors duration-200 hover:bg-red hover:text-white"
               >
                 Contactar soporte
               </a>

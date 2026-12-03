@@ -7,23 +7,23 @@ import InstagramIcon from "@/assets/instagram.svg";
 const data = Astro.props.data as FooterI18n;
 ---
 
-<footer class="text-sm md:text-sm bg-brown w-full h-28 flex items-center px-3 md:px-8 text-gray-100 relative">
+<footer class="text-sm md:text-sm bg-brown w-full h-28 flex items-center px-3 md:px-8 text-onBrown relative">
   <ul class="flex-1 space-y-1">
     <li>
       <a class="flex items-center px-2" href="tel:+34 644502077" rel="noopener noreferrer">
-        <PhoneIcon width={20} height={20} class="mr-2" />
+        <PhoneIcon width={20} height={20} class="mr-2 invert" />
         +34 644 502 077
       </a>
     </li>
     <li>
       <a class="flex items-center px-2" href="mailto:support@amanahacademia.com" rel="noopener noreferrer">
-        <GmailIcon width={20} height={20} class="mr-2" />
+        <GmailIcon width={20} height={20} class="mr-2 invert" />
         support@amanahacademia.com
       </a>
     </li>
     <li>
       <a class="flex items-center px-2" href="https://www.instagram.com/amanahacademia" rel="noopener noreferrer">
-        <InstagramIcon width={20} height={20} class="mr-2" />
+        <InstagramIcon width={20} height={20} class="mr-2 invert" />
         @amanahacademia
       </a>
     </li>

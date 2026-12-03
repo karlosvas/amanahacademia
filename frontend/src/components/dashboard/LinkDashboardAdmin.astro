@@ -18,7 +18,7 @@ const { title, subtitle, role } = Astro.props;
   gap-3
   p-3
   rounded-xl
-  hover:bg-[#ff9090]
+  hover:bg-lightSalmon
   transition-colors
   group
   item
@@ -30,10 +30,10 @@ const { title, subtitle, role } = Astro.props;
   </div>
   <div class="flex-1">
     <h4 class="text-sm font-semibold">{title.charAt(0).toUpperCase() + title.slice(1)}</h4>
-    <p class="text-xs text-gray-900">{subtitle}</p>
+    <p class="text-xs text-black">{subtitle}</p>
   </div>
   <svg
-    class="w-5 h-5 text-gray-900 group-hover/item:text-lightRed transition-colors"
+    class="w-5 h-5 text-black group-hover/item:text-lightRed transition-colors"
     fill="none"
     stroke="currentColor"
     viewBox="0 0 24 24"

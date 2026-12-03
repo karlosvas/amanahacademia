@@ -12,20 +12,20 @@ const { booking, iconType } = Astro.props;
 
 const statusConfig = {
   accepted: {
-    bg: "bg-green-50",
-    text: "text-green-700",
+    bg: "bg-successSoft",
+    text: "text-success",
   },
   cancelled: {
-    bg: "bg-orange-50",
-    text: "text-orange-700",
+    bg: "bg-errorSoft",
+    text: "text-error",
   },
   pending: {
-    bg: "bg-yellow-50",
-    text: "text-yellow-700",
+    bg: "bg-warningSoft",
+    text: "text-warning",
   },
   rejected: {
-    bg: "bg-gray-50",
-    text: "text-gray-700",
+    bg: "bg-smoothBrown",
+    text: "text-muted",
   },
 };
 
@@ -34,7 +34,7 @@ const statusStyle = statusConfig[status as keyof typeof statusConfig] || statusC
 ---
 
 <div
-  class={`bg-[#fff4e1] group flex flex-col sm:flex-row items-start sm:items-center rounded-xl p-4 sm:p-6 w-full gap-4 sm:gap-0`}
+  class={`bg-white group flex flex-col sm:flex-row items-start sm:items-center rounded-xl p-4 sm:p-6 w-full gap-4 sm:gap-0`}
 >
   <div
     class="flex flex-row sm:flex-col items-center justify-start sm:justify-between sm:align-middle p-2 gap-3 sm:gap-3"
@@ -49,53 +49,53 @@ const statusStyle = statusConfig[status as keyof typeof statusConfig] || statusC
 
   <div class="sm:mx-6 flex-grow w-full sm:w-auto">
     <div class="flex items-center gap-2 mb-3">
-      <span class="text-sm font-semibold text-gray-600">Estado:</span>
+      <span class="text-sm font-semibold text-muted">Estado:</span>
       <span
         class={`${statusStyle.text} ${statusStyle.bg} px-3 py-1 rounded-full text-sm font-bold capitalize border shadow-sm`}
       >
         {booking.status}
       </span>
     </div>
-    <h3 class="font-display text-lg font-bold text-gray-800 mb-1">{booking.title}</h3>
-    <p class="text-sm text-gray-600 leading-relaxed">{booking.description}</p>
+    <h3 class="font-display text-lg font-bold text-black mb-1">{booking.title}</h3>
+    <p class="text-sm text-muted leading-relaxed">{booking.description}</p>
   </div>
 
   <div
-    class="flex flex-row sm:flex-col gap-3 sm:gap-2 w-full sm:min-w-[140px] bg-white/50 p-0 md:p-4 rounded-lg border border-gray-200/50 shadow-sm text-sm justify-center"
+    class="flex flex-row sm:flex-col gap-3 sm:gap-2 w-full sm:min-w-[140px] bg-white/50 p-0 md:p-4 rounded-lg border border-lightBrown/30 shadow-sm text-sm justify-center"
   >
     <div class="flex items-center gap-2">
-      <svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
           stroke-linecap="round"
           stroke-linejoin="round"
           stroke-width="2"
           d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
       </svg>
-      <p class="font-bold text-gray-700">
+      <p class="font-bold text-muted">
         {booking.startTime?.split("T")[0].split("-").reverse().join("/")}
       </p>
     </div>
     <div class="flex items-center gap-2">
-      <svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
           stroke-linecap="round"
           stroke-linejoin="round"
           stroke-width="2"
           d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
       </svg>
-      <p class="font-semibold text-gray-700">
+      <p class="font-semibold text-muted">
         {booking.startTime?.split("T")[1].split(":").slice(0, 2).join(":")}
       </p>
     </div>
     <div class="flex items-center gap-2">
-      <svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
           stroke-linecap="round"
           stroke-linejoin="round"
           stroke-width="2"
           d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
       </svg>
-      <p class="font-semibold text-gray-700">
+      <p class="font-semibold text-muted">
         {booking.endTime?.split("T")[1].split(":").slice(0, 2).join(":")}
       </p>
     </div>

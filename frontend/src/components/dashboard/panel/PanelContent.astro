@@ -4,10 +4,10 @@ import StatsCard from "../StatsCard.astro";
 
 <section>
   <h1 class="font-display font-bold text-3xl text-red">Artículos</h1>
-  <div class="bg-[#fff4e1] rounded-xl shadow-sm border border-[#fee8d6] p-6">
+  <div class="bg-white rounded-xl shadow-sm border border-smoothBrown p-6">
     <div class="mb-6">
-      <h2 class="font-display text-xl font-bold text-[#131313] mb-2">Click en articulos</h2>
-      <p class="text-[#8a4141] text-sm">Evolución de clics en artículos en los últimos 12 meses</p>
+      <h2 class="font-display text-xl font-bold text-black mb-2">Click en articulos</h2>
+      <p class="text-muted text-sm">Evolución de clics en artículos en los últimos 12 meses</p>
     </div>
 
     <div class="relative" style="height: 400px;">
@@ -23,6 +23,7 @@ import StatsCard from "../StatsCard.astro";
   import type { MetricsResponse } from "@/types/types";
   import { mapToMonths, parseArticleMetricData } from "@/utils/metrics";
   import Chart from "chart.js/auto";
+  import { themeColor, withAlpha } from "@/utils/theme-colors";
 
   document.addEventListener("DOMContentLoaded", async () => {
     const ctx = document.getElementById("activeUsersChart") as HTMLCanvasElement;
@@ -64,8 +65,8 @@ import StatsCard from "../StatsCard.astro";
       const articleClicksData = mapToMonths(articleClicksMap, labels, monthLabels);
 
       const gradient = ctx.getContext("2d")!.createLinearGradient(0, 0, 0, 400);
-      gradient.addColorStop(0, "#b2443a");
-      gradient.addColorStop(1, "#fa8072");
+      gradient.addColorStop(0, themeColor("light-red"));
+      gradient.addColorStop(1, themeColor("salmon"));
 
       new Chart(ctx, {
         type: "bar",
@@ -76,10 +77,10 @@ import StatsCard from "../StatsCard.astro";
               label: "Clics por Artículo",
               data: articleClicksData,
               backgroundColor: gradient,
-              borderColor: "#6d0006",
+              borderColor: themeColor("red"),
               borderWidth: 2,
               borderRadius: 8,
-              hoverBackgroundColor: "#fa8072",
+              hoverBackgroundColor: themeColor("salmon"),
             },
           ],
         },
@@ -92,11 +93,11 @@ import StatsCard from "../StatsCard.astro";
               display: false,
             },
             tooltip: {
-              backgroundColor: "rgba(95, 73, 73, 0.95)",
-              titleColor: "#fff4e1",
-              bodyColor: "#fee8d6",
+              backgroundColor: withAlpha(themeColor("black"), 0.92),
+              titleColor: themeColor("background"),
+              bodyColor: themeColor("background"),
               padding: 12,
-              borderColor: "rgba(178, 68, 58, 0.3)",
+              borderColor: withAlpha(themeColor("light-red"), 0.3),
               borderWidth: 1,
               displayColors: false,
               callbacks: {
@@ -111,14 +112,14 @@ import StatsCard from "../StatsCard.astro";
             y: {
               beginAtZero: true,
               ticks: {
-                color: "#8a4141",
+                color: themeColor("muted"),
                 font: { size: 12 },
               },
-              grid: { color: "rgba(138, 65, 65, 0.1)" },
+              grid: { color: withAlpha(themeColor("muted"), 0.15) },
             },
             x: {
               ticks: {
-                color: "#8a4141",
+                color: themeColor("muted"),
                 font: { size: 11 },
                 maxRotation: 45,
                 minRotation: 45,

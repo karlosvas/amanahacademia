@@ -22,10 +22,10 @@ if (booking) {
   startDate = booking.startTime ? new Date(booking.startTime) : null;
   endDate = booking.endTime ? new Date(booking.endTime) : null;
   const statusColors = {
-    accepted: "bg-green-100 text-green-800 border-green-300",
-    pending: "bg-yellow-100 text-yellow-800 border-yellow-300",
-    cancelled: "bg-red-100 text-red-800 border-red-300",
-    rejected: "bg-gray-100 text-gray-800 border-gray-300",
+    accepted: "bg-successSoft text-success border-success/40",
+    pending: "bg-warningSoft text-warning border-warning/40",
+    cancelled: "bg-errorSoft text-error border-error/40",
+    rejected: "bg-smoothBrown text-muted border-lightBrown",
   };
   const statusText = {
     accepted: "Confirmada",
@@ -57,7 +57,7 @@ const PayloadNoClass = {
     <article
       data-showDetails={showDetails}
       data-class-id={booking.uid}
-      class={`${showDetails ? "" : "carousel-slide absolute top-1/2 left-1/2 h-auto"} active cursor-pointer select-none flex flex-col items-center justify-center w-10/12 max-w-lg bg-gradient-to-br from-gray-50 to-gray-100 dark:from-[#412c26] dark:to-[#583931] rounded-2xl`}
+      class={`${showDetails ? "" : "carousel-slide absolute top-1/2 left-1/2 h-auto"} active cursor-pointer select-none flex flex-col items-center justify-center w-10/12 max-w-lg bg-gradient-to-br from-white to-smoothBrown rounded-2xl`}
       style={showDetails ? "" : "transform: translate(-50%, -50%);"}
       data-index={showDetails ? null : i}
       aria-hidden={showDetails ? false : i !== 0}
@@ -69,7 +69,7 @@ const PayloadNoClass = {
             aria-hidden="true"
           />
           <div
-            class={`${showDetails ? "" : "carousel-img"}  relative  rounded-xl hover:shadow-red-500/20 transition-all duration-300 ease-out p-6 md:p-8 text-gray-600 dark:text-gray-300`}
+            class={`${showDetails ? "" : "carousel-img"}  relative  rounded-xl hover:shadow-red/20 transition-all duration-300 ease-out p-6 md:p-8 text-muted`}
           >
             {/* Header con título y estado */}
             <div class="flex flex-col items-center gap-3 mb-6">
@@ -83,7 +83,7 @@ const PayloadNoClass = {
                   />
                 </svg>
               </div>
-              <h3 class="font-display text-xl lg:text-2xl font-bold text-gray-800 dark:text-gray-100">
+              <h3 class="font-display text-xl lg:text-2xl font-bold text-black">
                 Reserva Grupal <br />
                 {title}
               </h3>
@@ -93,7 +93,7 @@ const PayloadNoClass = {
             {/* Información de fecha y hora */}
             {startDate && (
               <div class="space-y-3 mb-6">
-                <div class="flex items-center justify-center gap-2 text-gray-700 dark:text-gray-300">
+                <div class="flex items-center justify-center gap-2 text-black">
                   <svg class="w-5 h-5 text-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       stroke-linecap="round"
@@ -111,7 +111,7 @@ const PayloadNoClass = {
                     })}
                   </span>
                 </div>
-                <div class="flex items-center justify-center gap-2 text-gray-700 dark:text-gray-300">
+                <div class="flex items-center justify-center gap-2 text-black">
                   <svg class="w-5 h-5 text-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       stroke-linecap="round"
@@ -132,7 +132,7 @@ const PayloadNoClass = {
             {booking.organizer && (
               <div class="bg-lightBrown/20 rounded-xl p-4 mb-4">
                 <p class="text-xs  mb-1">Profesor</p>
-                <p class="text-sm md:text-base font-semibold text-gray-800">{booking.organizer.name}</p>
+                <p class="text-sm md:text-base font-semibold text-black">{booking.organizer.name}</p>
                 <p class="text-xs ">{booking.organizer.email}</p>
               </div>
             )}
@@ -144,8 +144,8 @@ const PayloadNoClass = {
 
             {/* Razón de cancelación si existe */}
             {booking.cancellationReason && (
-              <div class="mt-4 bg-red-50 border border-red-200 rounded-lg p-3">
-                <p class="text-xs text-red-700">
+              <div class="mt-4 bg-errorSoft border border-error/30 rounded-lg p-3">
+                <p class="text-xs text-error">
                   <strong>Motivo:</strong> {booking.cancellationReason}
                 </p>
               </div>
@@ -156,7 +156,7 @@ const PayloadNoClass = {
     </article>
   ) : (
     <article class="cursor-pointer select-none flex flex-col items-center justify-center w-full h-full">
-      <figure class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-[#412c26] dark:to-[#583931] rounded-2xl p-8 max-w-md w-full shadow-lg">
+      <figure class="bg-gradient-to-br from-white to-smoothBrown rounded-2xl p-8 max-w-md w-full shadow-lg">
         <div class="flex flex-col items-center text-center space-y-4">
           <div class="w-16 h-16 bg-red/10 rounded-full flex items-center justify-center">
             <svg
@@ -174,10 +174,10 @@ const PayloadNoClass = {
               />
             </svg>
           </div>
-          <h3 class="font-display text-xl font-bold text-gray-800 dark:text-gray-100">
+          <h3 class="font-display text-xl font-bold text-black">
             {data?.no_classes.title || PayloadNoClass.no_classes.title}{" "}
           </h3>
-          <p class="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
+          <p class="text-muted text-sm sm:text-base">
             {data?.no_classes.description || PayloadNoClass.no_classes.description}
           </p>
           <div class="pt-2">
@@ -342,6 +342,6 @@ const PayloadNoClass = {
 
   .carousel-dot:hover {
     transform: scale(1.15) !important;
-    background-color: #f87171 !important;
+    background-color: var(--color-light-red) !important;
   }
 </style>

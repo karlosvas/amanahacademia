@@ -27,6 +27,7 @@ import type {
   UserRequest,
 } from "@/types/bakend-types";
 import type { Auth, User } from "firebase/auth";
+import { themeColor } from "@/utils/theme-colors";
 
 const firebaseConfig = {
   apiKey: import.meta.env.PUBLIC_FIREBASE_API_KEY,
@@ -91,7 +92,7 @@ export function submitFormToRegisterOrLogin(
   }>((resolve) => {
     const validation = new globalThis.JustValidate(form, {
       errorFieldCssClass: "border-red",
-      errorLabelStyle: { color: "#e53e3e", fontSize: "0.875rem" },
+      errorLabelStyle: { color: themeColor("error"), fontSize: "0.875rem" },
     });
 
     validation

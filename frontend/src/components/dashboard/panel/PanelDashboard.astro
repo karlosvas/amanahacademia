@@ -70,8 +70,8 @@ if (metrics.success && metrics.data.rows.length > 0) {
 ---
 
 <div class="mb-8">
-  <h1 class="font-display text-3xl font-bold text-[#131313] mb-2">Panel de Administración</h1>
-  <p class="text-[#8a4141]">Monitoreo y estadísticas de Amanah Academia</p>
+  <h1 class="font-display text-3xl font-bold text-black mb-2">Panel de Administración</h1>
+  <p class="text-muted">Monitoreo y estadísticas de Amanah Academia</p>
 </div>
 <!-- Stats Cards -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -101,20 +101,20 @@ if (metrics.success && metrics.data.rows.length > 0) {
   />
 </div>
 
-<div class="bg-[#fff4e1] rounded-xl shadow-sm border border-[#fee8d6] p-6">
+<div class="bg-white rounded-xl shadow-sm border border-smoothBrown p-6">
   <div class="mb-6">
-    <h2 class="font-display text-xl font-bold text-[#131313] mb-2">Analíticas</h2>
-    <p class="text-[#8a4141] text-sm">
+    <h2 class="font-display text-xl font-bold text-black mb-2">Analíticas</h2>
+    <p class="text-muted text-sm">
       Evolución de la web en los últimos 12 meses (desde <span id="chartDateRange">...</span>)
     </p>
   </div>
 
   <div class="relative" style="height: 400px;">
     <!-- Loading indicator -->
-    <div id="chartLoading" class="absolute inset-0 flex items-center justify-center bg-[#fff4e1] z-10">
+    <div id="chartLoading" class="absolute inset-0 flex items-center justify-center bg-white z-10">
       <div class="text-center">
-        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#b2443a]"></div>
-        <p class="mt-4 text-[#8a4141]">Cargando analíticas...</p>
+        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-lightRed"></div>
+        <p class="mt-4 text-muted">Cargando analíticas...</p>
       </div>
     </div>
     <canvas id="activeUsersChart" class="w-full h-full" style="opacity: 0;"></canvas>
@@ -127,6 +127,7 @@ if (metrics.success && metrics.data.rows.length > 0) {
   import { log } from "@/services/logger";
   import { parseArticleMetricData, parseUsersMetricData, parseClassMetricData, mapToMonths } from "@/utils/metrics";
   import Chart from "chart.js/auto";
+  import { themeColor, withAlpha } from "@/utils/theme-colors";
 
   let chartInstance: Chart | null = null;
   let chartInitialized = false;
@@ -142,7 +143,7 @@ if (metrics.success && metrics.data.rows.length > 0) {
       if (loadingEl) {
         loadingEl.innerHTML = `
           <div class="text-center">
-            <p class="text-[#8a4141]">Debes estar autenticado para ver las analíticas</p>
+            <p class="text-muted">Debes estar autenticado para ver las analíticas</p>
           </div>
         `;
       }
@@ -161,8 +162,8 @@ if (metrics.success && metrics.data.rows.length > 0) {
 
     // Crear gradiente para el fondo del área
     const gradient = ctx.getContext("2d")!.createLinearGradient(0, 0, 0, 400);
-    gradient.addColorStop(0, "rgba(178, 68, 58, 0.25)");
-    gradient.addColorStop(1, "rgba(178, 68, 58, 0)");
+    gradient.addColorStop(0, withAlpha(themeColor("light-red"), 0.25));
+    gradient.addColorStop(1, withAlpha(themeColor("light-red"), 0));
 
     const now = new Date();
     const currentMonth = now.getMonth(); // 0 = Enero, 11 = Diciembre
@@ -263,40 +264,40 @@ if (metrics.success && metrics.data.rows.length > 0) {
             {
               label: "Usuarios Activos",
               data: activeUsersChartData,
-              borderColor: "#b2443a",
+              borderColor: themeColor("light-red"),
               backgroundColor: gradient,
               borderWidth: 3,
               fill: true,
               tension: 0.4,
               pointRadius: 4,
-              pointBackgroundColor: "#b2443a",
+              pointBackgroundColor: themeColor("light-red"),
             },
             {
               label: "Sesiones",
               data: sessionsChartData,
-              borderColor: "#fa8072",
-              backgroundColor: "rgba(250, 128, 114, 0.1)",
+              borderColor: themeColor("salmon"),
+              backgroundColor: withAlpha(themeColor("salmon"), 0.1),
               borderWidth: 3,
               fill: true,
               tension: 0.4,
               pointRadius: 4,
-              pointBackgroundColor: "#fa8072",
+              pointBackgroundColor: themeColor("salmon"),
             },
             {
               label: "Reservas de Clases",
               data: labels.map((l) => totalByMonth.get(getMonthKey(l)) || 0),
-              borderColor: "#6d0006",
-              backgroundColor: "rgba(109, 0, 6, 0.1)",
+              borderColor: themeColor("red"),
+              backgroundColor: withAlpha(themeColor("red"), 0.1),
               borderWidth: 3,
               fill: true,
               tension: 0.4,
               pointRadius: 4,
-              pointBackgroundColor: "#6d0006",
+              pointBackgroundColor: themeColor("red"),
             },
             {
               label: "Clics de Artículos",
               data: articleClicksData,
-              borderColor: "#ffbba8",
+              borderColor: themeColor("light-salmon"),
               borderWidth: 2,
               borderDash: [5, 5],
               fill: false,
@@ -320,7 +321,7 @@ if (metrics.success && metrics.data.rows.length > 0) {
                   size: 13,
                   family: "'Inter', sans-serif",
                 },
-                color: "#8a4141",
+                color: themeColor("muted"),
                 boxWidth: 8,
                 boxHeight: 8,
               },
@@ -333,11 +334,11 @@ if (metrics.success && metrics.data.rows.length > 0) {
               },
             },
             tooltip: {
-              backgroundColor: "rgba(95, 73, 73, 0.95)",
-              titleColor: "#fff4e1",
-              bodyColor: "#fee8d6",
+              backgroundColor: withAlpha(themeColor("black"), 0.92),
+              titleColor: themeColor("background"),
+              bodyColor: themeColor("background"),
               padding: 12,
-              borderColor: "rgba(178, 68, 58, 0.3)",
+              borderColor: withAlpha(themeColor("light-red"), 0.3),
               borderWidth: 1,
               displayColors: false,
               callbacks: {
@@ -374,7 +375,7 @@ if (metrics.success && metrics.data.rows.length > 0) {
               min: 0,
               max: Math.max(...activeUsersChartData, ...sessionsChartData, ...bookingsData, ...articleClicksData) * 1.2,
               ticks: {
-                color: "#8a4141",
+                color: themeColor("muted"),
                 font: {
                   size: 12,
                 },
@@ -383,7 +384,7 @@ if (metrics.success && metrics.data.rows.length > 0) {
                 },
               },
               grid: {
-                color: "rgba(138, 65, 65, 0.1)",
+                color: withAlpha(themeColor("muted"), 0.15),
               },
               border: {
                 display: false,
@@ -391,7 +392,7 @@ if (metrics.success && metrics.data.rows.length > 0) {
             },
             x: {
               ticks: {
-                color: "#8a4141",
+                color: themeColor("muted"),
                 font: {
                   size: 12,
                 },
@@ -442,12 +443,12 @@ if (metrics.success && metrics.data.rows.length > 0) {
       if (loadingEl) {
         loadingEl.innerHTML = `
           <div class="text-center">
-            <svg class="mx-auto h-12 w-12 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="mx-auto h-12 w-12 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
-            <p class="mt-4 text-[#8a4141] font-semibold">Error al cargar las analíticas</p>
-            <p class="mt-2 text-sm text-[#8a4141]">${error instanceof Error ? error.message : "Error desconocido"}</p>
-            <button onclick="location.reload()" class="mt-4 px-4 py-2 bg-[#b2443a] text-white rounded-lg hover:bg-[#8a4141]">
+            <p class="mt-4 text-muted font-semibold">Error al cargar las analíticas</p>
+            <p class="mt-2 text-sm text-muted">${error instanceof Error ? error.message : "Error desconocido"}</p>
+            <button onclick="location.reload()" class="mt-4 px-4 py-2 bg-lightRed text-white rounded-lg hover:bg-red">
               Reintentar
             </button>
           </div>

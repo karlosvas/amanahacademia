@@ -12,8 +12,8 @@ const server = Astro.props.server ?? true;
       // Si renderizas desde el cliente (no SSR)
       <>
         <img src="" alt="" class="avatar-img w-8 h-8 rounded-full object-cover" style="display:none" />
-        <div id="avatar-default" class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-200">
-          <PersonIcon class="w-4 h-4 text-gray-800" />
+        <div id="avatar-default" class="flex items-center justify-center w-8 h-8 rounded-full bg-smoothBrown">
+          <PersonIcon class="w-4 h-4 text-black" />
         </div>
       </>
     ) : info?.url_img ? (

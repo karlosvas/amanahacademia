@@ -19,11 +19,11 @@ const questionTypeLabel: Record<QuestionType, string> = {
 };
 
 const questionTypeStyle: Record<QuestionType, string> = {
-  text: "bg-[#f2e2d8] text-[#8a4141]",
-  number: "bg-[#f2e2d8] text-[#8a4141]",
-  radio: "bg-[#ffe0b3] text-[#8a4141]",
-  checkbox: "bg-[#ffe0b3] text-[#8a4141]",
-  textarea: "bg-[#f7dcd6] text-[#6d0006]",
+  text: "bg-smoothBrown text-muted",
+  number: "bg-smoothBrown text-muted",
+  radio: "bg-warningSoft text-warning",
+  checkbox: "bg-warningSoft text-warning",
+  textarea: "bg-lightSalmon/40 text-red",
 };
 
 const SUBMITTED_AT_QUESTION_ID = "__submitted_at";
@@ -144,7 +144,7 @@ const submittedAtText = (() => {
 ---
 
 <article
-  class="w-full overflow-x-hidden bg-[#fff4e1] rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border border-[#fee8d6] mb-6"
+  class="w-full overflow-x-hidden bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border border-smoothBrown mb-6"
 >
   <header
     class="flex items-start justify-between gap-4 mb-4 cursor-pointer"
@@ -155,18 +155,18 @@ const submittedAtText = (() => {
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={icons[iconType]} />
       </div>
       <div>
-        <h3 class="font-display text-[#131313] text-xl font-bold break-all">{surveyOwnerEmail}</h3>
-        <p class="text-[#8a4141] text-sm">Enviada el {submittedAtText}</p>
+        <h3 class="font-display text-black text-xl font-bold break-all">{surveyOwnerEmail}</h3>
+        <p class="text-muted text-sm">Enviada el {submittedAtText}</p>
       </div>
     </div>
 
     <div class="flex items-center gap-2">
-      <span class="px-3 py-1 rounded-full bg-[#ffbba8]/30 text-[#8a4141] text-xs font-semibold">
+      <span class="px-3 py-1 rounded-full bg-lightSalmon/30 text-muted text-xs font-semibold">
         {displayValidQuestions.length} preguntas contestadas
       </span>
       <svg
         data-chevron
-        class="w-5 h-5 text-[#8a4141] transition-transform duration-300"
+        class="w-5 h-5 text-muted transition-transform duration-300"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -178,58 +178,58 @@ const submittedAtText = (() => {
 
   <div class="max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
-      <div class="rounded-lg border border-[#fee8d6] bg-[#fff8ef] p-3">
-        <p class="text-xs text-[#8a4141] font-semibold uppercase tracking-wide">Email usuario</p>
-        <p class="text-sm text-[#131313] break-all">{survey.userEmail}</p>
+      <div class="rounded-lg border border-smoothBrown bg-background p-3">
+        <p class="text-xs text-muted font-semibold uppercase tracking-wide">Email usuario</p>
+        <p class="text-sm text-black break-all">{survey.userEmail}</p>
       </div>
-      <div class="rounded-lg border border-[#fee8d6] bg-[#fff8ef] p-3">
-        <p class="text-xs text-[#8a4141] font-semibold uppercase tracking-wide">Survey ID</p>
-        <p class="text-sm text-[#131313] break-all">{survey.id}</p>
+      <div class="rounded-lg border border-smoothBrown bg-background p-3">
+        <p class="text-xs text-muted font-semibold uppercase tracking-wide">Survey ID</p>
+        <p class="text-sm text-black break-all">{survey.id}</p>
       </div>
     </div>
 
     <div class="space-y-3">
       {
         displayQuestions.length === 0 ? (
-          <p class="text-sm text-[#8a4141] italic">Esta encuesta no contiene preguntas.</p>
+          <p class="text-sm text-muted italic">Esta encuesta no contiene preguntas.</p>
         ) : (
           displayQuestions.map((question, index) => (
-            <section class="rounded-lg border border-[#fee8d6] bg-[#fff8ef] p-4">
+            <section class="rounded-lg border border-smoothBrown bg-background p-4">
               <div class="flex flex-wrap items-center gap-2 mb-2">
-                <span class="text-sm font-bold text-[#6d0006]">Pregunta {index + 1}</span>
+                <span class="text-sm font-bold text-red">Pregunta {index + 1}</span>
                 <span class={`text-xs px-2 py-1 rounded-full font-semibold ${questionTypeStyle[question.type]}`}>
                   {questionTypeLabel[question.type] ?? question.type}
                 </span>
                 <span
                   class={`text-xs px-2 py-1 rounded-full font-semibold ${
-                    question.required ? "bg-[#ffd5cf] text-[#6d0006]" : "bg-[#ece9e4] text-[#6b6b6b]"
+                    question.required ? "bg-lightSalmon/50 text-red" : "bg-smoothBrown text-muted"
                   }`}
                 >
                   {question.required ? "Obligatoria" : "Opcional"}
                 </span>
               </div>
 
-              <p class="text-[#131313] font-medium mb-2">{question.label}</p>
+              <p class="text-black font-medium mb-2">{question.label}</p>
 
               {shouldShowInlineAnswer(question) && (
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
                   <div class="md:col-span-2">
-                    <span class="text-[#8a4141] font-semibold">Respuesta:</span>
-                    <span class="text-[#131313] ml-1">{resolveInlineAnswer(question)}</span>
+                    <span class="text-muted font-semibold">Respuesta:</span>
+                    <span class="text-black ml-1">{resolveInlineAnswer(question)}</span>
                   </div>
                 </div>
               )}
 
               {resolveDisplayedOptions(question).length > 0 && (
                 <div class="mt-3">
-                  <p class="text-xs font-semibold text-[#8a4141] uppercase tracking-wide mb-2">Opciones</p>
+                  <p class="text-xs font-semibold text-muted uppercase tracking-wide mb-2">Opciones</p>
                   <div class="flex flex-wrap gap-2.5">
                     {resolveDisplayedOptions(question).map((option) => (
                       <span
                         class={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
                           isSelectedOption(question, option)
-                            ? "bg-[#ffd5cf] text-[#6d0006] border-[#f2a89e] font-semibold shadow-sm"
-                            : "bg-[#fff4e1] text-[#8a4141] border-[#efcfbf]"
+                            ? "bg-lightSalmon/50 text-red border-salmon font-semibold shadow-sm"
+                            : "bg-white text-muted border-lightBrown/50"
                         }`}
                       >
                         {option}

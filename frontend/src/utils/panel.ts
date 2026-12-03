@@ -8,8 +8,8 @@ export const icons = {
 export type IconType = keyof typeof icons;
 
 export const iconColors: Record<IconType, string> = {
-  users: "bg-[#b2443a]/20 text-[#6d0006]",
-  active: "bg-[#fa8072]/20 text-[#6d0006]",
-  new: "bg-[#d89c8d]/30 text-[#8a4141]",
-  conversion: "bg-[#ffbba8]/30 text-[#8a4141]",
+  users: "bg-lightRed/20 text-red",
+  active: "bg-salmon/20 text-red",
+  new: "bg-lightBrown/30 text-muted",
+  conversion: "bg-lightSalmon/30 text-muted",
 };

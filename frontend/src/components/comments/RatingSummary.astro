@@ -45,7 +45,7 @@ const reviewsLabel = (pluralCategory === "one" ? data.summary.review_one : data.
               <li class="flex items-center gap-3 text-sm">
                 <span class="flex w-8 shrink-0 items-center justify-end gap-1 font-medium tabular-nums">
                   {stars}
-                  <StarIcon class="text-[#F29C2C]" width={12} height={12} />
+                  <StarIcon class="text-star" width={12} height={12} />
                 </span>
                 <div class="h-2 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-black)_14%,transparent)]">
                   <div class="rating-bar h-full rounded-full bg-salmon" style={`width: ${percentage}%; --i: ${i}`} />
@@ -64,7 +64,7 @@ const reviewsLabel = (pluralCategory === "one" ? data.summary.review_one : data.
   <div class="mt-8 flex border-t border-lightBrown pt-6 sm:justify-end">
     <button
       id="open-comment-modal"
-      class="w-full rounded-lg bg-red px-8 py-3.5 text-base font-semibold text-gray-50 transition-colors duration-200 hover:bg-lightRed sm:w-auto"
+      class="w-full rounded-lg bg-red px-8 py-3.5 text-base font-semibold text-white transition-colors duration-200 hover:bg-lightRed sm:w-auto"
     >
       {data.button}
     </button>

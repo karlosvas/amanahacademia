@@ -3,29 +3,47 @@
 @import "tailwindcss/utilities";
 
 .dark {
-  background-color: var(--color-brown, #fff);
-  color: var(--color-white, #fff);
-  outline-color: var(--color-white, #fff);
-  --color-custom-gray: #4b5563; /* Color personalizado */
-  --color-red: #eb5e61; /* Rojo acento más vivo */
-  --color-light-red: #fe9090; /* Rojo suave brillante */
-  --color-salmon: #ff8c7a; /* Salmón adaptado */
-  --color-light-salmon: #ffb5a7; /* Versión clara para destacar */
-  --color-light-brown: #a6786d; /* Marrón cálido apagado */
-  --color-brown: #5f4949; /* Marrón profundo */
-  --color-smooth-brown: #3a2b2b; /* Fondo marrón oscuro muy suave */
-  --color-white: #131313; /* Blanco cálido (no puro) */
-  --color-black: #f3f3f3; /* Fondo base casi negro */
-  --color-background: #5f4949;
-  --skeleton-base: #4a3838;
-  --skeleton-shine: #6b5252;
+  background-color: var(--color-background);
+  color: var(--color-black);
+  outline-color: var(--color-black);
+  --color-red: #f5a99a;
+  --color-light-red: #f9c6bb;
+  --color-salmon: #e8957f;
+  --color-light-salmon: #f3c2b5;
+  --color-light-brown: #a37d71;
+  --color-brown: #3a2d29;
+  --color-smooth-brown: #2a211e;
+  --color-white: #241c1a;
+  --color-black: #eee5e1;
+  --color-background: #1d1715;
+  --color-card: #2a211e;
+  --color-muted: #bfaca6;
+  --color-on-brown: #eee5e1;
+  --color-star: #f29c2c;
+  --color-success: #7fd3a4;
+  --color-success-soft: #1f2c24;
+  --color-warning: #f2c46d;
+  --color-warning-soft: #332918;
+  --color-error: #ff8f85;
+  --color-error-soft: #3a201d;
+  --color-info: #93c0f0;
+  --color-info-soft: #1c2531;
+  --color-hero-overlay: rgb(52 10 12 / 0.75);
+  --color-glow: rgb(255 120 60 / 0.5);
+  --color-backdrop: rgb(30 27 27 / 0.7);
+  --color-terminal-bg: #111827;
+  --color-terminal-surface: #374151;
+  --color-terminal-text: #f3f4f6;
+  --color-terminal-green: #86efac;
+  --color-terminal-green-soft: #bbf7d0;
+  --skeleton-base: #2a211e;
+  --skeleton-shine: #3a2d29;
 }
 
 .light {
   background-color: var(--color-background);
-  color: var(--color-black, #000);
-  outline-color: var(--color-black, #000);
-  --color-custom-gray: #f1faff;
+  color: var(--color-black);
+  outline-color: var(--color-black);
   --color-red: #6d0006;
   --color-light-red: #b2443a;
   --color-salmon: #fa8072;
@@ -36,6 +54,26 @@
   --color-white: #fff4e1;
   --color-black: #131313;
   --color-background: #fff4e1;
+  --color-card: #ffbba8;
+  --color-muted: #8a4141;
+  --color-on-brown: #fff4e1;
+  --color-star: #f29c2c;
+  --color-success: #1f7a4d;
+  --color-success-soft: #e3f4ea;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fff1d1;
+  --color-error: #b42318;
+  --color-error-soft: #fde7e4;
+  --color-info: #1d5fa8;
+  --color-info-soft: #e6f0fb;
+  --color-hero-overlay: transparent;
+  --color-glow: rgb(255 120 60 / 0.5);
+  --color-backdrop: rgb(30 27 27 / 0.7);
+  --color-terminal-bg: #111827;
+  --color-terminal-surface: #374151;
+  --color-terminal-text: #f3f4f6;
+  --color-terminal-green: #86efac;
+  --color-terminal-green-soft: #bbf7d0;
   --skeleton-base: #fcdcc8;
   --skeleton-shine: #fff4e1;
 }
@@ -56,7 +94,7 @@ html {
   /* Prefer thin, minimal scrollbars; colors come from the theme variables (.light / .dark)
      Provides a sensible default for Firefox and a custom WebKit thumb for Chromium-based browsers. */
   scrollbar-width: thin; /* Firefox */
-  scrollbar-color: var(--color-light-brown, #d89c8d) transparent; /* Firefox thumb / track */
+  scrollbar-color: var(--color-light-brown) transparent; /* Firefox thumb / track */
 }
 
 /* WebKit-based browsers (Chrome, Edge, Safari) */
@@ -70,18 +108,19 @@ html::-webkit-scrollbar-track {
 }
 
 html::-webkit-scrollbar-thumb {
-  background-color: var(--color-light-brown, #d89c8d);
+  background-color: var(--color-light-brown);
   border-radius: 999px;
   border: 2px solid transparent; /* creates spacing so it feels minimal */
   background-clip: padding-box;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--color-black) 6%, transparent);
   transition:
     background-color 160ms ease,
     transform 160ms ease;
 }
 
 html::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-salmon, #ff8c7a);
+  background-color: var(--color-salmon);
   transform: translateX(0);
 }
 
@@ -112,12 +151,16 @@ body {
 }
 
 input[type="checkbox"] {
-  accent-color: #ff4d4f;
+  accent-color: var(--color-red);
+}
+
+::placeholder {
+  color: color-mix(in srgb, var(--color-muted) 70%, transparent);
 }
 
 ::selection {
   background-color: var(--color-light-red);
-  color: white;
+  color: var(--color-white);
 }
 
 * {
@@ -140,7 +183,7 @@ dialog.modal[closing] {
 }
 
 dialog.modal::backdrop {
-  background: rgba(30, 27, 27, 0.7);
+  background: var(--color-backdrop);
   backdrop-filter: blur(12px) brightness(0.95);
 }
 

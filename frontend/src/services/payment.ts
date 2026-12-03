@@ -5,6 +5,7 @@ import type {
 } from "@/types/bakend-types";
 import { getErrorFrontStripe, FrontendStripe } from "@/enums/enums";
 import { log } from "./logger";
+import { themeColor, withAlpha } from "@/utils/theme-colors";
 
 const MAX_WEEKS = 12;
 
@@ -168,12 +169,12 @@ export async function initializeStripe(
       theme: "stripe",
       variables: {
         // Colores principales
-        colorPrimary: "#eb5e61", // Color principal botones
-        colorBackground: "transparent", // Fondo general
-        colorText: "#808080", // Texto principal (gris)
-        colorTextSecondary: "#8a4141", // Texto secundario / placeholders
-        colorDanger: "#fa8072", // Mensajes de error
-        colorSuccess: "#28a745", // Mensajes correctos
+        colorPrimary: themeColor("red"),
+        colorBackground: themeColor("white"),
+        colorText: themeColor("black"),
+        colorTextSecondary: themeColor("muted"),
+        colorDanger: themeColor("error"),
+        colorSuccess: themeColor("success"),
 
         // Tipografía
         fontSizeBase: "16px",
@@ -185,19 +186,19 @@ export async function initializeStripe(
       rules: {
         ".Input": {
           padding: "10px",
-          border: "1px solid #ddd",
+          border: `1px solid ${themeColor("light-brown")}`,
         },
         ".Input:focus": {
-          borderColor: "#6d0006",
+          borderColor: themeColor("red"),
         },
         ".Button": {
-          backgroundColor: "#6d0006",
-          color: "#fff",
+          backgroundColor: themeColor("red"),
+          color: themeColor("white"),
         },
         ".Button:hover": {
-          backgroundColor: "#eb5e61", // Un color bonito, el mismo que el primario
-          color: "#fff", // Mantén el texto blanco
-          boxShadow: "0 2px 8px rgba(235, 94, 97, 0.2)", // Sombra suave
+          backgroundColor: themeColor("light-red"),
+          color: themeColor("white"),
+          boxShadow: `0 2px 8px ${withAlpha(themeColor("light-red"), 0.2)}`,
         },
       },
     };

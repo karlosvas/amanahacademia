@@ -155,7 +155,7 @@ import Title from "../common/Title.astro";
 
   h1 {
     text-align: center;
-    color: #333;
+    color: var(--color-black);
     margin-bottom: 30px;
   }
 
@@ -167,35 +167,35 @@ import Title from "../common/Title.astro";
   }
 
   .success {
-    background-color: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+    border: 1px solid color-mix(in srgb, var(--color-success) 30%, transparent);
   }
 
   .error-message {
-    background-color: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
+    background-color: var(--color-error-soft);
+    color: var(--color-error);
+    border: 1px solid color-mix(in srgb, var(--color-error) 30%, transparent);
   }
 
   #payment-element {
     margin: 20px 0;
     padding: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-light-brown);
     border-radius: 4px;
     min-height: 40px;
   }
 
   .loading {
     text-align: center;
-    color: #666;
+    color: var(--color-muted);
     padding: 20px;
   }
 
   #submit-button {
     width: 100%;
     background-color: var(--color-salmon);
-    color: white;
+    color: var(--color-white);
     border: none;
     padding: 12px 20px;
     border-radius: 4px;
@@ -205,7 +205,7 @@ import Title from "../common/Title.astro";
   }
 
   #submit-button:disabled {
-    background-color: #aaa;
+    background-color: color-mix(in srgb, var(--color-muted) 50%, transparent);
     cursor: not-allowed;
   }
 

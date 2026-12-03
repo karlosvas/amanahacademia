@@ -26,7 +26,7 @@ const { teacher, i, id } = Astro.props;
       <img
         src={teacher.url_image}
         alt={`Fotografía de ${teacher.name}, profesor nativo de ${teacher.native_lang}`}
-        class="carousel-img relative block w-52 h-52 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-3xl object-cover shadow-xl hover:shadow-2xl hover:shadow-red-500/30 hover:scale-105 transition-all duration-300 ease-out cursor-pointer"
+        class="carousel-img relative block w-52 h-52 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-3xl object-cover shadow-xl hover:shadow-2xl hover:shadow-red/30 hover:scale-105 transition-all duration-300 ease-out cursor-pointer"
         data-index={i}
         data-cal-teacher={teacher.name}
         data-cal-namespace={id}
@@ -154,6 +154,6 @@ const { teacher, i, id } = Astro.props;
 
   .carousel-dot:hover {
     transform: scale(1.15) !important;
-    background-color: #f87171 !important;
+    background-color: var(--color-light-red) !important;
   }
 </style>

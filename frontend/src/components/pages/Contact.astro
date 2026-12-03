@@ -20,7 +20,7 @@ const data = Astro.props.data as ContactI18n;
 <Image
   src={coffe}
   alt=""
-  class="scroll-fade-in hidden md:block absolute w-20 md:w-28 h-20 md:h-28 left-1/2 md:left-[440px] top-32 md:top-20 rounded-full object-cover z-0 pointer-events-none"
+  class="scroll-fade-in hidden md:block absolute w-20 md:w-28 h-20 md:h-28 left-1/2 md:left-[440px] top-32 md:top-[300px] xl:top-20 rounded-full object-cover z-0 pointer-events-none"
 />
 <!-- Circulo2 -->
 <Image
@@ -43,7 +43,7 @@ const data = Astro.props.data as ContactI18n;
         <input
           name="name"
           type="text"
-          class="mt-2 bg-transparent border-b-2 outline-none border-gray-700 focus:border-salmon w-full text-black transition-all"
+          class="mt-2 bg-transparent border-b-2 outline-none border-muted focus:border-salmon w-full text-black transition-all"
         />
       </label>
       <label for="subject" class="my-4 text-red w-full font-semibold">
@@ -51,14 +51,14 @@ const data = Astro.props.data as ContactI18n;
         <input
           type="text"
           name="subject"
-          class="mt-2 bg-transparent border-b-2 border-gray-700 focus:border-salmon outline-none w-full text-black transition-all"
+          class="mt-2 bg-transparent border-b-2 border-muted focus:border-salmon outline-none w-full text-black transition-all"
         />
       </label>
       <label for="message" class="my-4 text-red w-full font-semibold">
         {data.form.message}
         <textarea
           name="message"
-          class="mt-2 bg-[--color-custom-gray] border-2 border-[--color-custom-gray] rounded-xl p-2 outline-none w-full focus:border-salmon focus:ring-1 focus:ring-salmon transition-all duration-200 shadow-sm resize-none placeholder-gray-400 text-black"
+          class="mt-2 bg-smoothBrown border-2 border-smoothBrown rounded-xl p-2 outline-none w-full focus:border-salmon focus:ring-1 focus:ring-salmon transition-all duration-200 shadow-sm resize-none placeholder-muted/70 text-black"
           placeholder="Escribe tu mensaje aquí..."></textarea>
       </label>
       <button
@@ -102,7 +102,7 @@ const data = Astro.props.data as ContactI18n;
       inset: 0 auto 0 0;
       width: 100vw;
       z-index: -1;
-      border: 2px solid rgb(55 65 81);
+      border: 2px solid var(--color-light-brown);
       border-right: 0;
       border-radius: 1.5rem 0 0 1.5rem;
       background-color: color-mix(in srgb, var(--color-background) 88%, transparent);

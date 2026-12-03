@@ -1,7 +1,22 @@
-import type { Class } from "@/enums/enums";
+import { Theme, type Class } from "@/enums/enums";
 import type { PricingApiResponse } from "@/types/types";
 import { getPricingByCountry } from "@/utils/auth";
 import { log } from "./logger";
+import { themeColor } from "@/utils/theme-colors";
+
+function calThemeVars(theme: Theme): Record<string, string> {
+  return {
+    "cal-brand": themeColor("salmon", theme),
+    "cal-bg": themeColor("background", theme),
+    "cal-bg-muted": themeColor("card", theme),
+    "cal-text": themeColor("black", theme),
+    "cal-text-emphasis": themeColor("red", theme),
+    "cal-text-subtle": themeColor("muted", theme),
+    "cal-border": themeColor("light-brown", theme),
+    "cal-bg-success": themeColor("success", theme),
+    "cal-bg-error": themeColor("error", theme),
+  };
+}
 
 /**
  * Inicializa y configura el calendario embebido de Cal.com para el namespace dado.
@@ -78,28 +93,8 @@ export function initCalendar(namespaceId: Class): boolean {
   // Configura la UI del calendario embebido con temas personalizados
   globalThis.Cal.ns[`${namespaceId}`]("ui", {
     cssVarsPerTheme: {
-      light: {
-        "cal-brand": "#fa8072", // Salmón vibrante para marca
-        "cal-bg": "#fff4e1", // Blanco cálido de fondo
-        "cal-bg-muted": "#ffbba8", // Salmón claro para fondos atenuados
-        "cal-text": "#2d1b1b", // Marrón oscuro para texto principal
-        "cal-text-emphasis": "#6d0006", // Rojo profundo para énfasis
-        "cal-text-subtle": "#8a4141", // Marrón medio para texto secundario
-        "cal-border": "#d89c8d", // Marrón claro para bordes
-        "cal-bg-success": "#34d399", // Verde éxito
-        "cal-bg-error": "#f87171", // Rojo error
-      },
-      dark: {
-        "cal-brand": "#ff8c7a", // Salmón brillante para marca
-        "cal-bg": "#2d1b1b", // Marrón muy oscuro de fondo
-        "cal-bg-muted": "#3a2b2b", // Marrón oscuro suave para fondos atenuados
-        "cal-text": "#f3f3f3", // Blanco cálido para texto principal
-        "cal-text-emphasis": "#ffb5a7", // Salmón claro para énfasis
-        "cal-text-subtle": "#a6786d", // Marrón cálido para texto secundario
-        "cal-border": "#5f4949", // Marrón profundo para bordes
-        "cal-bg-success": "#10b981", // Verde éxito más oscuro
-        "cal-bg-error": "#ef4444", // Rojo error más intenso
-      },
+      light: calThemeVars(Theme.LIGHT),
+      dark: calThemeVars(Theme.DARK),
     },
   });
 

@@ -366,6 +366,11 @@ describe("payment.ts", () => {
     });
 
     it("should create elements with the client secret and appearance", async () => {
+      const root = document.documentElement;
+      root.style.setProperty("--color-red", "#6d0006");
+      root.style.setProperty("--color-white", "#fff4e1");
+      root.style.setProperty("--color-black", "#131313");
+
       await initializeStripe(STRIPE_PUBLIC_KEY, CLIENT_SECRET);
 
       expect(mockStripe.elements).toHaveBeenCalledWith({
@@ -373,12 +378,14 @@ describe("payment.ts", () => {
         appearance: expect.objectContaining({
           theme: "stripe",
           variables: expect.objectContaining({
-            colorPrimary: "#eb5e61",
-            colorBackground: "transparent",
-            colorText: "#808080",
+            colorPrimary: "#6d0006",
+            colorBackground: "#fff4e1",
+            colorText: "#131313",
           }),
         }),
       });
+
+      root.removeAttribute("style");
     });
 
     it("should create and mount payment element", async () => {

@@ -9,7 +9,7 @@ const data = Astro.props.data as HomeI18n;
 
 <section class="relative w-full">
   <div
-    class="scroll-fade-in absolute top-0 left-0 w-full h-full overflow-hidden rounded-none shadow-[0_0_10px_0_rgba(255,120,60,0.5)] m-0 p-0 z-0"
+    class="scroll-fade-in absolute top-0 left-0 w-full h-full overflow-hidden rounded-none shadow-[0_0_10px_0_var(--color-glow)] m-0 p-0 z-0"
   >
     <Image
       src={banner}
@@ -24,9 +24,10 @@ const data = Astro.props.data as HomeI18n;
     />
     <div
       class="absolute inset-0 pointer-events-none"
-      style="background: radial-gradient(circle at center, rgba(255,120,60,0.35) 0%, transparent 70%);"
+      style="background: radial-gradient(circle at center, color-mix(in srgb, var(--color-glow) 70%, transparent) 0%, transparent 70%);"
     >
     </div>
+    <div class="absolute inset-0 pointer-events-none bg-heroOverlay"></div>
   </div>
   <h1
     class="scroll-fade-in text-center px-6 pt-20 pb-1 text-red font-display font-semibold tracking-tight leading-tight text-4xl sm:text-5xl md:text-6xl select-none z-20 relative"
@@ -35,7 +36,7 @@ const data = Astro.props.data as HomeI18n;
   </h1>
   <div class="title-line bg-salmon h-1.5 sm:h-2 rounded-full m-auto mb-8 w-48 sm:w-80 mt-3 z-20 relative"></div>
   <h2 class="scroll-fade-in text-center mx-6 my-8 text-red font-display font-medium text-xl sm:text-2xl leading-snug z-20 relative pb-20">
-    Del primer hola a todo un mundo <br /> <span class="font-sans text-base sm:text-lg font-semibold text-gray-700">Academia de Español</span>
+    Del primer hola a todo un mundo <br /> <span class="font-sans text-base sm:text-lg font-semibold text-black/80">Academia de Español</span>
   </h2>
 </section>
 

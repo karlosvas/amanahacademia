@@ -910,6 +910,7 @@ describe("firebase.ts", () => {
         onFail = mockOnFail;
       };
       (globalThis as any).JustValidate = JustValidateSpy;
+      document.documentElement.style.setProperty("--color-error", "#b42318");
 
       submitFormToRegisterOrLogin(
         modal,
@@ -923,10 +924,12 @@ describe("firebase.ts", () => {
       expect(constructorCalls[0][1]).toMatchObject({
         errorFieldCssClass: "border-red",
         errorLabelStyle: {
-          color: "#e53e3e",
+          color: "#b42318",
           fontSize: "0.875rem",
         },
       });
+
+      document.documentElement.removeAttribute("style");
     });
 
     it("should handle form ID with or without # prefix", () => {
