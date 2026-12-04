@@ -48,6 +48,7 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
+        ogImage: "/og/courses.jpg",
         title: `Cursos de español - ${baseTitle}`,
         description:
           "Curso de español en grupos reducidos para estudiantes árabes, niveles A1 y A2, con profesora nativa. 8 clases en directo por 28 €.",
@@ -124,6 +125,7 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
+        ogImage: "/og/courses.jpg",
         title: `دورات اللغة الإسبانية - ${baseTitle}`,
         description:
           "دورة لغة إسبانية في مجموعات صغيرة للطلاب العرب، للمستويين A1 وA2، مع معلمة ناطقة باللغة الأم. 8 دروس مباشرة مقابل 28 يورو.",
@@ -196,6 +198,7 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
+        ogImage: "/og/courses.jpg",
         title: `Spanischkurse - ${baseTitle}`,
         description:
           "Spanischkurs in kleinen Gruppen für arabischsprachige Lernende, Niveau A1 und A2, mit einer muttersprachlichen Lehrerin. 8 Live-Stunden für 28 €.",
@@ -271,6 +274,7 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
+        ogImage: "/og/courses.jpg",
         title: `Spanish Courses - ${baseTitle}`,
         description:
           "Small-group Spanish course for Arabic-speaking students, levels A1 and A2, with a native teacher. 8 live classes for €28.",
@@ -347,6 +351,7 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
+        ogImage: "/og/courses.jpg",
         title: `Cours d'espagnol - ${baseTitle}`,
         description:
           "Cours d'espagnol en petits groupes pour étudiants arabophones, niveaux A1 et A2, avec une professeure native. 8 cours en direct pour 28 €.",
@@ -424,6 +429,7 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
+        ogImage: "/og/courses.jpg",
         title: `Corsi di spagnolo - ${baseTitle}`,
         description:
           "Corso di spagnolo in piccoli gruppi per studenti arabofoni, livelli A1 e A2, con un'insegnante madrelingua. 8 lezioni dal vivo a 28 €.",
@@ -500,6 +506,7 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
+        ogImage: "/og/courses.jpg",
         title: `Cursos de espanhol - ${baseTitle}`,
         description:
           "Curso de espanhol em grupos pequenos para estudantes árabes, níveis A1 e A2, com professora nativa. 8 aulas ao vivo por 28 €.",

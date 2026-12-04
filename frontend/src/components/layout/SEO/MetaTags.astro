@@ -1,5 +1,5 @@
 ---
-const { title, description, canonical, ogImage = "/logo_amanah.webp", noindex = false, keywords } = Astro.props;
+const { title, description, canonical, ogImage = "/img/logo_amanah.webp", noindex = false, keywords } = Astro.props;
 
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(ogImage, Astro.site);

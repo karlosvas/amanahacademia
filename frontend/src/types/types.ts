@@ -375,6 +375,7 @@ export interface SEOTranslations {
       title: string;
       description: string;
       keywords: string;
+      ogImage?: string;
       structuredDataType: "organization" | "course" | "webpage";
       structuredData: Record<string, any>;
     };
