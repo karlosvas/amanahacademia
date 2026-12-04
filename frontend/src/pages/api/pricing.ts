@@ -37,7 +37,8 @@ export function GET({ request }: { request: Request }) {
   return new Response(JSON.stringify(pricing), {
     headers: {
       "Content-Type": "application/json",
-      "Cache-Control": isDevelopment ? "no-cache" : "public, max-age=3600",
+      "Cache-Control": isDevelopment ? "no-cache" : "private, max-age=3600",
+      Vary: "X-Vercel-IP-Country",
     },
   });
 }

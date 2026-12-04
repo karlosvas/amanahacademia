@@ -204,8 +204,9 @@ describe("API Routes - Pricing", () => {
       const response = await GET({ request });
 
       expect(response.headers.get("Cache-Control")).toBe(
-        "public, max-age=3600",
+        "private, max-age=3600",
       );
+      expect(response.headers.get("Vary")).toBe("X-Vercel-IP-Country");
     });
 
     it("should return correct Content-Type header", async () => {

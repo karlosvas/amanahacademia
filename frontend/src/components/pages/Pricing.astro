@@ -4,7 +4,8 @@ import CardPricing from "@/components/pricing/CardPricing.astro";
 import Title from "@/components/common/Title.astro";
 import { ApiService } from "@/services/helper";
 import { log } from "@/services/logger";
-import type { PricingApiResponse, PricingI18n } from "@/types/types";
+import { getActivePrices, getOldPrices, getPriceLevel, resolveCountry } from "@/config/pricing";
+import type { PricingI18n } from "@/types/types";
 import Carrousel from "../pricing/Carrousel.astro";
 import type { CalBookingPayload, ResponseAPI, Schedule, Teacher } from "@/types/bakend-types";
 
@@ -14,16 +15,17 @@ const data = Astro.props.data as PricingI18n;
 let teachers: Teacher[] | undefined;
 let bookings: CalBookingPayload[] = [];
 let schedules: Schedule[] = [];
-let responsePricingData: PricingApiResponse | undefined;
+
+const priceLevel = getPriceLevel(resolveCountry(Astro.request));
+const prices = getActivePrices(priceLevel);
+const oldPrices = getOldPrices(priceLevel);
 
 const helper = new ApiService();
-const pricingUrl = new URL("/api/pricing", Astro.url);
 
-const [teachersResult, bookingsResult, schedulesResult, pricesResult] = await Promise.allSettled([
+const [teachersResult, bookingsResult, schedulesResult] = await Promise.allSettled([
   helper.getTeachers(),
   helper.getGroupBookings(),
   helper.getAllAvailableTimeSchedulesTeam(),
-  fetch(pricingUrl),
 ]);
 
 if (teachersResult.status === "fulfilled") {
@@ -82,20 +84,6 @@ if (schedulesResult.status === "fulfilled") {
   else log.error("Unknown error fetching schedules");
 } else log.error("Error fetching schedules:", schedulesResult.reason);
 
-if (pricesResult.status === "fulfilled") {
-  const pricesResponse: Response = pricesResult.value;
-
-  if (pricesResponse.ok) {
-    try {
-      responsePricingData = await pricesResponse.json();
-    } catch (e) {
-      log.error("Error fetching pricing data:", e);
-    }
-  } else log.error(`Error fetching pricing data: ${pricesResponse.status}`);
-} else log.error("Error fetching pricing data:", pricesResult.reason);
-
-// Solo se pintan las ofertas si el flag está activo y la API ha devuelto precios antiguos
-const showOffers: boolean = Boolean(responsePricingData?.offers_enabled && responsePricingData?.old_prices);
 ---
 
 <main class="relative text-black">
@@ -107,24 +95,25 @@ const showOffers: boolean = Boolean(responsePricingData?.offers_enabled && respo
       <CardPricing
         data={data.type.standard}
         id={Class.Standard}
-        pricing={responsePricingData?.prices.individual_standard}
-        old_price={showOffers ? responsePricingData?.old_prices?.individual_standard : undefined}
+        pricing={prices.individual_standard}
+        old_price={oldPrices?.individual_standard}
       >
         <Carrousel id={Class.Standard} teachers={teachers} data={data} />
       </CardPricing>
       <CardPricing
         data={data.type.conversation}
         id={Class.Conversacion}
-        pricing={responsePricingData?.prices.individual_conversation}
-        old_price={showOffers ? responsePricingData?.old_prices?.individual_conversation : undefined}
+        pricing={prices.individual_conversation}
+        old_price={oldPrices?.individual_conversation}
       >
         <Carrousel id={Class.Conversacion} teachers={teachers} data={data} />
       </CardPricing>
       <CardPricing
         data={data.type.group}
         id={Class.Grupales}
-        pricing={responsePricingData?.prices.group}
-        old_price={showOffers ? responsePricingData?.old_prices?.group : undefined}
+        pricing={prices.group}
+        old_price={oldPrices?.group}
+        class="md:col-span-2 md:max-w-[calc(50%-0.75rem)] md:justify-self-center lg:col-span-1 lg:max-w-none"
       >
         <Carrousel id={Class.Grupales} bookings={bookings} data={data} />
       </CardPricing>
@@ -180,7 +169,7 @@ const showOffers: boolean = Boolean(responsePricingData?.offers_enabled && respo
 <script>
   import { closeModalAnimation, showModalAnimation, startCalScrollManagement } from "@/utils/modals";
   import { Class, FrontendErrorCode, getErrorToast } from "@/enums/enums";
-  import { updatePricing, initCalendar } from "@/services/calendar";
+  import { initCalendar } from "@/services/calendar";
   import { getAuth } from "firebase/auth";
   import toast from "solid-toast";
   import { ApiService } from "@/services/helper";
@@ -261,16 +250,5 @@ const showOffers: boolean = Boolean(responsePricingData?.offers_enabled && respo
       });
     });
 
-    updatePricing();
   });
 </script>
-
-<style>
-  @media (min-width: 768px) and (max-width: 1023px) {
-    .grid > :nth-child(3) {
-      grid-column: 1 / -1;
-      justify-self: center;
-      max-width: 50%;
-    }
-  }
-</style>

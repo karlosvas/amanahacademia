@@ -93,3 +93,4 @@ develop
 .env*
 
 backup-prod.json
+DEV_NOTES.md

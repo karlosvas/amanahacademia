@@ -7,6 +7,7 @@ const data = Astro.props.data as CardPricingType;
 const id = Astro.props.id as Class;
 const price = Astro.props.pricing as number;
 const old_price = Astro.props.old_price as number | undefined;
+const extraClass = Astro.props.class as string | undefined;
 
 // Solo hay oferta si llega un precio antiguo (flag OFFERS_ENABLED activo en src/config/pricing.ts)
 // y ese precio antiguo es realmente mayor que el actual
@@ -14,7 +15,10 @@ const hasOffer: boolean = typeof old_price === "number" && typeof price === "num
 ---
 
 <div
-  class="scroll-fade-in w-full min-h-[400px] sm:min-h-[450px] md:min-h-[500px] relative text-center text-black bg-smoothBrown rounded-xl py-4 sm:py-6 md:py-8 lg:py-10 px-4 sm:px-8 flex flex-col h-full containter-pricing"
+  class:list={[
+    "scroll-fade-in w-full min-h-[400px] sm:min-h-[450px] md:min-h-[500px] relative text-center text-black bg-smoothBrown rounded-xl py-4 sm:py-6 md:py-8 lg:py-10 px-4 sm:px-8 flex flex-col h-full containter-pricing",
+    extraClass,
+  ]}
   card-pricing-tier={id}
 >
   <h2 class="font-display font-semibold text-red px-2 sm:px-3 md:px-5 text-base sm:text-lg md:text-xl">{data.title}</h2>
