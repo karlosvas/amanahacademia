@@ -194,6 +194,178 @@
     },
     "courses": {
       "title": "Cursos",
+      "group_course": {
+        "status": "Inscrições abertas",
+        "badge": "Níveis A1 e A2 · Aulas em grupo",
+        "title": "Curso de espanhol",
+        "title_highlight": "para estudantes árabes",
+        "subtitle": "Aulas ao vivo com uma professora nativa, em grupos pequenos do mesmo nível e com acompanhamento durante toda a semana pelo WhatsApp.",
+        "deadline": {
+          "label": "Reserve sua vaga até {date}!",
+          "units": [
+            "dias",
+            "horas",
+            "min",
+            "seg"
+          ]
+        },
+        "facts": [
+          {
+            "value": "5",
+            "label": "alunos no máximo por grupo"
+          },
+          {
+            "value": "60 min",
+            "label": "por aula"
+          },
+          {
+            "value": "2",
+            "label": "aulas por semana"
+          },
+          {
+            "value": "8",
+            "label": "aulas no total"
+          }
+        ],
+        "card": {
+          "price_note": "pelo curso completo",
+          "includes": [
+            "8 aulas ao vivo de 60 minutos",
+            "Grupos de no máximo 5 alunos",
+            "Grupo de WhatsApp para dúvidas e atividades",
+            "Mais de 30 temas de gramática por nível"
+          ],
+          "cta": "Reservar minha vaga",
+          "cta_closed": "Quero saber da próxima",
+          "question": "Dúvidas? Fale com a gente pelo WhatsApp",
+          "seats": "Vagas limitadas em cada grupo"
+        },
+        "schedule": {
+          "eyebrow": "Horário",
+          "title": "Quando é?",
+          "description": "Duas aulas por semana, às terças e quintas. Há dois grupos por nível para você escolher o horário que mais combina com você.",
+          "days": "Terças e quintas",
+          "group": "Grupo",
+          "first_class": "Primeira aula",
+          "last_class": "Última aula",
+          "time_zone": "Horário da Espanha",
+          "local_time": "{time} no seu horário"
+        },
+        "syllabus": {
+          "eyebrow": "Programa",
+          "title": "O que inclui?",
+          "description": "Mais de 30 temas de gramática em cada nível. Em cada aula trabalhamos um deles em contexto, juntamente com vocabulário, expressões úteis e atividades de compreensão e expressão oral.",
+          "preview_label": "Alguns dos temas",
+          "levels": [
+            {
+              "level": "A1",
+              "name": "Nível A1",
+              "topics": [
+                "O verbo «ser». Apresentar-se",
+                "Os artigos definidos. Gênero e número de substantivos e adjetivos",
+                "Os artigos indefinidos. Substantivos e adjetivos invariáveis",
+                "As cores, os números, os dias da semana, as horas e os meses",
+                "O verbo «estar»",
+                "Diferenças entre «ser» e «estar»",
+                "Verbos básicos. O presente",
+                "Os demonstrativos",
+                "Preposições de lugar com «estar»",
+                "«Qué» e «cuál»"
+              ]
+            },
+            {
+              "level": "A2",
+              "name": "Nível A2",
+              "topics": [
+                "«Suficiente» e «bastante»",
+                "«Desde», «desde hace» e «hasta»",
+                "«Ninguno» e «ninguna». «Algún», «alguna», «algunos» e «algunas»",
+                "O complemento indireto. Frases com complemento direto e indireto",
+                "Revisão dos verbos irregulares no presente",
+                "O gerúndio e a estrutura «ir a + infinitivo»",
+                "«Estar a punto de» e «acabar de»",
+                "Os verbos reflexivos e os complementos direto e indireto",
+                "Pronomes pessoais depois de preposições",
+                "Alguns verbos e suas preposições"
+              ]
+            }
+          ],
+          "more": "…e mais de 20 temas em cada nível.",
+          "guide_note": "Quer ver os guias de gramática completos dos níveis A1 e A2? Peça para nós e enviaremos para você.",
+          "guide_cta": "Pedir os guias"
+        },
+        "images": {
+          "cover_alt": "Cartaz do curso: aulas de espanhol dos níveis A1 e A2 com professora nativa, 28 € pelo curso completo",
+          "schedule_alt": "Horário dos quatro grupos, terças e quintas das 11:00 às 15:00, e programa de gramática dos níveis A1 e A2",
+          "schedule_caption": "Horário e programa do curso",
+          "zoom": "Ampliar imagem",
+          "close": "Fechar"
+        },
+        "faq": {
+          "eyebrow": "Dúvidas",
+          "title": "Perguntas frequentes",
+          "items": [
+            {
+              "question": "Como funciona cada aula?",
+              "answer": "Os grupos são reduzidos, com no máximo 5 alunos, e as aulas duram 60 minutos. Em cada sessão trabalhamos um dos pontos gramaticais incluídos no guia do seu nível. Na Amanah Academia ensinamos a gramática em contexto, por isso você vai praticá-la juntamente com vocabulário, expressões úteis e atividades de compreensão e expressão oral."
+            },
+            {
+              "question": "Em que língua são dadas as aulas?",
+              "answer": "Graças ao nosso método, nossos alunos conseguem compreender e comunicar em espanhol durante as aulas a partir do nível A2. No nível A1, as explicações são muito visuais e usamos um espanhol muito simples e adaptado ao nível dos alunos, para que possam acompanhar a aula sem dificuldade. Além disso, quando necessário, nossos professores podem se comunicar em inglês e/ou árabe para ajudar a esclarecer dúvidas."
+            },
+            {
+              "question": "E se eu precisar de mais tempo do que meus colegas para entender as coisas?",
+              "answer": "Não há problema nenhum! Cada aluno tem o seu próprio ritmo de aprendizagem, e na Amanah Academia sabemos disso. Por isso, você vai fazer parte de um grupo de WhatsApp com seus colegas e seu professor, onde poderá praticar o que aprendeu na aula, esclarecer dúvidas e receber atividades de reforço se precisar."
+            }
+          ]
+        },
+        "form": {
+          "eyebrow": "Inscrição",
+          "title": "Reserve sua vaga",
+          "description": "Preencha o formulário e entraremos em contato com você para confirmar sua admissão em um dos nossos grupos.",
+          "name": "Nome",
+          "name_placeholder": "Seu nome",
+          "email": "Email",
+          "email_placeholder": "voce@email.com",
+          "optional": "opcional",
+          "level": "Qual é o seu nível?",
+          "levels": [
+            {
+              "value": "A1",
+              "label": "A1",
+              "description": "Começo do zero ou quase"
+            },
+            {
+              "value": "A2",
+              "label": "A2",
+              "description": "Já me viro com o básico"
+            },
+            {
+              "value": "unsure",
+              "label": "Não sei",
+              "description": "Ajudamos você a descobrir"
+            }
+          ],
+          "group": "Grupo preferido",
+          "group_any": "Tanto faz",
+          "message": "Mensagem",
+          "message_placeholder": "Quer contar algo para nós?",
+          "submit": "Enviar pedido pelo WhatsApp",
+          "note": "O WhatsApp vai abrir com seu pedido já escrito. É só tocar em enviar."
+        },
+        "closing": {
+          "title": "Ainda está pensando?",
+          "description": "Não hesite em entrar em contato. Você pode nos perguntar tudo o que quiser antes de decidir. Teremos o maior prazer em ajudar!",
+          "cta": "Fale com a gente pelo WhatsApp"
+        },
+        "mobile_bar": {
+          "cta": "Reservar vaga"
+        }
+      },
+      "self_paced": {
+        "badge": "Em breve",
+        "title": "Cursos no seu ritmo"
+      },
       "summary": [
         "Prefere aprender no seu próprio ritmo? ",
         "Nossos cursos online permitem estudar de casa, sem horários fixos e com total flexibilidade.",

@@ -27,6 +27,6 @@ const seoData = getSEOData("courses", currentLang) as PropsSEO;
   structuredData={seoData.structuredData}
 >
   <App data={data}>
-    <CoursesPage data={data.main.courses} />
+    <CoursesPage data={data.main.courses} lang={currentLang} />
   </App>
 </Layout>

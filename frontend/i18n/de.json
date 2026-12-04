@@ -196,6 +196,178 @@
     },
     "courses": {
       "title": "Kurse",
+      "group_course": {
+        "status": "Anmeldung geöffnet",
+        "badge": "Niveau A1 und A2 · Gruppenunterricht",
+        "title": "Spanischkurs",
+        "title_highlight": "für arabischsprachige Lernende",
+        "subtitle": "Live-Unterricht mit einer muttersprachlichen Lehrerin, in kleinen Gruppen auf gleichem Niveau und mit Begleitung die ganze Woche über WhatsApp.",
+        "deadline": {
+          "label": "Sichere dir deinen Platz bis zum {date}!",
+          "units": [
+            "Tage",
+            "Std.",
+            "Min.",
+            "Sek."
+          ]
+        },
+        "facts": [
+          {
+            "value": "5",
+            "label": "Lernende pro Gruppe maximal"
+          },
+          {
+            "value": "60 Min.",
+            "label": "pro Unterrichtsstunde"
+          },
+          {
+            "value": "2",
+            "label": "Stunden pro Woche"
+          },
+          {
+            "value": "8",
+            "label": "Stunden insgesamt"
+          }
+        ],
+        "card": {
+          "price_note": "für den gesamten Kurs",
+          "includes": [
+            "8 Live-Stunden à 60 Minuten",
+            "Gruppen mit höchstens 5 Lernenden",
+            "WhatsApp-Gruppe für Fragen und Übungen",
+            "Über 30 Grammatikthemen pro Niveau"
+          ],
+          "cta": "Platz reservieren",
+          "cta_closed": "Über den nächsten Kurs informieren",
+          "question": "Fragen? Schreib uns auf WhatsApp",
+          "seats": "Begrenzte Plätze in jeder Gruppe"
+        },
+        "schedule": {
+          "eyebrow": "Stundenplan",
+          "title": "Wann findet er statt?",
+          "description": "Zwei Stunden pro Woche, dienstags und donnerstags. Pro Niveau gibt es zwei Gruppen, damit du die Uhrzeit wählen kannst, die dir am besten passt.",
+          "days": "Dienstag und Donnerstag",
+          "group": "Gruppe",
+          "first_class": "Erste Stunde",
+          "last_class": "Letzte Stunde",
+          "time_zone": "Spanische Zeit",
+          "local_time": "{time} deine Zeit"
+        },
+        "syllabus": {
+          "eyebrow": "Lehrplan",
+          "title": "Was beinhaltet er?",
+          "description": "Über 30 Grammatikthemen pro Niveau. In jeder Stunde behandeln wir eines davon im Kontext, zusammen mit Wortschatz, nützlichen Ausdrücken sowie Übungen zum Hörverstehen und Sprechen.",
+          "preview_label": "Einige der Themen",
+          "levels": [
+            {
+              "level": "A1",
+              "name": "Niveau A1",
+              "topics": [
+                "Das Verb „ser“. Sich vorstellen",
+                "Bestimmte Artikel. Genus und Numerus von Nomen und Adjektiven",
+                "Unbestimmte Artikel. Unveränderliche Nomen und Adjektive",
+                "Farben, Zahlen, Wochentage, Uhrzeit und Monate",
+                "Das Verb „estar“",
+                "Unterschiede zwischen „ser“ und „estar“",
+                "Grundlegende Verben. Das Präsens",
+                "Demonstrativpronomen",
+                "Präpositionen des Ortes mit „estar“",
+                "„Qué“ und „cuál“"
+              ]
+            },
+            {
+              "level": "A2",
+              "name": "Niveau A2",
+              "topics": [
+                "„Suficiente“ und „bastante“",
+                "„Desde“, „desde hace“ und „hasta“",
+                "„Ninguno“ und „ninguna“. „Algún“, „alguna“, „algunos“ und „algunas“",
+                "Das indirekte Objekt. Sätze mit direktem und indirektem Objekt",
+                "Wiederholung der unregelmäßigen Verben im Präsens",
+                "Das Gerundium und die Struktur „ir a + Infinitiv“",
+                "„Estar a punto de“ und „acabar de“",
+                "Reflexive Verben sowie direktes und indirektes Objekt",
+                "Personalpronomen nach Präpositionen",
+                "Einige Verben und ihre Präpositionen"
+              ]
+            }
+          ],
+          "more": "…und über 20 weitere Themen pro Niveau.",
+          "guide_note": "Möchtest du die vollständigen Grammatikleitfäden für A1 und A2 sehen? Frag uns und wir schicken sie dir.",
+          "guide_cta": "Leitfäden anfordern"
+        },
+        "images": {
+          "cover_alt": "Kursplakat: Spanischunterricht auf Niveau A1 und A2 mit einer muttersprachlichen Lehrerin, 28 € für den gesamten Kurs",
+          "schedule_alt": "Stundenplan der vier Gruppen, dienstags und donnerstags von 11:00 bis 15:00 Uhr, und Grammatiklehrplan für A1 und A2",
+          "schedule_caption": "Stundenplan und Lehrplan des Kurses",
+          "zoom": "Bild vergrößern",
+          "close": "Schließen"
+        },
+        "faq": {
+          "eyebrow": "Fragen",
+          "title": "Häufige Fragen",
+          "items": [
+            {
+              "question": "Wie läuft eine Unterrichtsstunde ab?",
+              "answer": "Die Gruppen sind klein, mit höchstens 5 Lernenden, und jede Stunde dauert 60 Minuten. In jeder Einheit behandeln wir einen der Grammatikpunkte aus dem Leitfaden deines Niveaus. Bei Amanah Academia unterrichten wir Grammatik im Kontext, daher übst du sie zusammen mit Wortschatz, nützlichen Ausdrücken sowie Übungen zum Hörverstehen und Sprechen."
+            },
+            {
+              "question": "In welcher Sprache wird unterrichtet?",
+              "answer": "Dank unserer Methode können unsere Lernenden ab Niveau A2 im Unterricht Spanisch verstehen und auf Spanisch kommunizieren. Auf Niveau A1 sind die Erklärungen sehr visuell und wir verwenden ein sehr einfaches, an das Niveau angepasstes Spanisch, damit alle dem Unterricht problemlos folgen können. Bei Bedarf können unsere Lehrkräfte außerdem Englisch und/oder Arabisch sprechen, um Fragen zu klären."
+            },
+            {
+              "question": "Was ist, wenn ich mehr Zeit brauche als meine Mitlernenden?",
+              "answer": "Das ist überhaupt kein Problem! Jede und jeder lernt im eigenen Tempo, und das wissen wir bei Amanah Academia. Deshalb wirst du Teil einer WhatsApp-Gruppe mit deinen Mitlernenden und deiner Lehrkraft, in der du das Gelernte üben, Fragen stellen und bei Bedarf zusätzliche Übungen bekommen kannst."
+            }
+          ]
+        },
+        "form": {
+          "eyebrow": "Anmeldung",
+          "title": "Platz reservieren",
+          "description": "Füll das Formular aus und wir melden uns bei dir, um deine Aufnahme in eine unserer Gruppen zu bestätigen.",
+          "name": "Name",
+          "name_placeholder": "Dein Name",
+          "email": "E-Mail",
+          "email_placeholder": "du@email.com",
+          "optional": "optional",
+          "level": "Welches Niveau hast du?",
+          "levels": [
+            {
+              "value": "A1",
+              "label": "A1",
+              "description": "Ich fange bei null an oder fast"
+            },
+            {
+              "value": "A2",
+              "label": "A2",
+              "description": "Ich komme mit den Grundlagen zurecht"
+            },
+            {
+              "value": "unsure",
+              "label": "Weiß ich nicht",
+              "description": "Wir helfen dir, es herauszufinden"
+            }
+          ],
+          "group": "Bevorzugte Gruppe",
+          "group_any": "Egal",
+          "message": "Nachricht",
+          "message_placeholder": "Möchtest du uns noch etwas sagen?",
+          "submit": "Anfrage über WhatsApp senden",
+          "note": "WhatsApp öffnet sich mit deiner fertig geschriebenen Anfrage. Du musst nur noch auf Senden tippen."
+        },
+        "closing": {
+          "title": "Noch unentschlossen?",
+          "description": "Melde dich gerne bei uns. Du kannst uns alles fragen, bevor du dich entscheidest. Wir helfen dir gern!",
+          "cta": "Schreib uns auf WhatsApp"
+        },
+        "mobile_bar": {
+          "cta": "Platz reservieren"
+        }
+      },
+      "self_paced": {
+        "badge": "Demnächst",
+        "title": "Kurse im eigenen Tempo"
+      },
       "summary": [
         "Möchten Sie lieber in Ihrem eigenen Tempo lernen? ",
         "Unsere Online-Kurse ermöglichen Ihnen das Lernen von zu Hause aus, ohne feste Zeiten und mit voller Flexibilität.",

@@ -4,124 +4,131 @@ import TraductorIcon from "@/assets/traductor.svg";
 // Only allow a background class; fall back to the default palette if not provided
 const bubbleBgClass = (Astro.props.customStyle?.startsWith("bg-") ? Astro.props.customStyle : "bg-salmon") as string;
 const label = Astro.props.label;
+
+const languages = [
+  { code: "ar", flag: "🇸🇦", name: "العربية" },
+  { code: "de", flag: "🇩🇪", name: "Deutsch" },
+  { code: "en", flag: "🇬🇧", name: "English" },
+  { code: "es", flag: "🇪🇸", name: "Español" },
+  { code: "fr", flag: "🇫🇷", name: "Français" },
+  { code: "it", flag: "🇮🇹", name: "Italiano" },
+  { code: "pt", flag: "🇵🇹", name: "Português" },
+];
 ---
 
-<div class="relative inline-block">
-  <button id="btnTraductor" aria-label={label}>
+<div class="relative inline-block" data-traductor>
+  <button type="button" aria-label={label} aria-haspopup="true" aria-expanded="false" data-traductor-button>
     <TraductorIcon />
   </button>
   <div
-    id="bocadilloTraductor"
-    class={`min-h-fit w-32 absolute text-sm rounded-lg shadow-lg text-white hidden z-50 font-normal py-3 px-2 backdrop-blur-sm right-[-15px] top-12 ${bubbleBgClass}`}
+    class={`invisible absolute right-[-15px] top-12 z-50 w-max min-w-[9.5rem] origin-top-right rounded-xl p-2 text-sm font-normal text-white opacity-0 shadow-lg backdrop-blur-sm ${bubbleBgClass}`}
+    data-traductor-menu
   >
-    <div
-      id="trianguloTraductor"
-      aria-hidden="true"
-      class={`absolute -top-1 right-6 w-3 h-3 rotate-45 z-60 ${bubbleBgClass}`}
-    >
-    </div>
-    <ul class="w-full space-y-2">
-      <li class="transition-all duration-200 hover:bg-smoothBrown rounded-md">
-        <a href="#" data-lang="ar" class="flex items-center gap-3 px-4 hover:text-red transition-colors duration-200">
-          <span class="text-lg">🇸🇦</span>
-          <span class="font-medium">العربية</span>
-        </a>
-      </li>
-      <li class="transition-all duration-200 hover:bg-smoothBrown rounded-md">
-        <a href="#" data-lang="de" class="flex items-center gap-3 px-4 hover:text-red transition-colors duration-200">
-          <span class="text-lg">🇩🇪</span>
-          <span class="font-medium">Deutsch</span>
-        </a>
-      </li>
-      <li class="transition-all duration-200 hover:bg-smoothBrown rounded-md">
-        <a href="#" data-lang="en" class="flex items-center gap-3 px-4 hover:text-red transition-colors duration-200">
-          <span class="text-lg">🇬🇧</span>
-          <span class="font-medium">English</span>
-        </a>
-      </li>
-      <li class="transition-all duration-200 hover:bg-smoothBrown rounded-md">
-        <a href="#" data-lang="es" class="flex items-center gap-3 px-4 hover:text-red transition-colors duration-200">
-          <span class="text-lg">🇪🇸</span>
-          <span class="font-medium">Español</span>
-        </a>
-      </li>
-      <li class="transition-all duration-200 hover:bg-smoothBrown rounded-md">
-        <a href="#" data-lang="fr" class="flex items-center gap-3 px-4 hover:text-red transition-colors duration-200">
-          <span class="text-lg">🇫🇷</span>
-          <span class="font-medium">Français</span>
-        </a>
-      </li>
-      <li class="transition-all duration-200 hover:bg-smoothBrown rounded-md">
-        <a href="#" data-lang="it" class="flex items-center gap-3 px-4 hover:text-red transition-colors duration-200">
-          <span class="text-lg">🇮🇹</span>
-          <span class="font-medium">Italiano</span>
-        </a>
-      </li>
-      <li class="transition-all duration-200 hover:bg-smoothBrown rounded-md">
-        <a href="#" data-lang="pt" class="flex items-center gap-3 px-4 hover:text-red transition-colors duration-200">
-          <span class="text-lg">🇵🇹</span>
-          <span class="font-medium">Português</span>
-        </a>
-      </li>
+    <div aria-hidden="true" class={`absolute -top-1 right-6 h-3 w-3 rotate-45 ${bubbleBgClass}`}></div>
+    <ul class="relative flex flex-col gap-1">
+      {
+        languages.map((language) => (
+          <li class="rounded-lg transition-colors duration-200 hover:bg-smoothBrown" data-traductor-item>
+            <a
+              href="#"
+              data-lang={language.code}
+              lang={language.code}
+              class="flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-1.5 transition-colors duration-200 hover:text-red focus-visible:bg-smoothBrown focus-visible:text-red focus-visible:outline-none"
+            >
+              <span class="text-lg leading-none">{language.flag}</span>
+              <span class="font-medium">{language.name}</span>
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </div>
 </div>
 
 <script>
+  import { gsap } from "gsap";
   import { Languages } from "@/enums/enums";
   import { writeLangCookie } from "@/utils/cookie";
 
-  // Espera a que el DOM esté completamente cargado
-  document.addEventListener("DOMContentLoaded", function () {
-    const btnTraductor = document.getElementById("btnTraductor");
-    const bocadilloTraductor = document.getElementById("bocadilloTraductor");
-    if (btnTraductor && bocadilloTraductor) {
-      // Manejar clic en el botón del traductor
-      btnTraductor.addEventListener("click", function (e) {
-        e.stopPropagation();
-        bocadilloTraductor.classList.toggle("hidden");
-      });
+  document.querySelectorAll<HTMLElement>("[data-traductor]").forEach((root) => {
+    const button = root.querySelector<HTMLButtonElement>("[data-traductor-button]");
+    const menu = root.querySelector<HTMLElement>("[data-traductor-menu]");
+    if (!button || !menu) return;
 
-      // Manejar clics en los enlaces de idioma
-      bocadilloTraductor.addEventListener("click", function (e) {
-        const target = e.target as HTMLElement;
-        // Buscar el elemento <a> más cercano (puede ser el target o un ancestro)
-        const link = target.closest("a[data-lang]");
+    const items = menu.querySelectorAll<HTMLElement>("[data-traductor-item]");
+    let timeline: gsap.core.Timeline | undefined;
 
-        if (link) {
-          e.preventDefault();
-          const lang = link.getAttribute("data-lang") as Languages;
+    gsap.matchMedia().add(
+      { reduceMotion: "(prefers-reduced-motion: reduce)", fullMotion: "(prefers-reduced-motion: no-preference)" },
+      (context) => {
+        const { reduceMotion } = context.conditions as { reduceMotion: boolean };
+        timeline = gsap
+          .timeline({ paused: true, defaults: { ease: "power3.out" } })
+          .fromTo(
+            menu,
+            { autoAlpha: 0, y: reduceMotion ? 0 : -8, scale: reduceMotion ? 1 : 0.92 },
+            { autoAlpha: 1, y: 0, scale: 1, duration: reduceMotion ? 0.12 : 0.28 },
+          )
+          .fromTo(
+            items,
+            { autoAlpha: 0, y: reduceMotion ? 0 : -6 },
+            { autoAlpha: 1, y: 0, duration: reduceMotion ? 0 : 0.22, stagger: reduceMotion ? 0 : 0.035 },
+            reduceMotion ? "<" : "<0.08",
+          );
+        if (button.getAttribute("aria-expanded") === "true") timeline.progress(1);
+      },
+    );
 
-          if (!lang) return;
+    const isOpen = () => button.getAttribute("aria-expanded") === "true";
 
-          const currentPath = globalThis.location.pathname;
+    const open = () => {
+      button.setAttribute("aria-expanded", "true");
+      timeline?.timeScale(1).play();
+    };
 
-          // Remover el prefijo de idioma actual si existe
-          const pathWithoutLang = currentPath.replace(/^\/(ar|de|en|es|fr|it|pt)(\/|$)/, "/");
+    const close = () => {
+      if (!isOpen()) return;
+      button.setAttribute("aria-expanded", "false");
+      timeline?.timeScale(1.8).reverse();
+    };
 
-          // Construir nueva URL
-          let newPath = lang === Languages.SPANISH ? pathWithoutLang || "/" : `/${lang}${pathWithoutLang || "/"}`;
-          // Limpiar dobles barras
-          newPath = newPath.replace(/\/+/g, "/");
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (isOpen()) close();
+      else open();
+    });
 
-          // Escribir la cookie de idioma usando la función centralizada
-          writeLangCookie(lang);
-          globalThis.location.href = newPath;
-        }
-      });
-    }
+    menu.addEventListener("click", (event) => {
+      const link = (event.target as HTMLElement).closest("a[data-lang]");
+      if (!link) return;
 
-    // Cerrar el menú si se hace clic fuera de él
-    document.addEventListener("click", function (e) {
-      if (
-        bocadilloTraductor &&
-        btnTraductor &&
-        !bocadilloTraductor.classList.contains("hidden") &&
-        !btnTraductor.contains(e.target as Node) &&
-        !bocadilloTraductor.contains(e.target as Node)
-      ) {
-        bocadilloTraductor.classList.add("hidden");
-      }
+      event.preventDefault();
+      const lang = link.getAttribute("data-lang") as Languages;
+      if (!lang) return;
+
+      const currentPath = globalThis.location.pathname;
+
+      // Remover el prefijo de idioma actual si existe
+      const pathWithoutLang = currentPath.replace(/^\/(ar|de|en|es|fr|it|pt)(\/|$)/, "/");
+
+      // Construir nueva URL
+      let newPath = lang === Languages.SPANISH ? pathWithoutLang || "/" : `/${lang}${pathWithoutLang || "/"}`;
+      // Limpiar dobles barras
+      newPath = newPath.replace(/\/+/g, "/");
+
+      // Escribir la cookie de idioma usando la función centralizada
+      writeLangCookie(lang);
+      globalThis.location.href = newPath;
+    });
+
+    document.addEventListener("click", (event) => {
+      if (isOpen() && !root.contains(event.target as Node)) close();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !isOpen()) return;
+      close();
+      button.focus();
     });
   });
 </script>

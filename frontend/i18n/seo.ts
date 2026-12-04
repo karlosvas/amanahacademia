@@ -1,4 +1,32 @@
 import type { SEOTranslations } from "@/types/types";
+import { COURSE_END_DATE, COURSE_START_DATE, GROUP_COURSE, enrollmentDeadline } from "@/config/courses";
+
+const groupCourseSchema = {
+  inLanguage: "es",
+  educationalLevel: "A1–A2",
+  offers: {
+    "@type": "Offer",
+    category: "Paid",
+    price: String(GROUP_COURSE.price),
+    priceCurrency: GROUP_COURSE.currency,
+    validThrough: enrollmentDeadline().toISOString(),
+    availability: "https://schema.org/LimitedAvailability",
+  },
+  hasCourseInstance: {
+    "@type": "CourseInstance",
+    courseMode: "online",
+    startDate: COURSE_START_DATE,
+    endDate: COURSE_END_DATE,
+    courseSchedule: {
+      "@type": "Schedule",
+      repeatFrequency: "P1W",
+      byDay: ["https://schema.org/Tuesday", "https://schema.org/Thursday"],
+      duration: "PT1H",
+      startDate: COURSE_START_DATE,
+      endDate: COURSE_END_DATE,
+    },
+  },
+};
 
 // Función helper para generar SEO data por página
 export function getSEOData(page: string, lang: string = "es") {
@@ -20,15 +48,16 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
-        title: `Cursos de Idiomas - ${baseTitle}`,
+        title: `Cursos de español - ${baseTitle}`,
         description:
-          "Descubre nuestros cursos de árabe, inglés, francés y más idiomas con profesores nativos certificados.",
+          "Curso de español en grupos reducidos para estudiantes árabes, niveles A1 y A2, con profesora nativa. 8 clases en directo por 28 €.",
         keywords:
-          "cursos árabe, clases inglés, francés online, idiomas certificados",
+          "curso de español para árabes, clases de español online, español A1, español A2, clases en grupo, profesora nativa",
         structuredDataType: "course" as const,
         structuredData: {
-          name: "Cursos de Idiomas",
-          description: "Cursos completos de idiomas online con certificación",
+          name: "Curso de español para estudiantes árabes (A1–A2)",
+          description: "Curso de español en grupos reducidos para estudiantes árabes, niveles A1 y A2, con profesora nativa. 8 clases en directo por 28 €.",
+          ...groupCourseSchema,
         },
       },
       pricing: {
@@ -95,15 +124,16 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
-        title: `دورات اللغات - ${baseTitle}`,
+        title: `دورات اللغة الإسبانية - ${baseTitle}`,
         description:
-          "اكتشف دوراتنا في العربية والإنجليزية والفرنسية وغيرها من اللغات مع معلمين ناطقين معتمدين.",
+          "دورة لغة إسبانية في مجموعات صغيرة للطلاب العرب، للمستويين A1 وA2، مع معلمة ناطقة باللغة الأم. 8 دروس مباشرة مقابل 28 يورو.",
         keywords:
-          "دورات عربية, دروس إنجليزية, فرنسية عبر الإنترنت, لغات معتمدة",
+          "دورة لغة إسبانية للعرب, تعلم الإسبانية أونلاين, الإسبانية A1, الإسبانية A2, دروس جماعية, معلمة ناطقة باللغة الأم",
         structuredDataType: "course" as const,
         structuredData: {
-          name: "دورات اللغات",
-          description: "دورات شاملة للغات عبر الإنترنت مع شهادة",
+          name: "دورة اللغة الإسبانية للطلاب العرب (A1–A2)",
+          description: "دورة لغة إسبانية في مجموعات صغيرة للطلاب العرب، للمستويين A1 وA2، مع معلمة ناطقة باللغة الأم. 8 دروس مباشرة مقابل 28 يورو.",
+          ...groupCourseSchema,
         },
       },
       pricing: {
@@ -166,15 +196,16 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
-        title: `Sprachkurse - ${baseTitle}`,
+        title: `Spanischkurse - ${baseTitle}`,
         description:
-          "Entdecken Sie unsere Kurse in Arabisch, Englisch, Französisch und anderen Sprachen mit zertifizierten muttersprachlichen Lehrern.",
+          "Spanischkurs in kleinen Gruppen für arabischsprachige Lernende, Niveau A1 und A2, mit einer muttersprachlichen Lehrerin. 8 Live-Stunden für 28 €.",
         keywords:
-          "Arabischkurse, Englischunterricht, Französisch online, zertifizierte Lehrer",
+          "Spanischkurs für Arabischsprachige, Spanisch online lernen, Spanisch A1, Spanisch A2, Gruppenunterricht, muttersprachliche Lehrerin",
         structuredDataType: "course" as const,
         structuredData: {
-          name: "Sprachkurse",
-          description: "Umfassende Online-Sprachkurse mit Zertifikat",
+          name: "Spanischkurs für arabischsprachige Lernende (A1–A2)",
+          description: "Spanischkurs in kleinen Gruppen für arabischsprachige Lernende, Niveau A1 und A2, mit einer muttersprachlichen Lehrerin. 8 Live-Stunden für 28 €.",
+          ...groupCourseSchema,
         },
       },
       pricing: {
@@ -240,16 +271,16 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
-        title: `Language Courses - ${baseTitle}`,
+        title: `Spanish Courses - ${baseTitle}`,
         description:
-          "Explore our courses in Arabic, English, French, and other languages with certified native-speaking teachers.",
+          "Small-group Spanish course for Arabic-speaking students, levels A1 and A2, with a native teacher. 8 live classes for €28.",
         keywords:
-          "Arabic courses, English classes, French online, certified teachers",
+          "Spanish course for Arabic speakers, online Spanish classes, Spanish A1, Spanish A2, group classes, native teacher",
         structuredDataType: "course" as const,
         structuredData: {
-          name: "Language Courses",
-          description:
-            "Comprehensive online language courses with certification",
+          name: "Spanish course for Arabic-speaking students (A1–A2)",
+          description: "Small-group Spanish course for Arabic-speaking students, levels A1 and A2, with a native teacher. 8 live classes for €28.",
+          ...groupCourseSchema,
         },
       },
       pricing: {
@@ -316,15 +347,16 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
-        title: `Cours de Langue - ${baseTitle}`,
+        title: `Cours d'espagnol - ${baseTitle}`,
         description:
-          "Découvrez nos cours d'arabe, d'anglais, de français et d'autres langues avec des enseignants natifs certifiés.",
+          "Cours d'espagnol en petits groupes pour étudiants arabophones, niveaux A1 et A2, avec une professeure native. 8 cours en direct pour 28 €.",
         keywords:
-          "cours d'arabe, cours d'anglais, français en ligne, enseignants certifiés",
+          "cours d'espagnol pour arabophones, cours d'espagnol en ligne, espagnol A1, espagnol A2, cours en groupe, professeure native",
         structuredDataType: "course" as const,
         structuredData: {
-          name: "Cours de Langue",
-          description: "Cours de langue en ligne complets avec certification",
+          name: "Cours d'espagnol pour étudiants arabophones (A1–A2)",
+          description: "Cours d'espagnol en petits groupes pour étudiants arabophones, niveaux A1 et A2, avec une professeure native. 8 cours en direct pour 28 €.",
+          ...groupCourseSchema,
         },
       },
       pricing: {
@@ -392,15 +424,16 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
-        title: `Corsi di Lingua - ${baseTitle}`,
+        title: `Corsi di spagnolo - ${baseTitle}`,
         description:
-          "Scopri i nostri corsi di arabo, inglese, francese e altre lingue con insegnanti madrelingua certificati.",
+          "Corso di spagnolo in piccoli gruppi per studenti arabofoni, livelli A1 e A2, con un'insegnante madrelingua. 8 lezioni dal vivo a 28 €.",
         keywords:
-          "corsi di arabo, corsi di inglese, francese online, insegnanti certificati",
+          "corso di spagnolo per arabofoni, lezioni di spagnolo online, spagnolo A1, spagnolo A2, lezioni di gruppo, insegnante madrelingua",
         structuredDataType: "course" as const,
         structuredData: {
-          name: "Corsi di Lingua",
-          description: "Corsi di lingua online completi con certificazione",
+          name: "Corso di spagnolo per studenti arabofoni (A1–A2)",
+          description: "Corso di spagnolo in piccoli gruppi per studenti arabofoni, livelli A1 e A2, con un'insegnante madrelingua. 8 lezioni dal vivo a 28 €.",
+          ...groupCourseSchema,
         },
       },
       pricing: {
@@ -467,15 +500,16 @@ export function getSEOData(page: string, lang: string = "es") {
         },
       },
       courses: {
-        title: `Cursos de Idiomas - ${baseTitle}`,
+        title: `Cursos de espanhol - ${baseTitle}`,
         description:
-          "Descubra nossos cursos de árabe, inglês, francês e outras línguas com professores nativos certificados.",
+          "Curso de espanhol em grupos pequenos para estudantes árabes, níveis A1 e A2, com professora nativa. 8 aulas ao vivo por 28 €.",
         keywords:
-          "cursos de árabe, cursos de inglês, francês online, professores certificados",
+          "curso de espanhol para árabes, aulas de espanhol online, espanhol A1, espanhol A2, aulas em grupo, professora nativa",
         structuredDataType: "course" as const,
         structuredData: {
-          name: "Cursos de Idiomas",
-          description: "Cursos de idiomas online completos com certificação",
+          name: "Curso de espanhol para estudantes árabes (A1–A2)",
+          description: "Curso de espanhol em grupos pequenos para estudantes árabes, níveis A1 e A2, com professora nativa. 8 aulas ao vivo por 28 €.",
+          ...groupCourseSchema,
         },
       },
       pricing: {

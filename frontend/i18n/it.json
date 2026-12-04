@@ -194,6 +194,178 @@
     },
     "courses": {
       "title": "Corsi",
+      "group_course": {
+        "status": "Iscrizioni aperte",
+        "badge": "Livelli A1 e A2 · Lezioni di gruppo",
+        "title": "Corso di spagnolo",
+        "title_highlight": "per studenti arabofoni",
+        "subtitle": "Lezioni dal vivo con un'insegnante madrelingua, in piccoli gruppi dello stesso livello e con un accompagnamento per tutta la settimana su WhatsApp.",
+        "deadline": {
+          "label": "Prenota il tuo posto! Iscrizioni aperte fino a: {date}",
+          "units": [
+            "giorni",
+            "ore",
+            "min",
+            "sec"
+          ]
+        },
+        "facts": [
+          {
+            "value": "5",
+            "label": "studenti al massimo per gruppo"
+          },
+          {
+            "value": "60 min",
+            "label": "a lezione"
+          },
+          {
+            "value": "2",
+            "label": "lezioni a settimana"
+          },
+          {
+            "value": "8",
+            "label": "lezioni in totale"
+          }
+        ],
+        "card": {
+          "price_note": "per il corso completo",
+          "includes": [
+            "8 lezioni dal vivo di 60 minuti",
+            "Gruppi di massimo 5 studenti",
+            "Gruppo WhatsApp per domande e attività",
+            "Oltre 30 argomenti di grammatica per livello"
+          ],
+          "cta": "Prenota il mio posto",
+          "cta_closed": "Avvisatemi della prossima",
+          "question": "Hai dubbi? Scrivici su WhatsApp",
+          "seats": "Posti limitati in ogni gruppo"
+        },
+        "schedule": {
+          "eyebrow": "Orario",
+          "title": "Quando si svolge?",
+          "description": "Due lezioni a settimana, il martedì e il giovedì. Ci sono due gruppi per livello, così puoi scegliere l'orario che ti è più comodo.",
+          "days": "Martedì e giovedì",
+          "group": "Gruppo",
+          "first_class": "Prima lezione",
+          "last_class": "Ultima lezione",
+          "time_zone": "Ora spagnola",
+          "local_time": "{time} ora tua"
+        },
+        "syllabus": {
+          "eyebrow": "Programma",
+          "title": "Cosa include?",
+          "description": "Oltre 30 argomenti di grammatica per ogni livello. In ogni lezione ne affrontiamo uno nel suo contesto, insieme a vocabolario, espressioni utili e attività di comprensione e produzione orale.",
+          "preview_label": "Alcuni degli argomenti",
+          "levels": [
+            {
+              "level": "A1",
+              "name": "Livello A1",
+              "topics": [
+                "Il verbo «ser». Presentarsi",
+                "Gli articoli determinativi. Genere e numero di nomi e aggettivi",
+                "Gli articoli indeterminativi. Nomi e aggettivi invariabili",
+                "I colori, i numeri, i giorni della settimana, l'ora e i mesi",
+                "Il verbo «estar»",
+                "Differenze tra «ser» ed «estar»",
+                "Verbi di base. Il presente",
+                "I dimostrativi",
+                "Le preposizioni di luogo con «estar»",
+                "«Qué» e «cuál»"
+              ]
+            },
+            {
+              "level": "A2",
+              "name": "Livello A2",
+              "topics": [
+                "«Suficiente» e «bastante»",
+                "«Desde», «desde hace» e «hasta»",
+                "«Ninguno» e «ninguna». «Algún», «alguna», «algunos» e «algunas»",
+                "Il complemento indiretto. Frasi con complemento diretto e indiretto",
+                "Ripasso dei verbi irregolari al presente",
+                "Il gerundio e la struttura «ir a + infinito»",
+                "«Estar a punto de» e «acabar de»",
+                "I verbi riflessivi e i complementi diretto e indiretto",
+                "I pronomi personali dopo le preposizioni",
+                "Alcuni verbi e le loro preposizioni"
+              ]
+            }
+          ],
+          "more": "…e oltre 20 argomenti in più per ogni livello.",
+          "guide_note": "Vuoi vedere le guide di grammatica complete dei livelli A1 e A2? Chiedicele e te le invieremo.",
+          "guide_cta": "Richiedi le guide"
+        },
+        "images": {
+          "cover_alt": "Locandina del corso: lezioni di spagnolo di livello A1 e A2 con un'insegnante madrelingua, 28 € per il corso completo",
+          "schedule_alt": "Orario dei quattro gruppi, martedì e giovedì dalle 11:00 alle 15:00, e programma di grammatica dei livelli A1 e A2",
+          "schedule_caption": "Orario e programma del corso",
+          "zoom": "Ingrandisci immagine",
+          "close": "Chiudi"
+        },
+        "faq": {
+          "eyebrow": "Dubbi",
+          "title": "Domande frequenti",
+          "items": [
+            {
+              "question": "Come funziona ogni lezione?",
+              "answer": "I gruppi sono ridotti, con un massimo di 5 studenti, e le lezioni durano 60 minuti. In ogni lezione lavoriamo su uno dei punti grammaticali della guida del tuo livello. In Amanah Academia insegniamo la grammatica nel contesto, quindi la praticherai insieme a vocabolario, espressioni utili e attività di comprensione e produzione orale."
+            },
+            {
+              "question": "In che lingua si svolgono le lezioni?",
+              "answer": "Grazie al nostro metodo, i nostri studenti riescono a capire e comunicare in spagnolo durante le lezioni a partire dal livello A2. Nel livello A1 le spiegazioni sono molto visive e usiamo uno spagnolo molto semplice e adatto al livello degli studenti, così possono seguire la lezione senza difficoltà. Inoltre, quando serve, i nostri insegnanti possono comunicare in inglese e/o in arabo per aiutarti a risolvere i dubbi."
+            },
+            {
+              "question": "E se ho bisogno di più tempo dei miei compagni per capire?",
+              "answer": "Non c'è assolutamente nessun problema! Ogni studente ha il suo ritmo di apprendimento, e in Amanah Academia lo sappiamo. Per questo farai parte di un gruppo WhatsApp con i tuoi compagni e il tuo insegnante, dove potrai esercitarti su quanto imparato in classe, risolvere i tuoi dubbi e ricevere attività di rinforzo se ne hai bisogno."
+            }
+          ]
+        },
+        "form": {
+          "eyebrow": "Iscrizione",
+          "title": "Prenota il tuo posto",
+          "description": "Compila il modulo e ti contatteremo per confermare la tua ammissione in uno dei nostri gruppi.",
+          "name": "Nome",
+          "name_placeholder": "Il tuo nome",
+          "email": "Email",
+          "email_placeholder": "tu@email.com",
+          "optional": "facoltativo",
+          "level": "Qual è il tuo livello?",
+          "levels": [
+            {
+              "value": "A1",
+              "label": "A1",
+              "description": "Parto da zero o quasi"
+            },
+            {
+              "value": "A2",
+              "label": "A2",
+              "description": "Me la cavo con le basi"
+            },
+            {
+              "value": "unsure",
+              "label": "Non lo so",
+              "description": "Ti aiutiamo a scoprirlo"
+            }
+          ],
+          "group": "Gruppo preferito",
+          "group_any": "Indifferente",
+          "message": "Messaggio",
+          "message_placeholder": "C'è qualcosa che vuoi dirci?",
+          "submit": "Invia la richiesta su WhatsApp",
+          "note": "Si aprirà WhatsApp con la tua richiesta già scritta. Devi solo premere invia."
+        },
+        "closing": {
+          "title": "Ci stai ancora pensando?",
+          "description": "Non esitare a contattarci. Puoi chiederci tutto ciò che vuoi prima di decidere. Saremo felici di aiutarti!",
+          "cta": "Scrivici su WhatsApp"
+        },
+        "mobile_bar": {
+          "cta": "Prenota"
+        }
+      },
+      "self_paced": {
+        "badge": "Prossimamente",
+        "title": "Corsi al tuo ritmo"
+      },
       "summary": [
         "Preferisci imparare al tuo ritmo? ",
         "I nostri corsi online ti permettono di studiare da casa, senza orari fissi e con totale flessibilità.",

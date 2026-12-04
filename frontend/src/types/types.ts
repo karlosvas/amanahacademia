@@ -202,8 +202,107 @@ export type CardModuleType = {
   content: string[];
 };
 
+export type GroupCourseI18n = {
+  status: string;
+  badge: string;
+  title: string;
+  title_highlight: string;
+  subtitle: string;
+  deadline: {
+    label: string;
+    units: string[];
+  };
+  facts: {
+    value: string;
+    label: string;
+  }[];
+  card: {
+    price_note: string;
+    includes: string[];
+    cta: string;
+    cta_closed: string;
+    question: string;
+    seats: string;
+  };
+  schedule: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    days: string;
+    group: string;
+    first_class: string;
+    last_class: string;
+    time_zone: string;
+    local_time: string;
+  };
+  syllabus: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    preview_label: string;
+    levels: {
+      level: string;
+      name: string;
+      topics: string[];
+    }[];
+    more: string;
+    guide_note: string;
+    guide_cta: string;
+  };
+  images: {
+    cover_alt: string;
+    schedule_alt: string;
+    schedule_caption: string;
+    zoom: string;
+    close: string;
+  };
+  faq: {
+    eyebrow: string;
+    title: string;
+    items: {
+      question: string;
+      answer: string;
+    }[];
+  };
+  form: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    name: string;
+    name_placeholder: string;
+    email: string;
+    email_placeholder: string;
+    optional: string;
+    level: string;
+    levels: {
+      value: string;
+      label: string;
+      description: string;
+    }[];
+    group: string;
+    group_any: string;
+    message: string;
+    message_placeholder: string;
+    submit: string;
+    note: string;
+  };
+  closing: {
+    title: string;
+    description: string;
+    cta: string;
+  };
+  mobile_bar: {
+    cta: string;
+  };
+};
+
 export type CourseI18n = {
   title: string;
+  group_course: GroupCourseI18n;
+  self_paced: {
+    badge: string;
+    title: string;
+  };
   summary: string[];
   ideal_for: {
     title: string;

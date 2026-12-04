@@ -194,6 +194,178 @@
     },
     "courses": {
       "title": "Courses",
+      "group_course": {
+        "status": "Enrolment open",
+        "badge": "Levels A1 and A2 · Group classes",
+        "title": "Spanish course",
+        "title_highlight": "for Arabic-speaking students",
+        "subtitle": "Live classes with a native teacher, in small groups of the same level, with support all week long through WhatsApp.",
+        "deadline": {
+          "label": "Book your place before {date}!",
+          "units": [
+            "days",
+            "hours",
+            "min",
+            "sec"
+          ]
+        },
+        "facts": [
+          {
+            "value": "5",
+            "label": "students per group at most"
+          },
+          {
+            "value": "60 min",
+            "label": "per class"
+          },
+          {
+            "value": "2",
+            "label": "classes a week"
+          },
+          {
+            "value": "8",
+            "label": "classes in total"
+          }
+        ],
+        "card": {
+          "price_note": "for the full course",
+          "includes": [
+            "8 live classes of 60 minutes",
+            "Groups of 5 students at most",
+            "WhatsApp group for questions and activities",
+            "Over 30 grammar topics per level"
+          ],
+          "cta": "Book my place",
+          "cta_closed": "Tell me about the next one",
+          "question": "Questions? Message us on WhatsApp",
+          "seats": "Limited places in each group"
+        },
+        "schedule": {
+          "eyebrow": "Timetable",
+          "title": "When is it?",
+          "description": "Two classes a week, on Tuesdays and Thursdays. There are two groups per level so you can choose the time that suits you best.",
+          "days": "Tuesdays and Thursdays",
+          "group": "Group",
+          "first_class": "First class",
+          "last_class": "Last class",
+          "time_zone": "Spain time",
+          "local_time": "{time} your time"
+        },
+        "syllabus": {
+          "eyebrow": "Syllabus",
+          "title": "What does it cover?",
+          "description": "Over 30 grammar topics in each level. Every class focuses on one of them in context, together with vocabulary, useful expressions and listening and speaking activities.",
+          "preview_label": "Some of the topics",
+          "levels": [
+            {
+              "level": "A1",
+              "name": "Level A1",
+              "topics": [
+                "The verb «ser». Introducing yourself",
+                "Definite articles. Gender and number of nouns and adjectives",
+                "Indefinite articles. Invariable nouns and adjectives",
+                "Colours, numbers, days of the week, telling the time and months",
+                "The verb «estar»",
+                "Differences between «ser» and «estar»",
+                "Basic verbs. The present tense",
+                "Demonstratives",
+                "Prepositions of place with «estar»",
+                "«Qué» and «cuál»"
+              ]
+            },
+            {
+              "level": "A2",
+              "name": "Level A2",
+              "topics": [
+                "«Suficiente» and «bastante»",
+                "«Desde», «desde hace» and «hasta»",
+                "«Ninguno» and «ninguna». «Algún», «alguna», «algunos» and «algunas»",
+                "The indirect object. Sentences with direct and indirect objects",
+                "Review of irregular verbs in the present",
+                "The gerund and the structure «ir a + infinitive»",
+                "«Estar a punto de» and «acabar de»",
+                "Reflexive verbs and direct and indirect objects",
+                "Personal pronouns after prepositions",
+                "Some verbs and their prepositions"
+              ]
+            }
+          ],
+          "more": "…and over 20 more topics in each level.",
+          "guide_note": "Would you like to see the full A1 and A2 grammar guides? Ask us and we will send them to you.",
+          "guide_cta": "Ask for the guides"
+        },
+        "images": {
+          "cover_alt": "Course poster: A1 and A2 Spanish classes with a native teacher, €28 for the full course",
+          "schedule_alt": "Timetable of the four groups, Tuesdays and Thursdays from 11:00 to 15:00, and grammar syllabus for levels A1 and A2",
+          "schedule_caption": "Course timetable and syllabus",
+          "zoom": "Enlarge image",
+          "close": "Close"
+        },
+        "faq": {
+          "eyebrow": "Questions",
+          "title": "Frequently asked questions",
+          "items": [
+            {
+              "question": "What is each class like?",
+              "answer": "Groups are small, with up to 5 students, and each class lasts 60 minutes. In every session we work on one of the grammar points in the guide for your level. At Amanah Academia we teach grammar in context, so you will practise it together with vocabulary, useful expressions and listening and speaking activities."
+            },
+            {
+              "question": "What language are the classes taught in?",
+              "answer": "Thanks to our method, from level A2 our students can understand and communicate in Spanish during the classes. At level A1 the explanations are very visual and we use very simple Spanish adapted to the students' level, so they can follow the class without difficulty. When needed, our teachers can also speak English and/or Arabic to help with any questions."
+            },
+            {
+              "question": "What if I need more time than my classmates to understand things?",
+              "answer": "That is absolutely fine! Every student learns at their own pace, and at Amanah Academia we know it. That is why you will join a WhatsApp group with your classmates and your teacher, where you can practise what you learnt in class, ask your questions and get extra activities if you need them."
+            }
+          ]
+        },
+        "form": {
+          "eyebrow": "Enrolment",
+          "title": "Book your place",
+          "description": "Fill in the form and we will contact you to confirm your place in one of our group classes.",
+          "name": "Name",
+          "name_placeholder": "Your name",
+          "email": "Email",
+          "email_placeholder": "you@email.com",
+          "optional": "optional",
+          "level": "What is your level?",
+          "levels": [
+            {
+              "value": "A1",
+              "label": "A1",
+              "description": "I'm starting from scratch, or almost"
+            },
+            {
+              "value": "A2",
+              "label": "A2",
+              "description": "I can manage the basics"
+            },
+            {
+              "value": "unsure",
+              "label": "I'm not sure",
+              "description": "We'll help you find out"
+            }
+          ],
+          "group": "Preferred group",
+          "group_any": "Any group",
+          "message": "Message",
+          "message_placeholder": "Anything you'd like to tell us?",
+          "submit": "Send request on WhatsApp",
+          "note": "WhatsApp will open with your request already written. You only need to press send."
+        },
+        "closing": {
+          "title": "Still thinking about it?",
+          "description": "Don't hesitate to get in touch. You can ask us anything you like before you decide. We'll be happy to help!",
+          "cta": "Message us on WhatsApp"
+        },
+        "mobile_bar": {
+          "cta": "Book a place"
+        }
+      },
+      "self_paced": {
+        "badge": "Coming soon",
+        "title": "Self-paced courses"
+      },
       "summary": [
         "Prefer to learn at your own pace? ",
         "Our online courses let you study from home, without fixed schedules and with total flexibility.",

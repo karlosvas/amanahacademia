@@ -195,6 +195,178 @@
     },
     "courses": {
       "title": "Cursos",
+      "group_course": {
+        "status": "Inscripciones abiertas",
+        "badge": "Niveles A1 y A2 · Clases en grupo",
+        "title": "Curso de español",
+        "title_highlight": "para estudiantes árabes",
+        "subtitle": "Clases en directo con profesora nativa, en grupos reducidos del mismo nivel y con acompañamiento durante toda la semana a través de WhatsApp.",
+        "deadline": {
+          "label": "¡Reserva tu plaza antes del {date}!",
+          "units": [
+            "días",
+            "horas",
+            "min",
+            "seg"
+          ]
+        },
+        "facts": [
+          {
+            "value": "5",
+            "label": "alumnos como máximo por grupo"
+          },
+          {
+            "value": "60 min",
+            "label": "por clase"
+          },
+          {
+            "value": "2",
+            "label": "clases a la semana"
+          },
+          {
+            "value": "8",
+            "label": "clases en total"
+          }
+        ],
+        "card": {
+          "price_note": "por el curso completo",
+          "includes": [
+            "8 clases en directo de 60 minutos",
+            "Grupos de 5 alumnos como máximo",
+            "Grupo de WhatsApp para dudas y actividades",
+            "Más de 30 temas de gramática por nivel"
+          ],
+          "cta": "Reservar mi plaza",
+          "cta_closed": "Avisadme de la próxima",
+          "question": "¿Dudas? Escríbenos por WhatsApp",
+          "seats": "Plazas limitadas en cada grupo"
+        },
+        "schedule": {
+          "eyebrow": "Horario",
+          "title": "¿Cuándo es?",
+          "description": "Dos clases a la semana, los martes y los jueves. Hay dos grupos por nivel para que elijas el horario que mejor te encaje.",
+          "days": "Martes y jueves",
+          "group": "Grupo",
+          "first_class": "Primera clase",
+          "last_class": "Última clase",
+          "time_zone": "Horario de España",
+          "local_time": "{time} en tu hora"
+        },
+        "syllabus": {
+          "eyebrow": "Temario",
+          "title": "¿Qué contiene?",
+          "description": "Más de 30 temas de gramática en cada nivel. En cada clase trabajamos uno de ellos en contexto, junto con vocabulario, expresiones útiles y actividades de comprensión y expresión oral.",
+          "preview_label": "Algunos de los temas",
+          "levels": [
+            {
+              "level": "A1",
+              "name": "Nivel A1",
+              "topics": [
+                "El verbo ser. Presentarse",
+                "Los artículos definidos. Género y número de sustantivos y adjetivos",
+                "Los artículos indefinidos. Sustantivos y adjetivos invariables",
+                "Los colores, los números, los días de la semana, las horas y los meses",
+                "El verbo estar",
+                "Diferencias entre ser y estar",
+                "Verbos básicos. Los verbos en presente",
+                "Los demostrativos",
+                "Preposiciones de lugar con estar",
+                "Qué y cuál"
+              ]
+            },
+            {
+              "level": "A2",
+              "name": "Nivel A2",
+              "topics": [
+                "Suficiente y bastante",
+                "Desde, desde hace y hasta",
+                "Ninguno y ninguna. Algún, alguna, algunos y algunas",
+                "El complemento indirecto. Frases con complemento directo e indirecto",
+                "Repaso de los verbos irregulares en presente",
+                "El gerundio y la estructura «ir a + infinitivo»",
+                "Estar a punto de y acabar de",
+                "Los verbos reflexivos y los complementos directo e indirecto",
+                "Pronombres personales después de preposiciones",
+                "Algunos verbos y sus preposiciones"
+              ]
+            }
+          ],
+          "more": "…y más de 20 temas más en cada nivel.",
+          "guide_note": "¿Quieres ver las guías de gramática completas de los niveles A1 y A2? Pídenoslas y te las enviamos.",
+          "guide_cta": "Pedir las guías"
+        },
+        "images": {
+          "cover_alt": "Cartel del curso: clases de español de niveles A1 y A2 con profesora nativa, 28 € por el curso completo",
+          "schedule_alt": "Horario de los cuatro grupos, martes y jueves de 11:00 a 15:00, y temario de gramática de los niveles A1 y A2",
+          "schedule_caption": "Horario y temario del curso",
+          "zoom": "Ampliar imagen",
+          "close": "Cerrar"
+        },
+        "faq": {
+          "eyebrow": "Dudas",
+          "title": "Preguntas frecuentes",
+          "items": [
+            {
+              "question": "¿En qué consiste cada clase?",
+              "answer": "Los grupos son reducidos, con un máximo de 5 alumnos, y las clases tienen una duración de 60 minutos. En cada sesión trabajaremos uno de los puntos gramaticales incluidos en la guía de tu nivel. En Amanah Academia enseñamos la gramática en contexto, por lo que la practicarás junto con vocabulario, expresiones útiles y actividades de comprensión y expresión oral."
+            },
+            {
+              "question": "¿En qué idioma se imparte la clase?",
+              "answer": "Gracias a nuestro método, nuestros alumnos pueden llegar a comprender y comunicarse en español durante las clases a partir del nivel A2. En el nivel A1, las explicaciones son muy visuales y utilizamos un español muy sencillo y adaptado al nivel de los estudiantes, para que puedan seguir la clase sin dificultad. Además, cuando es necesario, nuestros profesores pueden comunicarse en inglés y/o árabe para ayudar a resolver dudas."
+            },
+            {
+              "question": "¿Qué pasa si necesito más tiempo para comprender las cosas que mis compañeros?",
+              "answer": "¡No pasa absolutamente nada! Cada alumno tiene su propio ritmo de aprendizaje, y en Amanah Academia lo sabemos. Por eso, formarás parte de un grupo de WhatsApp con tus compañeros y tu profesor, donde podrás practicar lo aprendido en clase, resolver tus dudas y recibir actividades de refuerzo si las necesitas."
+            }
+          ]
+        },
+        "form": {
+          "eyebrow": "Inscripción",
+          "title": "Reserva tu plaza",
+          "description": "Rellena el formulario y nosotros nos encargaremos de contactarte para confirmar tu admisión en una de nuestras clases grupales.",
+          "name": "Nombre",
+          "name_placeholder": "Tu nombre",
+          "email": "Email",
+          "email_placeholder": "tu@email.com",
+          "optional": "opcional",
+          "level": "¿Cuál es tu nivel?",
+          "levels": [
+            {
+              "value": "A1",
+              "label": "A1",
+              "description": "Empiezo desde cero o casi"
+            },
+            {
+              "value": "A2",
+              "label": "A2",
+              "description": "Ya me defiendo con lo básico"
+            },
+            {
+              "value": "unsure",
+              "label": "No lo sé",
+              "description": "Te ayudamos a averiguarlo"
+            }
+          ],
+          "group": "Grupo preferido",
+          "group_any": "Me da igual",
+          "message": "Mensaje",
+          "message_placeholder": "¿Algo que quieras contarnos?",
+          "submit": "Enviar solicitud por WhatsApp",
+          "note": "Se abrirá WhatsApp con tu solicitud ya escrita. Solo tienes que pulsar enviar."
+        },
+        "closing": {
+          "title": "¿Te lo estás pensando?",
+          "description": "No dudes en ponerte en contacto con nosotros. Puedes preguntarnos todo lo que quieras antes de decidirte. ¡Estamos encantados de ayudarte!",
+          "cta": "Escríbenos por WhatsApp"
+        },
+        "mobile_bar": {
+          "cta": "Reservar plaza"
+        }
+      },
+      "self_paced": {
+        "badge": "Próximamente",
+        "title": "Cursos a tu ritmo"
+      },
       "summary": [
         "¿Prefieres aprender a tu propio ritmo? ",
         "Nuestros cursos online te permiten estudiar desde casa, sin horarios fijos y con total flexibilidad.",

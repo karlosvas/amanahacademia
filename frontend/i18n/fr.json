@@ -194,6 +194,178 @@
     },
     "courses": {
       "title": "Cours",
+      "group_course": {
+        "status": "Inscriptions ouvertes",
+        "badge": "Niveaux A1 et A2 · Cours en groupe",
+        "title": "Cours d'espagnol",
+        "title_highlight": "pour étudiants arabophones",
+        "subtitle": "Des cours en direct avec une professeure native, en petits groupes de même niveau, avec un suivi toute la semaine sur WhatsApp.",
+        "deadline": {
+          "label": "Réservez votre place avant le {date} !",
+          "units": [
+            "jours",
+            "heures",
+            "min",
+            "sec"
+          ]
+        },
+        "facts": [
+          {
+            "value": "5",
+            "label": "élèves maximum par groupe"
+          },
+          {
+            "value": "60 min",
+            "label": "par cours"
+          },
+          {
+            "value": "2",
+            "label": "cours par semaine"
+          },
+          {
+            "value": "8",
+            "label": "cours au total"
+          }
+        ],
+        "card": {
+          "price_note": "pour le cours complet",
+          "includes": [
+            "8 cours en direct de 60 minutes",
+            "Groupes de 5 élèves maximum",
+            "Groupe WhatsApp pour les questions et les activités",
+            "Plus de 30 thèmes de grammaire par niveau"
+          ],
+          "cta": "Réserver ma place",
+          "cta_closed": "Prévenez-moi de la prochaine",
+          "question": "Des questions ? Écrivez-nous sur WhatsApp",
+          "seats": "Places limitées dans chaque groupe"
+        },
+        "schedule": {
+          "eyebrow": "Horaires",
+          "title": "Quand a-t-il lieu ?",
+          "description": "Deux cours par semaine, le mardi et le jeudi. Il y a deux groupes par niveau pour que vous choisissiez l'horaire qui vous convient le mieux.",
+          "days": "Mardi et jeudi",
+          "group": "Groupe",
+          "first_class": "Premier cours",
+          "last_class": "Dernier cours",
+          "time_zone": "Heure d'Espagne",
+          "local_time": "{time} chez vous"
+        },
+        "syllabus": {
+          "eyebrow": "Programme",
+          "title": "Que contient-il ?",
+          "description": "Plus de 30 thèmes de grammaire à chaque niveau. Chaque cours en aborde un en contexte, avec du vocabulaire, des expressions utiles et des activités de compréhension et d'expression orale.",
+          "preview_label": "Quelques-uns des thèmes",
+          "levels": [
+            {
+              "level": "A1",
+              "name": "Niveau A1",
+              "topics": [
+                "Le verbe « ser ». Se présenter",
+                "Les articles définis. Genre et nombre des noms et des adjectifs",
+                "Les articles indéfinis. Noms et adjectifs invariables",
+                "Les couleurs, les nombres, les jours de la semaine, l'heure et les mois",
+                "Le verbe « estar »",
+                "Différences entre « ser » et « estar »",
+                "Verbes de base. Le présent",
+                "Les démonstratifs",
+                "Les prépositions de lieu avec « estar »",
+                "« Qué » et « cuál »"
+              ]
+            },
+            {
+              "level": "A2",
+              "name": "Niveau A2",
+              "topics": [
+                "« Suficiente » et « bastante »",
+                "« Desde », « desde hace » et « hasta »",
+                "« Ninguno » et « ninguna ». « Algún », « alguna », « algunos » et « algunas »",
+                "Le complément indirect. Phrases avec complément direct et indirect",
+                "Révision des verbes irréguliers au présent",
+                "Le gérondif et la structure « ir a + infinitif »",
+                "« Estar a punto de » et « acabar de »",
+                "Les verbes pronominaux et les compléments direct et indirect",
+                "Les pronoms personnels après une préposition",
+                "Quelques verbes et leurs prépositions"
+              ]
+            }
+          ],
+          "more": "…et plus de 20 autres thèmes à chaque niveau.",
+          "guide_note": "Vous voulez voir les guides de grammaire complets des niveaux A1 et A2 ? Demandez-les-nous et nous vous les enverrons.",
+          "guide_cta": "Demander les guides"
+        },
+        "images": {
+          "cover_alt": "Affiche du cours : cours d'espagnol niveaux A1 et A2 avec une professeure native, 28 € pour le cours complet",
+          "schedule_alt": "Horaires des quatre groupes, mardi et jeudi de 11 h à 15 h, et programme de grammaire des niveaux A1 et A2",
+          "schedule_caption": "Horaires et programme du cours",
+          "zoom": "Agrandir l'image",
+          "close": "Fermer"
+        },
+        "faq": {
+          "eyebrow": "Questions",
+          "title": "Questions fréquentes",
+          "items": [
+            {
+              "question": "Comment se déroule chaque cours ?",
+              "answer": "Les groupes sont réduits, avec 5 élèves au maximum, et les cours durent 60 minutes. À chaque séance, nous travaillons l'un des points de grammaire du guide de votre niveau. Chez Amanah Academia, nous enseignons la grammaire en contexte : vous la pratiquerez avec du vocabulaire, des expressions utiles et des activités de compréhension et d'expression orale."
+            },
+            {
+              "question": "Dans quelle langue le cours est-il donné ?",
+              "answer": "Grâce à notre méthode, nos élèves peuvent comprendre et communiquer en espagnol pendant les cours dès le niveau A2. Au niveau A1, les explications sont très visuelles et nous utilisons un espagnol très simple, adapté au niveau des élèves, pour qu'ils puissent suivre le cours sans difficulté. Si nécessaire, nos professeurs peuvent aussi parler anglais et/ou arabe pour aider à répondre aux questions."
+            },
+            {
+              "question": "Et si j'ai besoin de plus de temps que mes camarades pour comprendre ?",
+              "answer": "Aucun problème ! Chaque élève apprend à son propre rythme, et chez Amanah Academia nous le savons. C'est pourquoi vous ferez partie d'un groupe WhatsApp avec vos camarades et votre professeur, où vous pourrez pratiquer ce que vous avez appris en cours, poser vos questions et recevoir des activités de renforcement si besoin."
+            }
+          ]
+        },
+        "form": {
+          "eyebrow": "Inscription",
+          "title": "Réservez votre place",
+          "description": "Remplissez le formulaire et nous vous contacterons pour confirmer votre admission dans l'un de nos groupes.",
+          "name": "Nom",
+          "name_placeholder": "Votre nom",
+          "email": "E-mail",
+          "email_placeholder": "vous@email.com",
+          "optional": "facultatif",
+          "level": "Quel est votre niveau ?",
+          "levels": [
+            {
+              "value": "A1",
+              "label": "A1",
+              "description": "Je pars de zéro ou presque"
+            },
+            {
+              "value": "A2",
+              "label": "A2",
+              "description": "Je me débrouille avec les bases"
+            },
+            {
+              "value": "unsure",
+              "label": "Je ne sais pas",
+              "description": "Nous vous aidons à le savoir"
+            }
+          ],
+          "group": "Groupe préféré",
+          "group_any": "Peu importe",
+          "message": "Message",
+          "message_placeholder": "Quelque chose à nous dire ?",
+          "submit": "Envoyer la demande sur WhatsApp",
+          "note": "WhatsApp s'ouvrira avec votre demande déjà rédigée. Il ne vous restera qu'à appuyer sur envoyer."
+        },
+        "closing": {
+          "title": "Vous hésitez encore ?",
+          "description": "N'hésitez pas à nous contacter. Vous pouvez nous poser toutes vos questions avant de vous décider. Nous serons ravis de vous aider !",
+          "cta": "Écrivez-nous sur WhatsApp"
+        },
+        "mobile_bar": {
+          "cta": "Réserver"
+        }
+      },
+      "self_paced": {
+        "badge": "Bientôt",
+        "title": "Cours à votre rythme"
+      },
       "summary": [
         "Vous préférez apprendre à votre rythme ? ",
         "Nos cours en ligne vous permettent d'étudier depuis chez vous, sans horaires fixes et avec une flexibilité totale.",
