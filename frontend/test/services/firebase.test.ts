@@ -281,7 +281,7 @@ describe("firebase.ts", () => {
       Object.defineProperty(globalThis, "matchMedia", {
         writable: true,
         value: vi.fn().mockImplementation((query) => ({
-          matches: query === "(min-width: 1024px)",
+          matches: query === "(min-width: 920px)",
           media: query,
           onchange: null,
           addListener: vi.fn(),
