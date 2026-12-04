@@ -202,12 +202,7 @@
         "subtitle": "Aulas ao vivo com uma professora nativa, em grupos pequenos do mesmo nível e com acompanhamento durante toda a semana pelo WhatsApp.",
         "deadline": {
           "label": "Reserve sua vaga até {date}!",
-          "units": [
-            "dias",
-            "horas",
-            "min",
-            "seg"
-          ]
+          "units": ["dias", "horas", "min", "seg"]
         },
         "facts": [
           {

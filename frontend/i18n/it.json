@@ -202,12 +202,7 @@
         "subtitle": "Lezioni dal vivo con un'insegnante madrelingua, in piccoli gruppi dello stesso livello e con un accompagnamento per tutta la settimana su WhatsApp.",
         "deadline": {
           "label": "Prenota il tuo posto! Iscrizioni aperte fino a: {date}",
-          "units": [
-            "giorni",
-            "ore",
-            "min",
-            "sec"
-          ]
+          "units": ["giorni", "ore", "min", "sec"]
         },
         "facts": [
           {

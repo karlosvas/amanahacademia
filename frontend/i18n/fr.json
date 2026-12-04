@@ -202,12 +202,7 @@
         "subtitle": "Des cours en direct avec une professeure native, en petits groupes de même niveau, avec un suivi toute la semaine sur WhatsApp.",
         "deadline": {
           "label": "Réservez votre place avant le {date} !",
-          "units": [
-            "jours",
-            "heures",
-            "min",
-            "sec"
-          ]
+          "units": ["jours", "heures", "min", "sec"]
         },
         "facts": [
           {

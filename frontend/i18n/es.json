@@ -203,12 +203,7 @@
         "subtitle": "Clases en directo con profesora nativa, en grupos reducidos del mismo nivel y con acompañamiento durante toda la semana a través de WhatsApp.",
         "deadline": {
           "label": "¡Reserva tu plaza antes del {date}!",
-          "units": [
-            "días",
-            "horas",
-            "min",
-            "seg"
-          ]
+          "units": ["días", "horas", "min", "seg"]
         },
         "facts": [
           {

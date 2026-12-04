@@ -204,12 +204,7 @@
         "subtitle": "Live-Unterricht mit einer muttersprachlichen Lehrerin, in kleinen Gruppen auf gleichem Niveau und mit Begleitung die ganze Woche über WhatsApp.",
         "deadline": {
           "label": "Sichere dir deinen Platz bis zum {date}!",
-          "units": [
-            "Tage",
-            "Std.",
-            "Min.",
-            "Sek."
-          ]
+          "units": ["Tage", "Std.", "Min.", "Sek."]
         },
         "facts": [
           {

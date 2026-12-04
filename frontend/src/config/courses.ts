@@ -40,27 +40,43 @@ const offsetMinutes = (date: Date, timeZone: string) => {
       .formatToParts(date)
       .map((part) => [part.type, part.value]),
   );
-  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+  const asUtc = Date.UTC(
+    +parts.year,
+    +parts.month - 1,
+    +parts.day,
+    +parts.hour,
+    +parts.minute,
+    +parts.second,
+  );
   return (asUtc - date.getTime()) / 60_000;
 };
 
 export const courseTime = (date: string, time = "00:00") => {
   const guess = new Date(`${date}T${time}:00Z`);
-  return new Date(guess.getTime() - offsetMinutes(guess, GROUP_COURSE.timeZone) * 60_000);
+  return new Date(
+    guess.getTime() - offsetMinutes(guess, GROUP_COURSE.timeZone) * 60_000,
+  );
 };
 
 export const enrollmentDeadline = () => courseTime(ENROLLMENT_DEADLINE);
 
-export const isEnrollmentOpen = (now = Date.now()) => now < enrollmentDeadline().getTime();
+export const isEnrollmentOpen = (now = Date.now()) =>
+  now < enrollmentDeadline().getTime();
 
-const dateLocale = (lang: string) => ({ ar: "ar-u-nu-latn", en: "en-GB", pt: "pt-BR" })[lang] ?? lang;
+const dateLocale = (lang: string) =>
+  ({ ar: "ar-u-nu-latn", en: "en-GB", pt: "pt-BR" })[lang] ?? lang;
 
 const dayMonth = (lang: string) =>
-  new Intl.DateTimeFormat(dateLocale(lang), { day: "numeric", month: "long", timeZone: "UTC" });
+  new Intl.DateTimeFormat(dateLocale(lang), {
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
 
 const calendarDate = (date: string) => new Date(`${date}T12:00:00Z`);
 
-export const formatCourseDate = (date: string, lang: string) => dayMonth(lang).format(calendarDate(date));
+export const formatCourseDate = (date: string, lang: string) =>
+  dayMonth(lang).format(calendarDate(date));
 
 export const formatCourseRange = (lang: string) =>
   dayMonth(lang)
@@ -70,10 +86,14 @@ export const formatCourseRange = (lang: string) =>
 export const dayOfMonth = (date: string) => calendarDate(date).getUTCDate();
 
 export const WHATSAPP_MESSAGES = {
-  intro: "Hola, quiero reservar una plaza en el curso de español de niveles A1 y A2.",
-  introClosed: "Hola, me gustaría que me avisarais de la próxima convocatoria del curso de español de niveles A1 y A2.",
-  question: "Hola, tengo una duda sobre el curso de español de niveles A1 y A2.",
-  guides: "Hola, me gustaría recibir las guías de gramática de los niveles A1 y A2.",
+  intro:
+    "Hola, quiero reservar una plaza en el curso de español de niveles A1 y A2.",
+  introClosed:
+    "Hola, me gustaría que me avisarais de la próxima convocatoria del curso de español de niveles A1 y A2.",
+  question:
+    "Hola, tengo una duda sobre el curso de español de niveles A1 y A2.",
+  guides:
+    "Hola, me gustaría recibir las guías de gramática de los niveles A1 y A2.",
   labels: {
     name: "Nombre",
     email: "Email",

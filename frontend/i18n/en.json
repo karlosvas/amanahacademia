@@ -202,12 +202,7 @@
         "subtitle": "Live classes with a native teacher, in small groups of the same level, with support all week long through WhatsApp.",
         "deadline": {
           "label": "Book your place before {date}!",
-          "units": [
-            "days",
-            "hours",
-            "min",
-            "sec"
-          ]
+          "units": ["days", "hours", "min", "sec"]
         },
         "facts": [
           {

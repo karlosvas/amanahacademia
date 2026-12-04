@@ -1,5 +1,10 @@
 import type { SEOTranslations } from "@/types/types";
-import { COURSE_END_DATE, COURSE_START_DATE, GROUP_COURSE, enrollmentDeadline } from "@/config/courses";
+import {
+  COURSE_END_DATE,
+  COURSE_START_DATE,
+  GROUP_COURSE,
+  enrollmentDeadline,
+} from "@/config/courses";
 
 const groupCourseSchema = {
   inLanguage: "es",
@@ -57,7 +62,8 @@ export function getSEOData(page: string, lang: string = "es") {
         structuredDataType: "course" as const,
         structuredData: {
           name: "Curso de español para estudiantes árabes (A1–A2)",
-          description: "Curso de español en grupos reducidos para estudiantes árabes, niveles A1 y A2, con profesora nativa. 8 clases en directo por 28 €.",
+          description:
+            "Curso de español en grupos reducidos para estudiantes árabes, niveles A1 y A2, con profesora nativa. 8 clases en directo por 28 €.",
           ...groupCourseSchema,
         },
       },
@@ -134,7 +140,8 @@ export function getSEOData(page: string, lang: string = "es") {
         structuredDataType: "course" as const,
         structuredData: {
           name: "دورة اللغة الإسبانية للطلاب العرب (A1–A2)",
-          description: "دورة لغة إسبانية في مجموعات صغيرة للطلاب العرب، للمستويين A1 وA2، مع معلمة ناطقة باللغة الأم. 8 دروس مباشرة مقابل 28 يورو.",
+          description:
+            "دورة لغة إسبانية في مجموعات صغيرة للطلاب العرب، للمستويين A1 وA2، مع معلمة ناطقة باللغة الأم. 8 دروس مباشرة مقابل 28 يورو.",
           ...groupCourseSchema,
         },
       },
@@ -207,7 +214,8 @@ export function getSEOData(page: string, lang: string = "es") {
         structuredDataType: "course" as const,
         structuredData: {
           name: "Spanischkurs für arabischsprachige Lernende (A1–A2)",
-          description: "Spanischkurs in kleinen Gruppen für arabischsprachige Lernende, Niveau A1 und A2, mit einer muttersprachlichen Lehrerin. 8 Live-Stunden für 28 €.",
+          description:
+            "Spanischkurs in kleinen Gruppen für arabischsprachige Lernende, Niveau A1 und A2, mit einer muttersprachlichen Lehrerin. 8 Live-Stunden für 28 €.",
           ...groupCourseSchema,
         },
       },
@@ -283,7 +291,8 @@ export function getSEOData(page: string, lang: string = "es") {
         structuredDataType: "course" as const,
         structuredData: {
           name: "Spanish course for Arabic-speaking students (A1–A2)",
-          description: "Small-group Spanish course for Arabic-speaking students, levels A1 and A2, with a native teacher. 8 live classes for €28.",
+          description:
+            "Small-group Spanish course for Arabic-speaking students, levels A1 and A2, with a native teacher. 8 live classes for €28.",
           ...groupCourseSchema,
         },
       },
@@ -360,7 +369,8 @@ export function getSEOData(page: string, lang: string = "es") {
         structuredDataType: "course" as const,
         structuredData: {
           name: "Cours d'espagnol pour étudiants arabophones (A1–A2)",
-          description: "Cours d'espagnol en petits groupes pour étudiants arabophones, niveaux A1 et A2, avec une professeure native. 8 cours en direct pour 28 €.",
+          description:
+            "Cours d'espagnol en petits groupes pour étudiants arabophones, niveaux A1 et A2, avec une professeure native. 8 cours en direct pour 28 €.",
           ...groupCourseSchema,
         },
       },
@@ -438,7 +448,8 @@ export function getSEOData(page: string, lang: string = "es") {
         structuredDataType: "course" as const,
         structuredData: {
           name: "Corso di spagnolo per studenti arabofoni (A1–A2)",
-          description: "Corso di spagnolo in piccoli gruppi per studenti arabofoni, livelli A1 e A2, con un'insegnante madrelingua. 8 lezioni dal vivo a 28 €.",
+          description:
+            "Corso di spagnolo in piccoli gruppi per studenti arabofoni, livelli A1 e A2, con un'insegnante madrelingua. 8 lezioni dal vivo a 28 €.",
           ...groupCourseSchema,
         },
       },
@@ -515,7 +526,8 @@ export function getSEOData(page: string, lang: string = "es") {
         structuredDataType: "course" as const,
         structuredData: {
           name: "Curso de espanhol para estudantes árabes (A1–A2)",
-          description: "Curso de espanhol em grupos pequenos para estudantes árabes, níveis A1 e A2, com professora nativa. 8 aulas ao vivo por 28 €.",
+          description:
+            "Curso de espanhol em grupos pequenos para estudantes árabes, níveis A1 e A2, com professora nativa. 8 aulas ao vivo por 28 €.",
           ...groupCourseSchema,
         },
       },
