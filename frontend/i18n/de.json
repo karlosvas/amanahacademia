@@ -2,7 +2,7 @@
   "header": {
     "about_us": "Über uns",
     "articles": "Artikel",
-    "pricing": "Kurse",
+    "pricing": "Unterricht",
     "courses": "Kurse",
     "comments": "Kommentare",
     "contact": "Kontakt",
@@ -107,7 +107,7 @@
       ]
     },
     "pricing": {
-      "title": "Kurse",
+      "title": "Unterricht",
       "type": {
         "standard": {
           "title": "Standard Einzel",

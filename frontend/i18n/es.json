@@ -1,14 +1,14 @@
 {
   "header": {
-    "about_us": "Sobre de nosotros",
-    "articles": "Articulos",
+    "about_us": "Sobre nosotros",
+    "articles": "Artículos",
     "pricing": "Clases",
     "courses": "Cursos",
     "comments": "Comentarios",
     "contact": "Contacto",
     "identification": {
       "button": {
-        "login": "Identificatión",
+        "login": "Iniciar sesión",
         "logout": "Cerrar sesión"
       },
       "modal": {
@@ -101,7 +101,7 @@
       }
     },
     "articles": {
-      "title": "Articulos",
+      "title": "Artículos",
       "summary": [
         "¿Quieres probar antes de decidirte? ",
         "Aquí tienes muestras gratuitas de materiales para que veas cómo trabajamos y empieces a aprender desde ya. Ejercicios, explicaciones y actividades prácticas que te darán un adelanto de lo que vivirás en clase."

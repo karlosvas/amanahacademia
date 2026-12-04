@@ -39,13 +39,18 @@ Astro.cookies.set("langCookie", validLang, { path: "/", maxAge: 31536000, sameSi
     <img
       src={theme === "dark" ? "/img/logo_amanah_dark.webp" : "/img/logo_amanah.webp"}
       alt="Logo empresa Amanah Academia"
-      class="h-full w-20 hidden lg:block"
+      class="h-full w-20 hidden nav:block"
       id="logo_amanah"
       fetchpriority="high"
     />
   </a>
-  <nav id="select-page" class="hidden lg:block absolute left-1/2 top-8 h-full flex items-center z-10 -translate-x-1/2">
-    <ul class="flex flex-row gap-6 items-center color-red text-red font-medium justify-center whitespace-nowrap">
+  <nav
+    id="select-page"
+    class="hidden nav:flex flex-1 justify-center mx-6 z-10 xl:mx-0 xl:absolute xl:inset-y-0 xl:left-1/2 xl:items-center xl:-translate-x-1/2"
+  >
+    <ul
+      class="flex flex-row gap-4 text-sm xl:gap-6 xl:text-base items-center color-red text-red font-medium justify-center whitespace-nowrap"
+    >
       <li><a href={Astro.params.lang ? `/${Astro.params.lang}/` : "/"}>{data.about_us}</a></li>
       <li><a href={Astro.params.lang ? `/${Astro.params.lang}/articles` : "/articles"}>{data.articles}</a></li>
       <li><a href={Astro.params.lang ? `/${Astro.params.lang}/pricing` : "/pricing"}>{data.pricing}</a></li>
@@ -57,7 +62,7 @@ Astro.cookies.set("langCookie", validLang, { path: "/", maxAge: 31536000, sameSi
   <div class="flex z-10">
     <button
       id="identification"
-      class="bg-lightRed hover:bg-salmon transition-colors rounded-lg text-white font-semibold py-2 mr-3 shadow-lg hover:shadow-xl transition-all duration-200 text-sm px-4 hidden lg:block"
+      class="bg-lightRed hover:bg-salmon transition-colors rounded-lg text-white font-semibold py-2 mr-3 shadow-lg hover:shadow-xl transition-all duration-200 text-sm px-4 hidden nav:block"
       data-header={JSON.stringify(data.identification)}
       aria-label={labels_header[lang]?.identificationButton || "Iniciar sesión en Amanah Academia"}
     >

@@ -11,6 +11,14 @@ export const safelist = [
 ];
 export const darkMode = "class";
 export const theme = {
+  screens: {
+    sm: "640px",
+    md: "768px",
+    nav: "920px",
+    lg: "1024px",
+    xl: "1280px",
+    "2xl": "1536px",
+  },
   colors: {
     transparent: "transparent",
     current: "currentColor",
