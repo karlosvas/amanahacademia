@@ -286,6 +286,15 @@ try {
 
     const timeSelect = document.getElementById("class-time") as HTMLSelectElement;
 
+    const CLASS_MINUTES = 60;
+    const MIN_NOTICE_MS = 24 * 60 * 60 * 1000;
+
+    const meetsMinimumNotice = (date: string, minutes: number): boolean => {
+      const start = new Date(`${date}T00:00:00`);
+      start.setMinutes(minutes);
+      return start.getTime() - Date.now() >= MIN_NOTICE_MS;
+    };
+
     const populateTimeOptions = () => {
       const slots = getSlotsForSelectedDate();
       timeSelect.innerHTML = "";
@@ -305,7 +314,8 @@ try {
         const startMinutes = minH * 60 + minM;
         const endMinutes = maxH * 60 + maxM;
 
-        for (let t = startMinutes; t <= endMinutes; t += 30) {
+        for (let t = startMinutes; t + CLASS_MINUTES <= endMinutes; t += CLASS_MINUTES) {
+          if (!meetsMinimumNotice(dateInput.value, t)) continue;
           const h = String(Math.floor(t / 60)).padStart(2, "0");
           const m = String(t % 60).padStart(2, "0");
           const option = document.createElement("option");
@@ -314,11 +324,16 @@ try {
           timeSelect.appendChild(option);
         }
       }
+
+      if (timeSelect.options.length === 1) {
+        timeSelect.disabled = true;
+        timeSelect.innerHTML = `<option value="">No quedan horas con 24 h de antelación</option>`;
+      }
     };
 
     dateInput.addEventListener("input", () => {
       validateDate();
-      if (timeInput.value) validateTime();
+      populateTimeOptions();
     });
 
     // Configurar fecha mínima (hoy)
@@ -370,8 +385,6 @@ try {
       } else {
         dateInput.setCustomValidity("");
       }
-
-      populateTimeOptions();
     };
 
     const validateTime = () => {
@@ -379,12 +392,6 @@ try {
       if (!time) return;
 
       const [hours, minutes] = time.split(":").map(Number);
-
-      // Solo :00 o :30
-      if (minutes !== 0 && minutes !== 30) {
-        timeInput.setCustomValidity("La hora debe ser en punto (:00) o y media (:30)");
-        return;
-      }
 
       const availableSlots = getSlotsForSelectedDate();
       if (availableSlots.length === 0) {
@@ -396,16 +403,27 @@ try {
       const isValid = availableSlots.some((slot: any) => {
         const [minH, minM] = (slot.startTime ?? "00:00").split(":").map(Number);
         const [maxH, maxM] = (slot.endTime ?? "23:59").split(":").map(Number);
-        return timeInMinutes >= minH * 60 + minM && timeInMinutes <= maxH * 60 + maxM;
+        const slotStart = minH * 60 + minM;
+        return (
+          timeInMinutes >= slotStart &&
+          timeInMinutes + CLASS_MINUTES <= maxH * 60 + maxM &&
+          (timeInMinutes - slotStart) % CLASS_MINUTES === 0
+        );
       });
 
-      timeInput.setCustomValidity(isValid ? "" : "La hora no está dentro del horario disponible para este día");
+      if (!isValid) {
+        timeInput.setCustomValidity("La hora no está dentro del horario disponible para este día");
+        return;
+      }
+
+      timeInput.setCustomValidity(
+        meetsMinimumNotice(dateInput.value, timeInMinutes) ? "" : "La clase debe crearse con al menos 24 horas de antelación",
+      );
     };
 
     minStudentsInput.addEventListener("input", validateStudentCounts);
     maxStudentsInput.addEventListener("input", validateStudentCounts);
     timeInput.addEventListener("input", validateTime);
-    dateInput.addEventListener("input", validateDate);
 
     // Mostrar mensaje
     const showMessage = (message: string, isError: boolean = false) => {
@@ -435,8 +453,8 @@ try {
 
       // Validar todos los campos antes de enviar
       validateStudentCounts();
-      validateTime();
       validateDate();
+      validateTime();
 
       if (!form.checkValidity()) {
         showMessage("Por favor, completa todos los campos requeridos correctamente", true);
