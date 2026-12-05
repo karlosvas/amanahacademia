@@ -198,7 +198,9 @@ export class ApiService {
     });
   }
 
-  async getSlots(params: SlotsParams): Promise<ResponseAPI<Record<string, Slot[]>>> {
+  async getSlots(
+    params: SlotsParams,
+  ): Promise<ResponseAPI<Record<string, Slot[]>>> {
     const query = new URLSearchParams({
       username: params.username,
       eventTypeSlug: params.eventTypeSlug,
