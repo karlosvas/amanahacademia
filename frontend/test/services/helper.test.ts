@@ -417,6 +417,28 @@ describe("ApiService", () => {
     );
   });
 
+  it("should get available slots for a teacher", async () => {
+    mockedFetch.mockResolvedValueOnce(
+      mockFetchResponse(200, { success: true, data: {} }),
+    );
+
+    await apiService.getSlots({
+      username: "teacher-link",
+      eventTypeSlug: "group-class",
+      start: "2026-12-01",
+      end: "2026-12-31",
+      timeZone: "Europe/Madrid",
+    });
+
+    expect(mockedFetch).toHaveBeenCalledWith(
+      "http://localhost:3000/cal/slots?username=teacher-link&eventTypeSlug=group-class&start=2026-12-01&end=2026-12-31&timeZone=Europe%2FMadrid",
+      {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      },
+    );
+  });
+
   //////////////////// RESEND & USUARIOS ////////////////////
   it("should send contact email", async () => {
     const email = { to: "test@test.com", subject: "Test" } as any;

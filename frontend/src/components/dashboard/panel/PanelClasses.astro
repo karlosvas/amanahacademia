@@ -36,398 +36,545 @@ try {
 } catch (error) {
   log.error("Error loading teachers:", error);
 }
+
+const DAY_NAMES_ES: Record<string, string> = {
+  Monday: "Lunes",
+  Tuesday: "Martes",
+  Wednesday: "Miércoles",
+  Thursday: "Jueves",
+  Friday: "Viernes",
+  Saturday: "Sábado",
+  Sunday: "Domingo",
+};
+
+const labelClass = "block text-sm font-bold text-black mb-1.5";
+const fieldBase =
+  "w-full px-4 bg-background text-black border border-lightBrown/50 rounded-lg transition-colors placeholder:text-muted/60 focus:outline-none focus:border-salmon focus:ring-2 focus:ring-salmon/30 disabled:opacity-50 disabled:cursor-not-allowed aria-[invalid=true]:border-error";
+const fieldClass = `${fieldBase} h-11`;
+const numberFieldClass = `${fieldClass} [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`;
+const legendClass = "text-xs font-bold uppercase tracking-wider text-muted";
+const navButtonClass =
+  "h-8 w-8 flex items-center justify-center rounded-full text-lg text-black hover:bg-smoothBrown focus:outline-none focus:ring-2 focus:ring-salmon disabled:opacity-30 disabled:cursor-not-allowed";
 ---
 
 <section>
   <h1 class="font-display text-red text-4xl font-bold my-10">Crear Nueva Clase</h1>
 
-  <div class="bg-white rounded-xl shadow-sm p-8 border border-smoothBrown max-w-4xl">
-    <form id="create-class-form" class="space-y-6">
-      <!-- Fecha y hora -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="bg-white rounded-xl shadow-sm border border-lightBrown/30 max-w-4xl">
+    <form id="create-class-form" class="p-6 md:p-8 space-y-8">
+      <fieldset class="space-y-5">
+        <legend class={legendClass}>Profesor y horario</legend>
         <div>
-          <label for="class-date" class="block text-sm font-bold text-black mb-2"> Fecha de la clase * </label>
-          <input
-            type="date"
-            id="class-date"
-            name="class-date"
-            required
-            class="w-full px-4 py-2 border border-smoothBrown rounded-lg focus:outline-none focus:ring-2 focus:ring-salmon"
-          />
-          <p class="text-xs text-muted mt-1">La clase debe ser programada para una fecha futura</p>
-        </div>
-        <div>
-          <label for="class-time" class="block text-sm font-bold text-black mb-2"> Hora de inicio * </label>
-          <select
-            id="class-time"
-            name="class-time"
-            required
-            disabled
-            class="w-full px-4 py-2 border border-smoothBrown rounded-lg focus:outline-none focus:ring-2 focus:ring-salmon disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <option value="">Selecciona primero una fecha</option>
+          <label for="teacher" class={labelClass}>Profesor asignado *</label>
+          <select id="teacher" name="teacher" required class={fieldClass}>
+            <option value="">Selecciona un profesor</option>
+            {
+              teachers.map((teacher) => (
+                <option value={teacher.cal_id} data-calLink={teacher.cal_link} data-teacherName={teacher.name}>
+                  {teacher.name} - {teacher.native_lang}
+                </option>
+              ))
+            }
           </select>
         </div>
-      </div>
 
-      <!-- Profesor asignado -->
-      <div>
-        <label for="teacher" class="block text-sm font-bold text-black mb-2"> Profesor asignado * </label>
-        <select
-          id="teacher"
-          name="teacher"
-          required
-          class="w-full px-4 py-2 border border-smoothBrown rounded-lg focus:outline-none focus:ring-2 focus:ring-salmon"
-        >
-          <option value="">Selecciona un profesor</option>
-          {
-            teachers.map((teacher) => (
-              <option value={teacher.cal_id} data-calLink={teacher.cal_link} data-teacherName={teacher.name}>
-                {teacher.name} - {teacher.native_lang}
-              </option>
-            ))
-          }
-        </select>
-      </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div id="date-picker" class="relative">
+            <span id="class-date-label" class={labelClass}>Fecha de la clase *</span>
+            <input type="hidden" id="class-date" name="class-date" />
+            <button
+              type="button"
+              id="date-trigger"
+              disabled
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="date-panel"
+              aria-labelledby="class-date-label date-trigger-text"
+              aria-describedby="date-error"
+              class={`${fieldClass} flex items-center justify-between gap-3 text-left`}
+            >
+              <span id="date-trigger-text" class="truncate text-muted first-letter:uppercase"
+                >Selecciona primero un profesor</span
+              >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 shrink-0 text-muted"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+            </button>
+            <div
+              id="date-panel"
+              role="dialog"
+              aria-label="Elegir fecha de la clase"
+              class="hidden absolute left-0 z-20 mt-2 w-full min-w-72 bg-white border border-lightBrown/40 rounded-xl shadow-lg p-4"
+            >
+              <div class="flex items-center justify-between mb-4">
+                <button type="button" id="prev-month" aria-label="Mes anterior" class={navButtonClass}>&lsaquo;</button>
+                <p id="month-label" class="font-bold text-black first-letter:uppercase" aria-live="polite"></p>
+                <button type="button" id="next-month" aria-label="Mes siguiente" class={navButtonClass}>&rsaquo;</button>
+              </div>
+              <div id="calendar-grid" class="grid gap-1.5 justify-center"></div>
+              <p id="calendar-status" class="hidden text-sm text-muted text-center py-4" aria-live="polite"></p>
+            </div>
+            <p id="date-error" class="hidden text-xs text-error mt-1.5"></p>
+          </div>
+          <div>
+            <label for="class-time" class={labelClass}>Hora de inicio *</label>
+            <select id="class-time" name="class-time" required disabled class={fieldClass}>
+              <option value="">Selecciona primero una fecha</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
 
-      <!-- Nivel de idioma -->
-      <div>
-        <label for="language-level" class="block text-sm font-bold text-black mb-2"> Nivel de idioma * </label>
-        <select
-          id="language-level"
-          name="language-level"
-          required
-          class="w-full px-4 py-2 border border-smoothBrown rounded-lg focus:outline-none focus:ring-2 focus:ring-salmon"
-        >
-          <option value="">Selecciona un nivel</option>
-          <option value="A1">A1 - Principiante</option>
-          <option value="A2">A2 - Elemental</option>
-          <option value="B1">B1 - Intermedio</option>
-          <option value="B2">B2 - Intermedio Alto</option>
-          <option value="C1">C1 - Avanzado</option>
-          <option value="C2">C2 - Maestría</option>
-        </select>
-      </div>
-
-      <!-- Capacidad de la clase -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label for="min-students" class="block text-sm font-bold text-black mb-2">
-            Cantidad mínima de estudiantes *
-          </label>
-          <input
-            type="number"
-            id="min-students"
-            name="min-students"
-            min="1"
-            max="20"
-            required
-            placeholder="Ej: 2"
-            class="w-full px-4 py-2 border border-smoothBrown rounded-lg focus:outline-none focus:ring-2 focus:ring-salmon"
-          />
-          <p class="text-xs text-muted mt-1">Mínimo requerido para abrir la clase</p>
+      <fieldset class="space-y-5">
+        <legend class={legendClass}>Detalles de la clase</legend>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div>
+            <label for="language-level" class={labelClass}>Nivel de idioma *</label>
+            <select id="language-level" name="language-level" required class={fieldClass}>
+              <option value="">Selecciona un nivel</option>
+              <option value="A1">A1 - Principiante</option>
+              <option value="A2">A2 - Elemental</option>
+              <option value="B1">B1 - Intermedio</option>
+              <option value="B2">B2 - Intermedio Alto</option>
+              <option value="C1">C1 - Avanzado</option>
+              <option value="C2">C2 - Maestría</option>
+            </select>
+          </div>
+          <div>
+            <label for="min-students" class={labelClass}>Mínimo para abrir *</label>
+            <input
+              type="number"
+              id="min-students"
+              name="min-students"
+              min="1"
+              max="20"
+              required
+              placeholder="Ej: 2"
+              class={numberFieldClass}
+            />
+          </div>
+          <div>
+            <label for="max-students" class={labelClass}>Máximo de estudiantes *</label>
+            <input
+              type="number"
+              id="max-students"
+              name="max-students"
+              min="1"
+              max="20"
+              required
+              placeholder="Ej: 8"
+              aria-describedby="max-students-error"
+              class={numberFieldClass}
+            />
+            <p id="max-students-error" class="hidden text-xs text-error mt-1.5"></p>
+          </div>
         </div>
 
         <div>
-          <label for="max-students" class="block text-sm font-bold text-black mb-2">
-            Cantidad máxima de estudiantes *
-          </label>
-          <input
-            type="number"
-            id="max-students"
-            name="max-students"
-            min="1"
-            max="20"
-            required
-            placeholder="Ej: 8"
-            class="w-full px-4 py-2 border border-smoothBrown rounded-lg focus:outline-none focus:ring-2 focus:ring-salmon"
-          />
-          <p class="text-xs text-muted mt-1">Capacidad máxima de la clase</p>
+          <label for="description" class={labelClass}>Descripción adicional (opcional)</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="3"
+            placeholder="Añade información adicional sobre la clase..."
+            class={`${fieldBase} py-2.5 resize-y`}></textarea>
         </div>
-      </div>
+      </fieldset>
 
-      <!-- Descripción adicional -->
-      <div>
-        <label for="description" class="block text-sm font-bold text-black mb-2">
-          Descripción adicional (opcional)
-        </label>
-        <textarea
-          id="description"
-          name="description"
-          rows="4"
-          placeholder="Añade información adicional sobre la clase..."
-          class="w-full px-4 py-2 border border-smoothBrown rounded-lg focus:outline-none focus:ring-2 focus:ring-salmon resize-none"
-        ></textarea>
-      </div>
-
-      <!-- Mensaje de error/exito -->
       <div id="form-message" class="hidden p-4 rounded-lg"></div>
 
-      <!-- Botones de acción -->
-      <div class="flex gap-4 pt-4">
+      <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-6 border-t border-lightBrown/30">
+        <button
+          type="reset"
+          class="h-11 px-6 rounded-lg border border-lightBrown/60 text-black font-semibold hover:bg-smoothBrown transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-salmon"
+        >
+          Limpiar
+        </button>
         <button
           type="submit"
           id="submit-btn"
-          class="flex-1 bg-red hover:bg-lightRed text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200"
+          class="h-11 px-8 rounded-lg bg-red hover:bg-lightRed text-white font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-salmon disabled:opacity-60 disabled:cursor-wait"
         >
           Crear Clase
-        </button>
-        <button
-          type="reset"
-          class="px-6 py-3 border-2 border-red text-red font-bold rounded-lg hover:bg-red hover:text-white transition-colors duration-200"
-        >
-          Limpiar
         </button>
       </div>
     </form>
   </div>
 
-  <!-- Horarios disponibles para reservar -->
-  <div class="my-20">
-    <h2 class="font-display text-red text-3xl font-bold mb-6">Horarios Disponibles para Reservar</h2>
-    <div
-      class="bg-gradient-to-r from-white to-smoothBrown rounded-xl shadow-lg p-8 border border-smoothBrown max-w-4xl"
-    >
+  <div class="mt-14">
+    <h2 class="font-display text-red text-2xl font-bold mb-4">Horarios Disponibles para Reservar</h2>
+    <div class="bg-white rounded-xl shadow-sm border border-lightBrown/30 max-w-4xl divide-y divide-lightBrown/20">
       {
         timeSlots && timeSlots.length > 0 ? (
-          <div class="space-y-6">
-            {timeSlots.map((slot) => (
-              <div class="flex items-center gap-4 pb-4 border-b border-smoothBrown">
-                <div class="bg-brown text-onBrown p-3 rounded-lg shrink-0">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <p class="text-sm text-muted font-medium">Horario disponible</p>
-                  <p class="text-2xl font-bold text-muted">
-                    {(slot as any).startTime ?? "–"}
-                    {" – "}
-                    {(slot as any).endTime ?? "–"}
-                  </p>
-                  {slot.days && slot.days.length > 0 && (
-                    <div class="flex flex-wrap gap-2 mt-3">
-                      {slot.days.map((day: string) => (
-                        <span class="px-3 py-1 bg-white text-muted text-sm font-semibold rounded-full border-2 border-muted shadow-sm">
-                          {day === "Monday"
-                            ? "Lunes"
-                            : day === "Tuesday"
-                              ? "Martes"
-                              : day === "Wednesday"
-                                ? "Miércoles"
-                                : day === "Thursday"
-                                  ? "Jueves"
-                                  : day === "Friday"
-                                    ? "Viernes"
-                                    : day === "Saturday"
-                                      ? "Sábado"
-                                      : day === "Sunday"
-                                        ? "Domingo"
-                                        : day}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+          timeSlots.map((slot) => (
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-4">
+              <p class="flex items-center gap-2 text-lg font-bold text-black tabular-nums">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 text-salmon"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                {slot.startTime ?? "–"} – {slot.endTime ?? "–"}
+              </p>
+              {slot.days && slot.days.length > 0 && (
+                <ul class="flex flex-wrap gap-2">
+                  {slot.days.map((day: string) => (
+                    <li class="px-3 py-1 text-xs font-semibold text-muted bg-smoothBrown border border-lightBrown/40 rounded-full">
+                      {DAY_NAMES_ES[day] ?? day}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))
         ) : (
-          <p class="text-muted">No hay horarios disponibles</p>
+          <p class="px-6 py-4 text-muted">No hay horarios disponibles</p>
         )
       }
     </div>
   </div>
 
-  <div class="my-20">
-    <h2 class="font-display text-red text-3xl font-bold mb-6">Clases Programadas</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 w-full">
+  <div class="mt-14 mb-10">
+    <h2 class="font-display text-red text-2xl font-bold mb-4">Clases Programadas</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
       {
         bookingsList && bookingsList.length > 0 ? (
           bookingsList.map((booking: CalBookingPayload, i: number) => (
             <BookingCard booking={booking} i={i} showDetails={true} />
           ))
         ) : (
-          <p class="text-muted text-center py-8 col-span-full">No hay clases programadas aún</p>
+          <p class="col-span-full max-w-4xl py-8 text-center text-muted border border-dashed border-lightBrown/50 rounded-xl">
+            No hay clases programadas aún
+          </p>
         )
       }
     </div>
   </div>
 </section>
 
-<script define:vars={{ timeSlots }}>
-  window.__timeSlots = timeSlots;
-</script>
-
 <script>
   import { ApiService } from "@/services/helper";
   import { log } from "@/services/logger";
-  import type { BookingRequest, CalBookingPayload, ResponseAPI } from "@/types/bakend-types";
+  import type { BookingRequest, CalBookingPayload, ResponseAPI, Slot } from "@/types/bakend-types";
+
+  const CLASS_MINUTES = 60;
+  const MIN_NOTICE_MS = 24 * 60 * 60 * 1000;
+  const EVENT_TYPE_SLUG = "group-class";
+  const MONTHS_AHEAD = 11;
+  const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
+  const WEEKDAY_LABELS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  const DAY_BASE =
+    "h-10 w-11 rounded-lg text-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-salmon";
+  const DAY_AVAILABLE = `${DAY_BASE} font-bold text-black border border-salmon hover:bg-red hover:text-white`;
+  const DAY_SELECTED = `${DAY_BASE} font-bold bg-red text-white border border-red`;
+  const DAY_UNAVAILABLE = `${DAY_BASE} text-muted opacity-40 cursor-not-allowed`;
+
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const api = new ApiService();
+
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const toKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const toMonthKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+  const fromKey = (key: string) => {
+    const [y, m, d] = key.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  };
+  const startOfMonth = (d: Date) => new Date(d.getFullYear(), d.getMonth(), 1);
+  const addMonths = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth() + n, 1);
+  const formatLongDate = (key: string) => {
+    const date = fromKey(key);
+    return date.toLocaleDateString("es-ES", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      ...(date.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }),
+    });
+  };
+  const formatTime = (d: Date) => d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  const isBookable = (slot: Slot) =>
+    !slot.seatsBooked && new Date(slot.start).getTime() - Date.now() >= MIN_NOTICE_MS;
+  const setError = (element: HTMLElement, message: string) => {
+    element.textContent = message;
+    element.classList.toggle("hidden", !message);
+  };
 
   document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("create-class-form") as HTMLFormElement;
     const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
     const formMessage = document.getElementById("form-message") as HTMLDivElement;
+    const teacherSelect = document.getElementById("teacher") as HTMLSelectElement;
     const minStudentsInput = document.getElementById("min-students") as HTMLInputElement;
     const maxStudentsInput = document.getElementById("max-students") as HTMLInputElement;
+    const maxStudentsError = document.getElementById("max-students-error") as HTMLParagraphElement;
+    const datePicker = document.getElementById("date-picker") as HTMLDivElement;
     const dateInput = document.getElementById("class-date") as HTMLInputElement;
-    const timeInput = document.getElementById("class-time") as HTMLInputElement;
-
+    const dateTrigger = document.getElementById("date-trigger") as HTMLButtonElement;
+    const dateTriggerText = document.getElementById("date-trigger-text") as HTMLSpanElement;
+    const datePanel = document.getElementById("date-panel") as HTMLDivElement;
+    const dateError = document.getElementById("date-error") as HTMLParagraphElement;
+    const monthLabel = document.getElementById("month-label") as HTMLParagraphElement;
+    const prevMonthBtn = document.getElementById("prev-month") as HTMLButtonElement;
+    const nextMonthBtn = document.getElementById("next-month") as HTMLButtonElement;
+    const calendarGrid = document.getElementById("calendar-grid") as HTMLDivElement;
+    const calendarStatus = document.getElementById("calendar-status") as HTMLParagraphElement;
     const timeSelect = document.getElementById("class-time") as HTMLSelectElement;
 
-    const CLASS_MINUTES = 60;
-    const MIN_NOTICE_MS = 24 * 60 * 60 * 1000;
+    const slotCache = new Map<string, Map<string, Slot[]>>();
+    let teacherLink = "";
+    let viewMonth = startOfMonth(new Date());
+    let visibleDays = new Map<string, Slot[]>();
+    let requestId = 0;
 
-    const meetsMinimumNotice = (date: string, minutes: number): boolean => {
-      const start = new Date(`${date}T00:00:00`);
-      start.setMinutes(minutes);
-      return start.getTime() - Date.now() >= MIN_NOTICE_MS;
+    const setDateError = (message: string) => {
+      setError(dateError, message);
+      dateTrigger.setAttribute("aria-invalid", String(Boolean(message)));
     };
 
-    const populateTimeOptions = () => {
-      const slots = getSlotsForSelectedDate();
-      timeSelect.innerHTML = "";
+    const setStatus = (message: string) => {
+      calendarStatus.textContent = message;
+      calendarStatus.classList.toggle("hidden", !message);
+    };
 
-      if (slots.length === 0) {
-        timeSelect.disabled = true;
-        timeSelect.innerHTML = `<option value="">No hay horario para este día</option>`;
-        return;
+    const loadMonth = async (month: Date): Promise<Map<string, Slot[]>> => {
+      const cacheKey = `${teacherLink}|${toMonthKey(month)}`;
+      const cached = slotCache.get(cacheKey);
+      if (cached) return cached;
+
+      const now = new Date();
+      const response = await api.getSlots({
+        username: teacherLink,
+        eventTypeSlug: EVENT_TYPE_SLUG,
+        start: toKey(month > now ? month : now),
+        end: toKey(addMonths(month, 1)),
+        timeZone,
+      });
+      if (!response.success) throw new Error(response.error);
+
+      const prefix = toMonthKey(month);
+      const days = new Map<string, Slot[]>();
+      for (const [day, slots] of Object.entries(response.data ?? {})) {
+        if (!day.startsWith(prefix)) continue;
+        const free = slots.filter(isBookable);
+        if (free.length > 0) days.set(day, free);
+      }
+      slotCache.set(cacheKey, days);
+      return days;
+    };
+
+    const createDayButton = (key: string) => {
+      const button = document.createElement("button");
+      const available = visibleDays.has(key);
+      const selected = key === dateInput.value;
+      button.type = "button";
+      button.dataset.date = key;
+      button.textContent = String(fromKey(key).getDate());
+      button.disabled = !available;
+      button.className = selected ? DAY_SELECTED : available ? DAY_AVAILABLE : DAY_UNAVAILABLE;
+      button.setAttribute("aria-label", available ? formatLongDate(key) : `${formatLongDate(key)}, sin huecos libres`);
+      if (selected) button.setAttribute("aria-current", "date");
+      return button;
+    };
+
+    const renderGrid = () => {
+      calendarGrid.replaceChildren();
+      const columns = WEEK_ORDER.filter((weekday) =>
+        [...visibleDays.keys()].some((key) => fromKey(key).getDay() === weekday),
+      );
+      if (columns.length === 0) return;
+
+      calendarGrid.style.gridTemplateColumns = `repeat(${columns.length}, 2.75rem)`;
+      for (const weekday of columns) {
+        const header = document.createElement("span");
+        header.className = "text-xs font-bold text-muted text-center uppercase pb-1";
+        header.textContent = WEEKDAY_LABELS[weekday];
+        calendarGrid.append(header);
       }
 
-      timeSelect.disabled = false;
-      timeSelect.innerHTML = `<option value="">Selecciona una hora</option>`;
+      const year = viewMonth.getFullYear();
+      const month = viewMonth.getMonth();
+      const offset = (new Date(year, month, 1).getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const weeks: (string | null)[][] = [];
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(year, month, day);
+        const column = columns.indexOf(date.getDay());
+        if (column === -1) continue;
+        const week = Math.floor((day - 1 + offset) / 7);
+        weeks[week] ??= new Array(columns.length).fill(null);
+        weeks[week][column] = toKey(date);
+      }
 
-      for (const slot of slots) {
-        const [minH, minM] = (slot.startTime ?? "00:00").split(":").map(Number);
-        const [maxH, maxM] = (slot.endTime ?? "23:59").split(":").map(Number);
-        const startMinutes = minH * 60 + minM;
-        const endMinutes = maxH * 60 + maxM;
-
-        for (let t = startMinutes; t + CLASS_MINUTES <= endMinutes; t += CLASS_MINUTES) {
-          if (!meetsMinimumNotice(dateInput.value, t)) continue;
-          const h = String(Math.floor(t / 60)).padStart(2, "0");
-          const m = String(t % 60).padStart(2, "0");
-          const option = document.createElement("option");
-          option.value = `${h}:${m}`;
-          option.textContent = `${h}:${m}`;
-          timeSelect.appendChild(option);
+      for (const week of weeks) {
+        if (!week) continue;
+        for (const key of week) {
+          calendarGrid.append(key ? createDayButton(key) : document.createElement("span"));
         }
       }
+    };
 
-      if (timeSelect.options.length === 1) {
-        timeSelect.disabled = true;
-        timeSelect.innerHTML = `<option value="">No quedan horas con 24 h de antelación</option>`;
+    const showMonth = async (month: Date, skipEmptyMonths = 0): Promise<void> => {
+      const id = ++requestId;
+      const firstMonth = startOfMonth(new Date());
+      viewMonth = month;
+      visibleDays = new Map();
+      monthLabel.textContent = month.toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+      prevMonthBtn.disabled = month <= firstMonth;
+      nextMonthBtn.disabled = month >= addMonths(firstMonth, MONTHS_AHEAD);
+      calendarGrid.replaceChildren();
+      setStatus("Cargando días libres…");
+
+      try {
+        const days = await loadMonth(month);
+        if (id !== requestId) return;
+        if (days.size === 0 && skipEmptyMonths > 0 && !nextMonthBtn.disabled) {
+          return showMonth(addMonths(month, 1), skipEmptyMonths - 1);
+        }
+        visibleDays = days;
+        renderGrid();
+        setStatus(days.size === 0 ? "Este profesor no tiene días libres este mes" : "");
+      } catch (error) {
+        if (id !== requestId) return;
+        log.error("Error loading slots", error);
+        setStatus("No se pudo cargar la disponibilidad. Cierra y vuelve a abrir el calendario.");
+        slotCache.delete(`${teacherLink}|${toMonthKey(month)}`);
       }
     };
 
-    dateInput.addEventListener("input", () => {
-      validateDate();
-      populateTimeOptions();
+    const isPanelOpen = () => !datePanel.classList.contains("hidden");
+
+    const openPanel = () => {
+      datePanel.classList.remove("hidden");
+      dateTrigger.setAttribute("aria-expanded", "true");
+      const selectedMonth = dateInput.value ? startOfMonth(fromKey(dateInput.value)) : null;
+      if (selectedMonth && toMonthKey(selectedMonth) !== toMonthKey(viewMonth)) {
+        void showMonth(selectedMonth).then(() =>
+          calendarGrid.querySelector<HTMLButtonElement>("button[aria-current]")?.focus(),
+        );
+        return;
+      }
+      if (calendarStatus.textContent?.startsWith("No se pudo")) void showMonth(viewMonth);
+      const target =
+        calendarGrid.querySelector<HTMLButtonElement>("button[aria-current]") ??
+        calendarGrid.querySelector<HTMLButtonElement>("button:not(:disabled)");
+      target?.focus();
+    };
+
+    const closePanel = () => {
+      datePanel.classList.add("hidden");
+      dateTrigger.setAttribute("aria-expanded", "false");
+    };
+
+    const resetTimes = () => {
+      timeSelect.replaceChildren(new Option("Selecciona primero una fecha", ""));
+      timeSelect.disabled = true;
+    };
+
+    const resetSchedule = () => {
+      dateInput.value = "";
+      dateTrigger.disabled = !teacherLink;
+      dateTriggerText.textContent = teacherLink ? "Elige un día" : "Selecciona primero un profesor";
+      dateTriggerText.classList.add("text-muted");
+      setDateError("");
+      closePanel();
+      resetTimes();
+    };
+
+    const selectDate = (key: string) => {
+      dateInput.value = key;
+      dateTriggerText.textContent = formatLongDate(key);
+      dateTriggerText.classList.remove("text-muted");
+      setDateError("");
+      hideFormError();
+
+      timeSelect.replaceChildren(new Option("Selecciona una hora", ""));
+      for (const slot of visibleDays.get(key) ?? []) {
+        const start = new Date(slot.start);
+        const end = new Date(start.getTime() + CLASS_MINUTES * 60000);
+        timeSelect.append(new Option(`${formatTime(start)} – ${formatTime(end)}`, slot.start));
+      }
+      timeSelect.disabled = false;
+
+      renderGrid();
+      closePanel();
+      timeSelect.focus();
+    };
+
+    teacherSelect.addEventListener("change", () => {
+      teacherLink = teacherSelect.selectedOptions[0]?.getAttribute("data-calLink") ?? "";
+      resetSchedule();
+      if (teacherLink) void showMonth(startOfMonth(new Date()), 2);
     });
 
-    // Configurar fecha mínima (hoy)
-    const today = new Date().toISOString().split("T")[0];
-    dateInput.setAttribute("min", today);
+    dateTrigger.addEventListener("click", () => (isPanelOpen() ? closePanel() : openPanel()));
+    prevMonthBtn.addEventListener("click", () => void showMonth(addMonths(viewMonth, -1)));
+    nextMonthBtn.addEventListener("click", () => void showMonth(addMonths(viewMonth, 1)));
 
-    // Validación en tiempo real
+    calendarGrid.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-date]");
+      if (button && !button.disabled && button.dataset.date) selectDate(button.dataset.date);
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (isPanelOpen() && !datePicker.contains(event.target as Node)) closePanel();
+    });
+
+    datePicker.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isPanelOpen()) {
+        closePanel();
+        dateTrigger.focus();
+      }
+    });
+
     const validateStudentCounts = () => {
       const min = Number.parseInt(minStudentsInput.value);
       const max = Number.parseInt(maxStudentsInput.value);
-
-      if (min && max && min > max) {
-        maxStudentsInput.setCustomValidity("El máximo debe ser mayor o igual al mínimo");
-      } else {
-        maxStudentsInput.setCustomValidity("");
-      }
-    };
-
-    // Validar que la hora esté en el rango permitido
-    const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-
-    // Devuelve los slots que cubren el día seleccionado, o [] si no hay fecha
-    const getSlotsForSelectedDate = (): any[] => {
-      const slots: any[] = (window as any).__timeSlots ?? [];
-      const dateVal = dateInput.value;
-      if (!dateVal || slots.length === 0) return [];
-
-      const dayName = DAY_NAMES[new Date(dateVal + "T00:00:00").getDay()];
-      return slots.filter((slot: any) => slot.days?.includes(dayName));
-    };
-
-    // Validar que la fecha sea futura
-    const validateDate = () => {
-      const selectedDate = dateInput.value;
-      if (!selectedDate) return;
-
-      const selected = new Date(selectedDate + "T00:00:00");
-      const now = new Date();
-      now.setHours(0, 0, 0, 0);
-
-      if (selected < now) {
-        dateInput.setCustomValidity("La fecha debe ser hoy o posterior");
-        return;
-      }
-
-      const availableSlots = getSlotsForSelectedDate();
-      if (availableSlots.length === 0) {
-        dateInput.setCustomValidity("No hay horario disponible para este día");
-      } else {
-        dateInput.setCustomValidity("");
-      }
-    };
-
-    const validateTime = () => {
-      const time = timeInput.value;
-      if (!time) return;
-
-      const [hours, minutes] = time.split(":").map(Number);
-
-      const availableSlots = getSlotsForSelectedDate();
-      if (availableSlots.length === 0) {
-        timeInput.setCustomValidity("Selecciona primero una fecha con horario disponible");
-        return;
-      }
-
-      const timeInMinutes = hours * 60 + minutes;
-      const isValid = availableSlots.some((slot: any) => {
-        const [minH, minM] = (slot.startTime ?? "00:00").split(":").map(Number);
-        const [maxH, maxM] = (slot.endTime ?? "23:59").split(":").map(Number);
-        const slotStart = minH * 60 + minM;
-        return (
-          timeInMinutes >= slotStart &&
-          timeInMinutes + CLASS_MINUTES <= maxH * 60 + maxM &&
-          (timeInMinutes - slotStart) % CLASS_MINUTES === 0
-        );
-      });
-
-      if (!isValid) {
-        timeInput.setCustomValidity("La hora no está dentro del horario disponible para este día");
-        return;
-      }
-
-      timeInput.setCustomValidity(
-        meetsMinimumNotice(dateInput.value, timeInMinutes) ? "" : "La clase debe crearse con al menos 24 horas de antelación",
-      );
+      const message = min && max && min > max ? "El máximo debe ser igual o mayor que el mínimo" : "";
+      maxStudentsInput.setCustomValidity(message);
+      maxStudentsInput.setAttribute("aria-invalid", String(Boolean(message)));
+      setError(maxStudentsError, message);
     };
 
     minStudentsInput.addEventListener("input", validateStudentCounts);
     maxStudentsInput.addEventListener("input", validateStudentCounts);
-    timeInput.addEventListener("input", validateTime);
 
-    // Mostrar mensaje
+    form.addEventListener("reset", () => {
+      teacherLink = "";
+      resetSchedule();
+      maxStudentsInput.setCustomValidity("");
+      maxStudentsInput.removeAttribute("aria-invalid");
+      setError(maxStudentsError, "");
+    });
+
+    const hideFormError = () => {
+      if (formMessage.dataset.error === "true") formMessage.classList.add("hidden");
+    };
+
+    form.addEventListener("change", hideFormError);
+
     const showMessage = (message: string, isError: boolean = false) => {
       formMessage.textContent = message;
+      formMessage.dataset.error = String(isError);
       formMessage.className = `p-4 rounded-lg ${
         isError
           ? "bg-errorSoft text-error border border-error/40"
@@ -440,23 +587,13 @@ try {
       }, 5000);
     };
 
-    // Convertir fecha y hora a ISO 8601
-    const toISO8601 = (date: string, time: string): string => {
-      // date: "2025-11-26", time: "14:30"
-      const dateTime = new Date(`${date}T${time}:00`);
-      return dateTime.toISOString(); // "2025-11-26T14:30:00.000Z"
-    };
-
-    // Manejo del envío del formulario
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      // Validar todos los campos antes de enviar
       validateStudentCounts();
-      validateDate();
-      validateTime();
+      if (teacherLink && !dateInput.value) setDateError("Elige un día en el calendario");
 
-      if (!form.checkValidity()) {
+      if (!dateInput.value || !form.checkValidity()) {
         showMessage("Por favor, completa todos los campos requeridos correctamente", true);
         return;
       }
@@ -466,29 +603,14 @@ try {
 
       try {
         const formData = new FormData(form);
+        const startDate = new Date(timeSelect.value);
+        const endDate = new Date(startDate.getTime() + CLASS_MINUTES * 60000);
 
-        const date = formData.get("class-date") as string;
-        const time = formData.get("class-time") as string;
-
-        // Calcular start y end en ISO 8601
-        const startISO = toISO8601(date, time);
-        const startDate = new Date(startISO);
-        const endDate = new Date(startDate.getTime() + 60 * 60000);
-        const endISO = endDate.toISOString();
-
-        // Obtener el profesor seleccionado
-        const teacherSelect = document.getElementById("teacher") as HTMLSelectElement;
-        const selectedOption = teacherSelect.selectedOptions[0];
-
-        // Obtenemos el calLink del profesor seleccionado (por si se necesita en el futuro)
-        const teacherCalLink = selectedOption.getAttribute("data-calLink") || "";
-
-        // Obtenemos el calLink del profesor seleccionado (por si se necesita en el futuro)
         const bookingData: BookingRequest = {
-          startTime: startISO,
-          endTime: endISO,
-          username: teacherCalLink,
-          type: "group-class",
+          startTime: startDate.toISOString(),
+          endTime: endDate.toISOString(),
+          username: teacherLink,
+          type: EVENT_TYPE_SLUG,
           description: (formData.get("description") as string) || undefined,
           attendees: [
             {
@@ -508,17 +630,14 @@ try {
           status: "pending",
         };
 
-        const helper = new ApiService();
-        const response: ResponseAPI<CalBookingPayload> = await helper.createBooking(bookingData);
+        const response: ResponseAPI<CalBookingPayload> = await api.createBooking(bookingData);
         if (response.success) {
           showMessage("Clase creada exitosamente!", false);
           form.reset();
-          // Recargar la página después de 2 segundos para mostrar la nueva clase
           setTimeout(() => {
             globalThis.location.reload();
           }, 5000);
         } else {
-          // Mostrar un mensaje más descriptivo si es un error de Cal.com
           const errorMsg: string = response.error || "Error al crear la clase";
           if (errorMsg.includes("can't be booked at")) {
             showMessage(

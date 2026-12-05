@@ -13,6 +13,8 @@ import type {
   PaymentIntentSimplified,
   BookingRequest,
   Schedule,
+  Slot,
+  SlotsParams,
   CalBookingPayload,
   Survey,
   SurveyCreate,
@@ -191,6 +193,20 @@ export class ApiService {
   // Obtener un calendario especifico
   async getAvailableTimeSchedule(id: string): Promise<ResponseAPI<Schedule>> {
     return this.fetchApi<Schedule>(`/cal/schedule/${id}`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  async getSlots(params: SlotsParams): Promise<ResponseAPI<Record<string, Slot[]>>> {
+    const query = new URLSearchParams({
+      username: params.username,
+      eventTypeSlug: params.eventTypeSlug,
+      start: params.start,
+      end: params.end,
+      timeZone: params.timeZone,
+    });
+    return this.fetchApi<Record<string, Slot[]>>(`/cal/slots?${query}`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
     });

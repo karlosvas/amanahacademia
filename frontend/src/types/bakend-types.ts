@@ -250,10 +250,25 @@ export interface Schedule {
   overrides: any[];
 }
 
+export interface Slot {
+  start: string;
+  seatsBooked?: number;
+  seatsRemaining?: number;
+  seatsTotal?: number;
+}
+
+export interface SlotsParams {
+  username: string;
+  eventTypeSlug: string;
+  start: string;
+  end: string;
+  timeZone: string;
+}
+
 export type Availability = {
   days: string[];
-  start_time: string;
-  end_time: string;
+  startTime: string;
+  endTime: string;
 };
 
 /// Bookings

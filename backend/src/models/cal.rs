@@ -332,3 +332,26 @@ pub struct SchedulesQuery {
     #[serde(default)]
     pub team: bool,
 }
+
+#[derive(Deserialize, Debug)]
+pub struct SlotsQuery {
+    pub username: String,
+    #[serde(rename = "eventTypeSlug")]
+    pub event_type_slug: String,
+    pub start: String,
+    pub end: String,
+    #[serde(rename = "timeZone")]
+    pub time_zone: Option<String>,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct Slot {
+    pub start: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub seats_booked: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub seats_remaining: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub seats_total: Option<u32>,
+}

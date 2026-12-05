@@ -2,7 +2,7 @@ use {
     crate::{
         controllers::cal::{
             add_booking, add_guests_to_booking, confirm_booking, get_all_bookings,
-            get_all_schedules, get_booking, get_schedule,
+            get_all_schedules, get_booking, get_schedule, get_slots,
         },
         middleware::auth::{admin_middleware, firebase_auth_middleware},
         models::state::AppState,
@@ -38,7 +38,8 @@ pub fn router(state: Arc<AppState>) -> Router<Arc<AppState>> {
     let public_routes: Router<Arc<AppState>> = Router::new()
         .route("/bookings/all", get(get_all_bookings))
         .route("/schedules/all", get(get_all_schedules))
-        .route("/schedule/:id", get(get_schedule));
+        .route("/schedule/:id", get(get_schedule))
+        .route("/slots", get(get_slots));
 
     Router::new()
         .merge(public_routes)

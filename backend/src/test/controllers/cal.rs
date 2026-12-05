@@ -4,12 +4,12 @@ mod tests {
         crate::{
             controllers::cal::{
                 add_booking, add_guests_to_booking, confirm_booking, fetch_and_detect_changes,
-                get_all_bookings, get_all_schedules, get_booking, get_schedule,
+                get_all_bookings, get_all_schedules, get_booking, get_schedule, get_slots,
             },
             models::{
                 cal::{
                     AddGuestsPayload, BookingStatus, BookingsQueryParams, CalBookingPayload,
-                    GuestInput, SchedulesQuery,
+                    GuestInput, SchedulesQuery, SlotsQuery,
                 },
                 state::AppState,
                 webhook::BookingChange,
@@ -999,5 +999,108 @@ mod tests {
             // Verificar que booking-4 fue insertado
             assert!(cache.contains_key("booking-4"));
         }
+    }
+
+    fn slots_query() -> SlotsQuery {
+        SlotsQuery {
+            username: "teacher-link".to_string(),
+            event_type_slug: "group-class".to_string(),
+            start: "2026-12-01".to_string(),
+            end: "2026-12-31".to_string(),
+            time_zone: Some("Europe/Madrid".to_string()),
+        }
+    }
+
+    #[tokio::test]
+    async fn test_get_slots_success() {
+        let mut server = mockito::Server::new_async().await;
+
+        let _m = server
+            .mock("GET", "/slots")
+            .match_header("cal-api-version", "2024-09-04")
+            .match_query(mockito::Matcher::AllOf(vec![
+                mockito::Matcher::UrlEncoded("username".into(), "teacher-link".into()),
+                mockito::Matcher::UrlEncoded("eventTypeSlug".into(), "group-class".into()),
+                mockito::Matcher::UrlEncoded("start".into(), "2026-12-01".into()),
+                mockito::Matcher::UrlEncoded("end".into(), "2026-12-31".into()),
+                mockito::Matcher::UrlEncoded("timeZone".into(), "Europe/Madrid".into()),
+            ]))
+            .with_status(200)
+            .with_header("content-type", "application/json")
+            .with_body(
+                json!({
+                    "status": "success",
+                    "data": {
+                        "2026-12-07": [
+                            {"start": "2026-12-07T11:00:00.000+01:00", "seatsBooked": 0, "seatsRemaining": 4, "seatsTotal": 4},
+                            {"start": "2026-12-07T12:00:00.000+01:00", "seatsBooked": 1, "seatsRemaining": 3, "seatsTotal": 4}
+                        ]
+                    }
+                })
+                .to_string(),
+            )
+            .create_async()
+            .await;
+
+        let mut app_state = create_mock_app_state(HashMap::new()).await;
+        app_state.cal_options.base_url = server.url();
+
+        let resp = get_slots(State(Arc::new(app_state)), Query(slots_query()))
+            .await
+            .into_response();
+        assert_eq!(resp.status(), StatusCode::OK);
+
+        let bytes = axum::body::to_bytes(resp.into_body(), usize::MAX)
+            .await
+            .unwrap();
+        let body: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+        let day = &body["data"]["2026-12-07"];
+        assert_eq!(day.as_array().unwrap().len(), 2);
+        assert_eq!(day[0]["start"], "2026-12-07T11:00:00.000+01:00");
+        assert_eq!(day[1]["seatsBooked"], 1);
+    }
+
+    #[tokio::test]
+    async fn test_get_slots_api_error() {
+        let mut server = mockito::Server::new_async().await;
+
+        let _m = server
+            .mock("GET", "/slots")
+            .match_query(mockito::Matcher::Any)
+            .with_status(400)
+            .with_header("content-type", "application/json")
+            .with_body(json!({"error": "Bad request"}).to_string())
+            .create_async()
+            .await;
+
+        let mut app_state = create_mock_app_state(HashMap::new()).await;
+        app_state.cal_options.base_url = server.url();
+
+        let resp = get_slots(State(Arc::new(app_state)), Query(slots_query()))
+            .await
+            .into_response();
+        assert_eq!(resp.status(), StatusCode::BAD_REQUEST);
+    }
+
+    #[tokio::test]
+    async fn test_get_slots_invalid_json_parse_error() {
+        let mut server = mockito::Server::new_async().await;
+
+        let _m = server
+            .mock("GET", "/slots")
+            .match_query(mockito::Matcher::Any)
+            .with_status(200)
+            .with_header("content-type", "application/json")
+            .with_body("{\"wrong\": \"structure\"}")
+            .create_async()
+            .await;
+
+        let mut app_state = create_mock_app_state(HashMap::new()).await;
+        app_state.cal_options.base_url = server.url();
+
+        let resp = get_slots(State(Arc::new(app_state)), Query(slots_query()))
+            .await
+            .into_response();
+        assert_eq!(resp.status(), StatusCode::INTERNAL_SERVER_ERROR);
     }
 }

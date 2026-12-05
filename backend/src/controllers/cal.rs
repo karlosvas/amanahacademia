@@ -2,7 +2,7 @@ use {
     crate::models::{
         cal::{
             AddGuestsPayload, BookingsQueryParams, CalApiResponse, CalBookingPayload,
-            FetchCalErrors, Schedule, SchedulesQuery, UserCal,
+            FetchCalErrors, Schedule, SchedulesQuery, Slot, SlotsQuery, UserCal,
         },
         response::ResponseAPI,
         state::AppState,
@@ -18,7 +18,10 @@ use {
     chrono::Utc,
     reqwest::{Response, Url},
     serde_json::{Value, json},
-    std::{collections::HashMap, sync::Arc},
+    std::{
+        collections::{BTreeMap, HashMap},
+        sync::Arc,
+    },
     tokio::sync::RwLockWriteGuard,
     tracing::{debug, error, info, instrument},
 };
@@ -611,6 +614,76 @@ pub async fn get_schedule(
                     StatusCode::OK,
                     Json(ResponseAPI::success(
                         "Schedule retrieved successfully".to_string(),
+                        cal_response.data,
+                    )),
+                )
+                    .into_response(),
+                Err(e) => (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(ResponseAPI::<()>::error(format!(
+                        "Error parsing response: {}",
+                        e
+                    ))),
+                )
+                    .into_response(),
+            }
+        }
+        Err(ref e) => handle_network_error(e),
+    }
+}
+
+#[debug_handler]
+#[instrument(skip(state))]
+pub async fn get_slots(
+    State(state): State<Arc<AppState>>,
+    Query(params): Query<SlotsQuery>,
+) -> impl IntoResponse {
+    let mut url: Url = match Url::parse(&format!("{}/slots", state.cal_options.base_url)) {
+        Ok(u) => u,
+        Err(e) => {
+            error!("Error parsing URL for slots: {}", e);
+            return (
+                StatusCode::BAD_REQUEST,
+                Json(ResponseAPI::<()>::error(format!("Invalid base URL: {}", e))),
+            )
+                .into_response();
+        }
+    };
+
+    {
+        let mut query = url.query_pairs_mut();
+        query.append_pair("username", &params.username);
+        query.append_pair("eventTypeSlug", &params.event_type_slug);
+        query.append_pair("start", &params.start);
+        query.append_pair("end", &params.end);
+        if let Some(time_zone) = &params.time_zone {
+            query.append_pair("timeZone", time_zone);
+        }
+    }
+
+    let response = state
+        .cal_options
+        .client
+        .get(url)
+        .header("cal-api-version", "2024-09-04")
+        .header("Authorization", &state.cal_options.api_key)
+        .send()
+        .await;
+
+    match response {
+        Ok(resp) => {
+            if !resp.status().is_success() {
+                return handle_cal_error_response(resp).await;
+            }
+
+            match resp
+                .json::<CalApiResponse<BTreeMap<String, Vec<Slot>>>>()
+                .await
+            {
+                Ok(cal_response) => (
+                    StatusCode::OK,
+                    Json(ResponseAPI::success(
+                        "Slots retrieved successfully".to_string(),
                         cal_response.data,
                     )),
                 )
